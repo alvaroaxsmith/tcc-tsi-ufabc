@@ -1,0 +1,11 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+/mediapipe/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/openmoji/*
+  Cache-Control: public, max-age=2592000, immutable
