@@ -62,21 +62,6 @@ npm run build      # verifica os tipos e gera a versão final em dist/
 npm run glossary   # atualiza o retrato do deck a partir da API do Glossário Librateca
 ```
 
-## Publicar de graça
-
-O jogo é publicado no Cloudflare Pages, no plano gratuito, com o repositório privado. Para configurar uma única vez:
-
-1. Crie uma conta gratuita em https://dash.cloudflare.com.
-2. Abra **Workers e Pages**, toque em **Criar** e escolha **Pages**, depois **Conectar ao Git**.
-3. Autorize o GitHub e escolha o repositório `tcc-tsi-ufabc`.
-4. Use estas configurações de build:
-   - Branch de produção: `main`
-   - Comando de build: `npm run build`
-   - Pasta de saída: `dist`
-5. Salve. A cada envio para a `main`, o Cloudflare publica a nova versão num endereço `https://<nome>.pages.dev`.
-
-O fluxo em `.github/workflows/test-and-build.yml` roda os testes e o build no GitHub a cada envio. O site publicado fica acessível a quem tiver o endereço, mesmo com o repositório privado.
-
 ## Arquitetura
 
 O código segue a arquitetura hexagonal, de portas e adaptadores. As regras completas estão em [docs/specs/engineering-rules.md](docs/specs/engineering-rules.md).
