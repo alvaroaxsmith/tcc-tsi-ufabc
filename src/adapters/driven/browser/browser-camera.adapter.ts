@@ -28,7 +28,7 @@ export class BrowserCameraAdapter {
   }
 
   async start(): Promise<void> {
-    if (this.stream) return;
+    if (this.stream) return this.resumeIfPaused();
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
@@ -39,6 +39,10 @@ export class BrowserCameraAdapter {
     }
     this.video.srcObject = this.stream;
     await this.video.play();
+  }
+
+  private async resumeIfPaused(): Promise<void> {
+    if (this.video.paused) await this.video.play();
   }
 
   stop(): void {
