@@ -17,13 +17,14 @@ export type HandshapeDescriptor = {
 type Band = { min: number; max: number };
 
 const FINGER_BANDS: Record<Exclude<FingerTarget, 'any'>, Band> = {
-  extended: { min: 0.65, max: 1 },
-  curved: { min: 0.25, max: 0.75 },
-  closed: { min: 0, max: 0.35 },
+  extended: { min: 0.7, max: 1 },
+  curved: { min: 0.3, max: 0.62 },
+  closed: { min: 0, max: 0.25 },
   open: { min: 0.3, max: 1 },
 };
 
-const SOFT_MARGIN = 0.2;
+const SOFT_MARGIN = 0.1;
+const MINIMUM_SCORE_PER_FINGER = 0.6;
 const FINGER_WEIGHT = 1;
 const THUMB_WEIGHT = 0.5;
 const SPREAD_WEIGHT = 0.5;
@@ -48,7 +49,9 @@ function spreadScore(spreadRadians: number, target: SpreadTarget): number {
 }
 
 export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
-  const fingersTotal = FINGERS.reduce((sum, finger) => sum + FINGER_WEIGHT * fingerScore(pose.extension[finger], descriptor.fingers[finger]), 0);
+  const fingerScores = FINGERS.map((finger) => fingerScore(pose.extension[finger], descriptor.fingers[finger]));
+  if (fingerScores.some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
+  const fingersTotal = fingerScores.reduce((sum, score) => sum + FINGER_WEIGHT * score, 0);
   const thumbTotal = THUMB_WEIGHT * thumbScore(pose.thumb, descriptor.thumb);
   const spreadTotal = SPREAD_WEIGHT * spreadScore(pose.spreadRadians, descriptor.spread);
   const maximum = FINGERS.length * FINGER_WEIGHT + THUMB_WEIGHT + SPREAD_WEIGHT;

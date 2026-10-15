@@ -2,7 +2,7 @@ import { angleBetween, centroid, clamp, distance, planarDistance, subtract, type
 
 export type HandSide = 'Right' | 'Left';
 
-export type DetectedHand = { side: HandSide; points: Point[] };
+export type DetectedHand = { side: HandSide; points: Point[]; worldPoints?: Point[] };
 
 export type Finger = 'index' | 'middle' | 'ring' | 'pinky';
 
@@ -36,6 +36,9 @@ const MINIMUM_PALM_SIZE = 1e-6;
 
 const pointAt = (hand: DetectedHand, index: number): Point => hand.points[index]!;
 
+const shapePoints = (hand: DetectedHand): Point[] =>
+  hand.worldPoints && hand.worldPoints.length >= HAND_LANDMARK_COUNT ? hand.worldPoints : hand.points;
+
 export const isComplete = (hand: DetectedHand): boolean => hand.points.length >= HAND_LANDMARK_COUNT;
 
 export const palmSize = (hand: DetectedHand): number =>
@@ -47,41 +50,42 @@ export const wristOf = (hand: DetectedHand): Point => pointAt(hand, WRIST);
 
 export const fingertipOf = (hand: DetectedHand, finger: Finger): Point => pointAt(hand, FINGER_JOINTS[finger][3]);
 
-function fingerExtension(hand: DetectedHand, finger: Finger): number {
-  const [base, middleJoint, lastJoint, tip] = FINGER_JOINTS[finger].map((index) => pointAt(hand, index)) as [Point, Point, Point, Point];
-  const wrist = pointAt(hand, WRIST);
+function fingerExtension(points: Point[], finger: Finger): number {
+  const [base, middleJoint, lastJoint, tip] = FINGER_JOINTS[finger].map((index) => points[index]!) as [Point, Point, Point, Point];
+  const wrist = points[WRIST]!;
   const segments = [subtract(base, wrist), subtract(middleJoint, base), subtract(lastJoint, middleJoint), subtract(tip, lastJoint)];
   const totalBend = segments.slice(1).reduce((sum, segment, i) => sum + angleBetween(segments[i]!, segment), 0);
   return clamp(1 - totalBend / FULL_CURL_RADIANS, 0, 1);
 }
 
-function thumbPosition(hand: DetectedHand): ThumbPosition {
-  const palm = palmSize(hand);
-  const thumbTip = pointAt(hand, THUMB_TIP);
-  const relative = (index: number) => distance(thumbTip, pointAt(hand, index)) / palm;
-  const touchesAFingertip = FINGERS.some((finger) => distance(thumbTip, fingertipOf(hand, finger)) / palm < THUMB_TOUCH_DISTANCE);
+function thumbPosition(points: Point[]): ThumbPosition {
+  const palm = Math.max(distance(points[WRIST]!, points[MIDDLE_FINGER_BASE]!), MINIMUM_PALM_SIZE);
+  const thumbTip = points[THUMB_TIP]!;
+  const relative = (index: number) => distance(thumbTip, points[index]!) / palm;
+  const touchesAFingertip = FINGERS.some((finger) => relative(FINGER_JOINTS[finger][3]) < THUMB_TOUCH_DISTANCE);
   if (touchesAFingertip) return 'touching';
   if (relative(PINKY_BASE) < THUMB_ACROSS_DISTANCE) return 'across';
   if (relative(FINGER_JOINTS.index[0]) > THUMB_EXTENDED_DISTANCE) return 'extended';
   return 'alongside';
 }
 
-function spreadBetweenIndexAndPinky(hand: DetectedHand): number {
-  const indexDirection = subtract(fingertipOf(hand, 'index'), pointAt(hand, FINGER_JOINTS.index[0]));
-  const pinkyDirection = subtract(fingertipOf(hand, 'pinky'), pointAt(hand, FINGER_JOINTS.pinky[0]));
+function spreadBetweenIndexAndPinky(points: Point[]): number {
+  const indexDirection = subtract(points[FINGER_JOINTS.index[3]]!, points[FINGER_JOINTS.index[0]]!);
+  const pinkyDirection = subtract(points[FINGER_JOINTS.pinky[3]]!, points[FINGER_JOINTS.pinky[0]]!);
   return angleBetween(indexDirection, pinkyDirection);
 }
 
 export function describeHandPose(hand: DetectedHand): HandPose {
+  const points = shapePoints(hand);
   return {
     extension: {
-      index: fingerExtension(hand, 'index'),
-      middle: fingerExtension(hand, 'middle'),
-      ring: fingerExtension(hand, 'ring'),
-      pinky: fingerExtension(hand, 'pinky'),
+      index: fingerExtension(points, 'index'),
+      middle: fingerExtension(points, 'middle'),
+      ring: fingerExtension(points, 'ring'),
+      pinky: fingerExtension(points, 'pinky'),
     },
-    thumb: thumbPosition(hand),
-    spreadRadians: spreadBetweenIndexAndPinky(hand),
+    thumb: thumbPosition(points),
+    spreadRadians: spreadBetweenIndexAndPinky(points),
   };
 }
 

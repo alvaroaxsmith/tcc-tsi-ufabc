@@ -2,7 +2,7 @@ import type { Point } from '../../src/domain/recognition/geometry.util';
 import type { DetectedHand, Finger, HandSide, ThumbPosition } from '../../src/domain/recognition/hand.model';
 import type { FingerTarget, HandshapeDescriptor } from '../../src/domain/recognition/handshape.model';
 
-export type FingerState = 'extended' | 'curved' | 'closed';
+export type FingerState = 'extended' | 'halfBent' | 'curved' | 'closed';
 
 export type SyntheticHandOptions = {
   fingers: Record<Finger, FingerState>;
@@ -17,6 +17,7 @@ export type SyntheticHandOptions = {
 const DEGREE = Math.PI / 180;
 const JOINT_BENDS: Record<FingerState, [number, number, number]> = {
   extended: [0, 0, 0],
+  halfBent: [30 * DEGREE, 40 * DEGREE, 25 * DEGREE],
   curved: [40 * DEGREE, 50 * DEGREE, 40 * DEGREE],
   closed: [85 * DEGREE, 100 * DEGREE, 70 * DEGREE],
 };
@@ -116,6 +117,9 @@ export function handFor(descriptor: HandshapeDescriptor, overrides: Partial<Synt
 
 export const openHand = (overrides: Partial<SyntheticHandOptions> = {}): DetectedHand =>
   syntheticHand({ fingers: { index: 'extended', middle: 'extended', ring: 'extended', pinky: 'extended' }, thumb: 'extended', spread: 'apart', ...overrides });
+
+export const halfBentHand = (overrides: Partial<SyntheticHandOptions> = {}): DetectedHand =>
+  syntheticHand({ fingers: { index: 'halfBent', middle: 'halfBent', ring: 'halfBent', pinky: 'halfBent' }, thumb: 'across', spread: 'together', ...overrides });
 
 export const fist = (overrides: Partial<SyntheticHandOptions> = {}): DetectedHand =>
   syntheticHand({ fingers: { index: 'closed', middle: 'closed', ring: 'closed', pinky: 'closed' }, thumb: 'alongside', spread: 'together', ...overrides });

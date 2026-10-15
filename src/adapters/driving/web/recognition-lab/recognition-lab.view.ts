@@ -1,5 +1,6 @@
 import type { LabAnalysis } from '../../../../application/services/recognition-lab.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
+import { HANDSHAPE_HOLD_MS } from '../../../../domain/recognition/sign-evaluator.service';
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { MOVEMENT_NAMES, REGION_NAMES, TEXT } from '../shared/pt-br-text.data';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
@@ -59,7 +60,13 @@ export class RecognitionLabView {
       element('p', { class: 'lab-stars' }, [TEXT.challenge.starsLabel(evaluation.stars), ' · ', evaluation.correct ? TEXT.challenge.correct : TEXT.challenge.wrong]),
       element('dl', { class: 'lab-checks' }, [
         element('dt', {}, [TEXT.hints.hand]),
-        element('dd', {}, [verdict(evaluation.handshape), ' ', TEXT.lab.handshapeScore(Math.round(evaluation.bestHandshapeScore * PERCENT))]),
+        element('dd', {}, [
+          verdict(evaluation.handshape),
+          ' ',
+          TEXT.lab.handshapeScore(Math.round(evaluation.bestHandshapeScore * PERCENT)),
+          element('br'),
+          TEXT.lab.postureHeld(evaluation.postureHeldMs, HANDSHAPE_HOLD_MS),
+        ]),
         element('dt', {}, [TEXT.hints.place]),
         element('dd', {}, [verdict(evaluation.location), ' ', listOrNothing(evaluation.detectedRegions.map((region) => REGION_NAMES[region]))]),
         element('dt', {}, [TEXT.hints.movement]),

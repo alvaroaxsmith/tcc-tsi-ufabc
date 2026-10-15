@@ -42,6 +42,13 @@ describe('describeHandPose', () => {
   });
 });
 
+describe('world points', () => {
+  it('reads the handshape from the metric world points when the detector provides them', () => {
+    const hand = { ...fist(), worldPoints: openHand().points };
+    expect(describeHandPose(hand).extension.index).toBeGreaterThan(0.65);
+  });
+});
+
 describe('meanExtension', () => {
   it('is high for an open hand and low for a fist', () => {
     expect(meanExtension(describeHandPose(openHand()))).toBeGreaterThan(0.8);

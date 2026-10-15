@@ -28,7 +28,11 @@ describe('regionsOf', () => {
     expect(regions.has('arms')).toBe(true);
   });
 
-  it('assumes neutral space when no face is visible', () => {
-    expect([...regionsOf(handCenteredAt(0.5, 0.5), null, null)]).toEqual(['neutralSpace']);
+  it('grants no body region when no face is visible', () => {
+    expect([...regionsOf(handCenteredAt(0.5, 0.5), null, null)]).toEqual([]);
+  });
+
+  it('still detects both hands together when no face is visible', () => {
+    expect(regionsOf(handCenteredAt(0.5, 0.5), handCenteredAt(0.55, 0.5), null).has('hands')).toBe(true);
   });
 });

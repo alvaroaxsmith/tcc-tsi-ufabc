@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeHandPose } from '../../src/domain/recognition/hand.model';
 import { HANDSHAPE_CATALOG, findHandshape } from '../../src/domain/recognition/handshape-catalog.data';
 import { handshapeScore, matchesHandshape } from '../../src/domain/recognition/handshape.model';
-import { fist, handFor, openHand } from '../support/synthetic-hand.fixture';
+import { fist, halfBentHand, handFor, openHand } from '../support/synthetic-hand.fixture';
 
 const handshape = (id: number) => findHandshape(id)!;
 
@@ -34,6 +34,12 @@ describe('matchesHandshape', () => {
 
   it('rejects three raised fingers for the V hand', () => {
     expect(matchesHandshape(describeHandPose(handFor(handshape(78))), handshape(17))).toBe(false);
+  });
+});
+
+describe('ambiguous fingers', () => {
+  it.each([1, 2, 3, 5, 11, 39])('half-bent fingers do not pass as handshape %i', (id) => {
+    expect(matchesHandshape(describeHandPose(halfBentHand()), handshape(id))).toBe(false);
   });
 });
 

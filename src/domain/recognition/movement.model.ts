@@ -23,9 +23,10 @@ export type MovementFamily =
   | 'handShapeChange'
   | 'wristRotation';
 
-export type MovementSample = { dominant: DetectedHand; base: DetectedHand | null; face: FaceBox | null };
+export type MovementSample = { timestampMs: number; dominant: DetectedHand; base: DetectedHand | null; face: FaceBox | null };
 
-const MINIMUM_SAMPLES = 4;
+const MINIMUM_SAMPLES = 3;
+const MINIMUM_DURATION_MS = 250;
 const SMOOTHING_WINDOW = 3;
 const STILL_MAXIMUM_PATH = 0.8;
 const LINEAR_MINIMUM_STRAIGHTNESS = 0.6;
@@ -37,7 +38,7 @@ const CONTACT_DISTANCE_IN_PALMS = 0.6;
 const FACE_CONTACT_HALF_WIDTH = 0.5;
 const FACE_CONTACT_HALF_HEIGHT = 0.6;
 const HAND_DISTANCE_CHANGE_IN_PALMS = 0.6;
-const MINIMUM_SAMPLES_WITH_BOTH_HANDS = 4;
+const MINIMUM_SAMPLES_WITH_BOTH_HANDS = 3;
 const HAND_SHAPE_CHANGE_MINIMUM = 0.35;
 const WRIST_ROTATION_MINIMUM = (50 * Math.PI) / 180;
 
@@ -163,8 +164,9 @@ function unwrap(angles: number[]): number[] {
 }
 
 export function detectMovements(samples: readonly MovementSample[]): Set<MovementFamily> {
-  if (samples.length < MINIMUM_SAMPLES) return new Set();
   const list = [...samples];
+  const durationMs = (list.at(-1)?.timestampMs ?? 0) - (list[0]?.timestampMs ?? 0);
+  if (list.length < MINIMUM_SAMPLES || durationMs < MINIMUM_DURATION_MS) return new Set();
   const scale = median(list.map((sample) => palmSize(sample.dominant)));
   const families = new Set<MovementFamily>([...trajectoryFamilies(list, scale), ...handDistanceFamilies(list, scale)]);
   if (list.some((sample) => touchesFace(sample) || touchesBaseHand(sample, scale))) families.add('contact');

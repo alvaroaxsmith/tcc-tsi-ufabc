@@ -35,6 +35,7 @@ function toDetectedHands(result: HandLandmarkerResult, aspectRatio: number): Det
   return result.landmarks.map((points, index) => ({
     side: (result.handedness[index]?.[0]?.categoryName ?? 'Right') as HandSide,
     points: points.map(({ x, y, z }) => ({ x: x * aspectRatio, y, z: z * aspectRatio })),
+    worldPoints: result.worldLandmarks[index]?.map(({ x, y, z }) => ({ x, y, z })),
   }));
 }
 

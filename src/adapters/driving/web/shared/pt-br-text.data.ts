@@ -92,6 +92,7 @@ export const TEXT = {
     expected: 'Esperado',
     detected: 'Detectado',
     handshapeScore: (percent: number) => `Melhor semelhança da mão: ${percent}%`,
+    postureHeld: (heldMs: number, requiredMs: number) => `Mão mantida por ${Math.round(heldMs)} ms, de ${requiredMs} ms exigidos`,
     framesWithHands: (count: number) => plural(count, 'quadro com mãos', 'quadros com mãos'),
     performance: (fps: number, inferenceMs: number) =>
       `${fps.toFixed(0)} quadros por segundo · ${inferenceMs.toFixed(0)} ms por quadro`,

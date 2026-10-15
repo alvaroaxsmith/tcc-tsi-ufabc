@@ -25,7 +25,7 @@ const handsAreClose = (dominant: DetectedHand, base: DetectedHand): boolean =>
   planarDistance(handCenter(dominant), handCenter(base)) / palmSize(dominant) <= HANDS_CLOSE_IN_PALMS;
 
 export function regionsOf(dominant: DetectedHand, base: DetectedHand | null, face: FaceBox | null): Set<BodyRegion> {
-  const regions = new Set<BodyRegion>(face ? regionsAroundFace(dominant, face) : ['neutralSpace']);
+  const regions = new Set<BodyRegion>(face ? regionsAroundFace(dominant, face) : []);
   if (base && handsAreClose(dominant, base)) {
     regions.add('hands');
     regions.add('arms');

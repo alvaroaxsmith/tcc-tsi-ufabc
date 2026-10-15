@@ -9,9 +9,14 @@ export const FRAME_INTERVAL_MS = 66;
 
 export type HandAt = (progress: number, frameIndex: number) => DetectedHand[];
 
-export function recordFrames(handsAt: HandAt, face: FaceBox | null = FACE, frameCount = FRAME_COUNT): PlayerFrame[] {
+export function recordFrames(
+  handsAt: HandAt,
+  face: FaceBox | null = FACE,
+  frameCount = FRAME_COUNT,
+  intervalMs = FRAME_INTERVAL_MS,
+): PlayerFrame[] {
   return Array.from({ length: frameCount }, (_, i) => ({
-    timestampMs: i * FRAME_INTERVAL_MS,
+    timestampMs: i * intervalMs,
     face,
     hands: handsAt(i / (frameCount - 1), i),
   }));
@@ -20,7 +25,7 @@ export function recordFrames(handsAt: HandAt, face: FaceBox | null = FACE, frame
 export function samplesOf(frames: PlayerFrame[]): MovementSample[] {
   return frames
     .filter((frame) => frame.hands.length > 0)
-    .map((frame) => ({ dominant: frame.hands[0]!, base: frame.hands[1] ?? null, face: frame.face }));
+    .map((frame) => ({ timestampMs: frame.timestampMs, dominant: frame.hands[0]!, base: frame.hands[1] ?? null, face: frame.face }));
 }
 
 export const circlePath = (centerX: number, centerY: number, radius: number) => (progress: number) => ({
@@ -37,3 +42,5 @@ export const backAndForthPath = (centerX: number, centerY: number, amplitude: nu
   x: centerX + Math.sin(progress * cycles * 2 * Math.PI) * amplitude,
   y: centerY,
 });
+
+export const durationFrames = (durationMs: number, intervalMs = FRAME_INTERVAL_MS): number => Math.round(durationMs / intervalMs) + 1;

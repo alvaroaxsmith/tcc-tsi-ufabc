@@ -1,6 +1,6 @@
 # 2. Reconhecimento por parâmetros da Libras
 
-**Situação:** aceita, em 15/10/2026. Substitui o reconhecimento por comparação com gravações de referência.
+**Situação:** aceita, em 15/10/2026. Substitui o reconhecimento por comparação com gravações de referência. Os limiares e as regras de tempo foram ajustados pela [decisão 5](0005-precisao-do-reconhecimento.md).
 
 ## Contexto
 
@@ -12,7 +12,7 @@ O Glossário Librateca descreve cada variação de sinal por três parâmetros d
 
 O jogo confere os três parâmetros no gesto de cada jogador. Cada parâmetro certo vale uma estrela.
 
-1. **Configuração de mão.** O MediaPipe Hand Landmarker entrega 21 pontos de cada mão. O domínio calcula quanto cada dedo está estendido e onde está o polegar. Cada configuração de mão do deck foi descrita em regras no arquivo `src/domain/recognition/handshape-catalog.data.ts`, a partir das fotos do glossário. A mão é aceita quando a semelhança fica acima de 85% em pelo menos 3 quadros.
+1. **Configuração de mão.** O MediaPipe Hand Landmarker entrega 21 pontos de cada mão. O domínio calcula quanto cada dedo está estendido e onde está o polegar. Cada configuração de mão do deck foi descrita em regras no arquivo `src/domain/recognition/handshape-catalog.data.ts`, a partir das fotos do glossário. A mão é aceita quando a semelhança fica acima de 85% por um tempo mínimo, definido na decisão 5.
 2. **Locação.** O MediaPipe Face Detector encontra o rosto. A posição da mão em relação ao rosto define a região: cabeça, pescoço, tronco ou espaço neutro. Duas mãos próximas contam como a locação "mãos".
 3. **Movimento.** A trajetória do punho e a forma da mão ao longo do tempo indicam famílias de movimento: reto, circular, vai e volta, repetido, toque, aproximação, separação, mudança dos dedos e giro do pulso. Os 27 tipos de movimento do glossário foram agrupados nessas famílias em `src/domain/recognition/librateca-mapping.data.ts`.
 
