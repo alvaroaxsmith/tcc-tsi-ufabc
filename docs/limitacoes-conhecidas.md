@@ -7,7 +7,10 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Testes só com dados sintéticos.** As regras foram verificadas com mãos geradas no código e com a câmera simulada do navegador. Nenhum teste foi feito ainda com pessoas reais sinalizando. Os limiares precisam ser calibrados no "Laboratório" com crianças e intérpretes.
 - **Configurações de mão parecidas.** As configurações 1, 2, 3 e 11 diferem só pelo polegar. A 45 e a 49 são iguais para a câmera, assim como a 17 e a 54 e a 9 e a 73. O jogo as trata como equivalentes.
 - **Catálogo restrito ao deck.** Só as 17 configurações de mão usadas pelos 10 termos têm regras. Um termo novo pode exigir novas regras.
+- **Mais rígido que antes.** Desde a decisão 5, o jogo exige 450 ms de mão mantida, duas mãos nos sinais de duas mãos e rosto visível para o local. Crianças podem ter sinais certos recusados até a calibração com pessoas reais. O juiz corrige esses casos.
+- **Orientação da palma não conferida.** Sinais que diferem só pela direção da palma contam como iguais. Resolver exige anotar a orientação de cada variação.
 - **Espaço neutro e tronco se confundem.** Uma câmera comum não mede profundidade, então uma mão na frente do peito e uma mão encostada no peito parecem iguais. Ambas valem como as duas locações.
+- **Local sem rosto.** Se o rosto não aparece, o local não vale estrela, exceto "mãos" com as duas mãos juntas.
 - **Locações "braços" e "pernas".** "Braços" é aceita quando as duas mãos ficam próximas. "Pernas" fica fora do enquadramento e não é conferida.
 - **Movimentos sutis.** "Vibrar os dedos", "torcer o pulso" e "de esfregar" são detectados de forma aproximada, pelas famílias "mudança dos dedos", "giro do pulso" e "toque".
 - **Sinais diferentes com os mesmos parâmetros** contam como certos. A conferência é tolerante por escolha, para não frustrar as crianças.
@@ -17,12 +20,16 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 
 - **Enquadramento de vários jogadores.** Com 3 ou 4 jogadores, todos precisam caber na câmera frontal. Se um rosto sumir, as mãos daquela pessoa podem ficar sem dono naquele quadro.
 - **Ordem dos jogadores.** Os jogadores são numerados da esquerda para a direita na tela. Se trocarem de lugar no meio da partida, os pontos vão para a posição, não para a pessoa.
-- **Mesmo aparelho.** Ainda não há modo em rede, com um celular por jogador.
+- **Conexão do modo online.** Sem servidor de retransmissão, redes de escola e algumas operadoras de celular podem bloquear a conexão direta entre aparelhos. O jogo avisa depois de 20 segundos sem resposta. Os retransmissores públicos da rede Nostr não têm garantia de funcionamento.
+- **Anfitrião obrigatório.** Se o anfitrião sair ou perder a conexão, a partida termina para todos. Quem cai no meio da partida não consegue voltar, porque a sala só aceita novos jogadores antes do início.
+- **Aviso de saída lento.** A saída de um aparelho pode levar uns 13 segundos para ser percebida pelos outros.
+- **Confiança no aparelho de cada jogador.** No modo online, cada celular avalia o próprio sinal. Um aparelho alterado poderia enviar estrelas falsas, dentro do limite de 0 a 3. Para um jogo escolar, o anfitrião corrige pelo botão "Corrigir".
 
 ## Conteúdo e dados
 
 - **Vocabulário técnico.** O glossário não tem termos básicos como água, sol e chuva. O deck usa termos de biologia e física.
 - **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". Falta a autorização formal da autora para usar os vídeos e os dados.
+- **Site público.** O jogo publicado no Cloudflare Pages fica acessível a quem tiver o endereço, com os dados do glossário dentro dele, mesmo com o repositório privado.
 - **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
 - **API sem documentação.** O retrato do deck foi gerado em 15/10/2026. Se o glossário mudar, é preciso rodar `npm run glossary` de novo e revisar o catálogo de mãos.
 

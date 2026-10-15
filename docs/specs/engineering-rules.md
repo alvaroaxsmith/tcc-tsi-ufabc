@@ -61,7 +61,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 | `.script.mjs` | Node scripts for setup and tooling | `prepare-mediapipe.script.mjs` |
 
 - A spec keeps the full name of the file it covers, so `sign-evaluator.service.ts` is tested by `sign-evaluator.service.spec.ts`.
-- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`.
+- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc` and the Cloudflare `public/_headers` file.
 - Third-party assets keep their upstream names. OpenMoji icons are named by Unicode code point, such as `public/openmoji/1F91F.svg`.
 
 ## 5. Tests
@@ -70,7 +70,8 @@ The code is organized as ports and adapters. Dependencies always point inward.
 - Domain and application code is developed test-first: write a failing spec, make it pass, then refactor.
 - Application services are tested with fakes for every port. Specs never touch the camera, the network or the DOM.
 - Randomness is injected. Specs use a seeded generator so every run is reproducible.
-- Test names describe behavior in plain English, such as `recognizes a sign performed by a left-handed signer`.
+- Test names describe behavior in plain English, such as `accepts a left-handed signer`.
+- Recognition changes follow `.claude/skills/sign-recognition-precision/SKILL.md`: every accepted sign needs near-miss specs that must be rejected.
 
 ## 6. Open source and cost
 
@@ -79,6 +80,8 @@ The code is organized as ports and adapters. Dependencies always point inward.
 - No paid service and no server. The game runs in the browser and processes the camera on the device.
 - Camera frames never leave the device and nothing from the camera is stored.
 - Third-party content that the project may not redistribute, such as the glossary videos, is only embedded from its original host, never downloaded or re-hosted.
+- Messages from other devices in the online mode are untrusted. They are parsed and validated in the domain (`room-message.model.ts`) before any use, and only the host may change the match state.
+- Only nicknames, stars and verdicts may travel between devices. Camera data never does.
 - The game never calls an undocumented external API at runtime. Data from such APIs is copied into a versioned snapshot by a script.
 
 ## 7. Accessibility
