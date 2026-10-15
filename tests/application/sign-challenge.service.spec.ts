@@ -33,7 +33,7 @@ describe('SignChallengeService', () => {
     expect(service.currentTerm()?.word).toBe('Sistema Solar');
   });
 
-  it('captures every player at once during the five-second window', async () => {
+  it('captures every player at once during the signing window', async () => {
     service.revealCard();
     capture.willCapture([solarSystemSign(), []]);
     await service.playRound();
