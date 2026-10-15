@@ -1,0 +1,31 @@
+# Limitações conhecidas
+
+Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como pode ser tratada.
+
+## Reconhecimento
+
+- **Testes só com dados sintéticos.** As regras foram verificadas com mãos geradas no código e com a câmera simulada do navegador. Nenhum teste foi feito ainda com pessoas reais sinalizando. Os limiares precisam ser calibrados no "Laboratório" com crianças e intérpretes.
+- **Configurações de mão parecidas.** As configurações 1, 2, 3 e 11 diferem só pelo polegar. A 45 e a 49 são iguais para a câmera, assim como a 17 e a 54 e a 9 e a 73. O jogo as trata como equivalentes.
+- **Catálogo restrito ao deck.** Só as 17 configurações de mão usadas pelos 10 termos têm regras. Um termo novo pode exigir novas regras.
+- **Espaço neutro e tronco se confundem.** Uma câmera comum não mede profundidade, então uma mão na frente do peito e uma mão encostada no peito parecem iguais. Ambas valem como as duas locações.
+- **Locações "braços" e "pernas".** "Braços" é aceita quando as duas mãos ficam próximas. "Pernas" fica fora do enquadramento e não é conferida.
+- **Movimentos sutis.** "Vibrar os dedos", "torcer o pulso" e "de esfregar" são detectados de forma aproximada, pelas famílias "mudança dos dedos", "giro do pulso" e "toque".
+- **Sinais diferentes com os mesmos parâmetros** contam como certos. A conferência é tolerante por escolha, para não frustrar as crianças.
+- **Sem expressão facial.** As expressões não manuais da Libras não são conferidas.
+
+## Jogo
+
+- **Enquadramento de vários jogadores.** Com 3 ou 4 jogadores, todos precisam caber na câmera frontal. Se um rosto sumir, as mãos daquela pessoa podem ficar sem dono naquele quadro.
+- **Ordem dos jogadores.** Os jogadores são numerados da esquerda para a direita na tela. Se trocarem de lugar no meio da partida, os pontos vão para a posição, não para a pessoa.
+- **Mesmo aparelho.** Ainda não há modo em rede, com um celular por jogador.
+
+## Conteúdo e dados
+
+- **Vocabulário técnico.** O glossário não tem termos básicos como água, sol e chuva. O deck usa termos de biologia e física.
+- **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". Falta a autorização formal da autora para usar os vídeos e os dados.
+- **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
+- **API sem documentação.** O retrato do deck foi gerado em 15/10/2026. Se o glossário mudar, é preciso rodar `npm run glossary` de novo e revisar o catálogo de mãos.
+
+## Desempenho
+
+- **Medição em ambiente simulado.** Os números de desempenho vieram de um navegador sem GPU num computador. É preciso medir em celulares reais, principalmente nos mais simples.

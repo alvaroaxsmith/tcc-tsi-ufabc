@@ -1,0 +1,39 @@
+import type { DetectedHand } from '../../src/domain/recognition/hand.model';
+import type { MovementSample } from '../../src/domain/recognition/movement.model';
+import type { FaceBox, PlayerFrame } from '../../src/domain/recognition/player-frame.model';
+
+export const FACE: FaceBox = { centerX: 0.5, centerY: 0.3, width: 0.15, height: 0.18 };
+export const HAND_SIZE = 0.08;
+export const FRAME_COUNT = 30;
+export const FRAME_INTERVAL_MS = 66;
+
+export type HandAt = (progress: number, frameIndex: number) => DetectedHand[];
+
+export function recordFrames(handsAt: HandAt, face: FaceBox | null = FACE, frameCount = FRAME_COUNT): PlayerFrame[] {
+  return Array.from({ length: frameCount }, (_, i) => ({
+    timestampMs: i * FRAME_INTERVAL_MS,
+    face,
+    hands: handsAt(i / (frameCount - 1), i),
+  }));
+}
+
+export function samplesOf(frames: PlayerFrame[]): MovementSample[] {
+  return frames
+    .filter((frame) => frame.hands.length > 0)
+    .map((frame) => ({ dominant: frame.hands[0]!, base: frame.hands[1] ?? null, face: frame.face }));
+}
+
+export const circlePath = (centerX: number, centerY: number, radius: number) => (progress: number) => ({
+  x: centerX + Math.cos(progress * 2 * Math.PI) * radius,
+  y: centerY + Math.sin(progress * 2 * Math.PI) * radius,
+});
+
+export const linePath = (fromX: number, fromY: number, toX: number, toY: number) => (progress: number) => ({
+  x: fromX + (toX - fromX) * progress,
+  y: fromY + (toY - fromY) * progress,
+});
+
+export const backAndForthPath = (centerX: number, centerY: number, amplitude: number, cycles: number) => (progress: number) => ({
+  x: centerX + Math.sin(progress * cycles * 2 * Math.PI) * amplitude,
+  y: centerY,
+});

@@ -1,0 +1,59 @@
+import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
+
+export type FingerTarget = 'extended' | 'curved' | 'closed' | 'open' | 'any';
+
+export type ThumbTarget = ThumbPosition | 'any';
+
+export type SpreadTarget = 'together' | 'apart' | 'any';
+
+export type HandshapeDescriptor = {
+  id: number;
+  description: string;
+  fingers: Record<Finger, FingerTarget>;
+  thumb: ThumbTarget;
+  spread: SpreadTarget;
+};
+
+type Band = { min: number; max: number };
+
+const FINGER_BANDS: Record<Exclude<FingerTarget, 'any'>, Band> = {
+  extended: { min: 0.65, max: 1 },
+  curved: { min: 0.25, max: 0.75 },
+  closed: { min: 0, max: 0.35 },
+  open: { min: 0.3, max: 1 },
+};
+
+const SOFT_MARGIN = 0.2;
+const FINGER_WEIGHT = 1;
+const THUMB_WEIGHT = 0.5;
+const SPREAD_WEIGHT = 0.5;
+const SPREAD_APART_RADIANS = (22 * Math.PI) / 180;
+
+export const HANDSHAPE_MATCH_THRESHOLD = 0.85;
+
+function bandScore(value: number, band: Band): number {
+  const outside = value < band.min ? band.min - value : value > band.max ? value - band.max : 0;
+  return Math.max(0, 1 - outside / SOFT_MARGIN);
+}
+
+const fingerScore = (extension: number, target: FingerTarget): number =>
+  target === 'any' ? 1 : bandScore(extension, FINGER_BANDS[target]);
+
+const thumbScore = (thumb: ThumbPosition, target: ThumbTarget): number => (target === 'any' || target === thumb ? 1 : 0);
+
+function spreadScore(spreadRadians: number, target: SpreadTarget): number {
+  if (target === 'any') return 1;
+  const isApart = spreadRadians >= SPREAD_APART_RADIANS;
+  return (target === 'apart') === isApart ? 1 : 0;
+}
+
+export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
+  const fingersTotal = FINGERS.reduce((sum, finger) => sum + FINGER_WEIGHT * fingerScore(pose.extension[finger], descriptor.fingers[finger]), 0);
+  const thumbTotal = THUMB_WEIGHT * thumbScore(pose.thumb, descriptor.thumb);
+  const spreadTotal = SPREAD_WEIGHT * spreadScore(pose.spreadRadians, descriptor.spread);
+  const maximum = FINGERS.length * FINGER_WEIGHT + THUMB_WEIGHT + SPREAD_WEIGHT;
+  return (fingersTotal + thumbTotal + spreadTotal) / maximum;
+}
+
+export const matchesHandshape = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
+  handshapeScore(pose, descriptor) >= HANDSHAPE_MATCH_THRESHOLD;

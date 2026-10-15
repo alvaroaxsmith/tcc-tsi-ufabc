@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { describeHandPose, meanExtension, palmOrientationRadians, palmSize } from '../../src/domain/recognition/hand.model';
+import { fist, openHand, syntheticHand } from '../support/synthetic-hand.fixture';
+
+describe('describeHandPose', () => {
+  it('reads every finger of an open hand as extended', () => {
+    const pose = describeHandPose(openHand());
+    Object.values(pose.extension).forEach((extension) => expect(extension).toBeGreaterThan(0.65));
+  });
+
+  it('reads every finger of a fist as closed', () => {
+    const pose = describeHandPose(fist());
+    Object.values(pose.extension).forEach((extension) => expect(extension).toBeLessThan(0.35));
+  });
+
+  it('reads curved fingers between extended and closed', () => {
+    const pose = describeHandPose(
+      syntheticHand({ fingers: { index: 'curved', middle: 'curved', ring: 'curved', pinky: 'curved' }, thumb: 'extended', spread: 'together' }),
+    );
+    Object.values(pose.extension).forEach((extension) => {
+      expect(extension).toBeGreaterThan(0.25);
+      expect(extension).toBeLessThan(0.75);
+    });
+  });
+
+  it.each(['extended', 'alongside', 'across', 'touching'] as const)('recognizes the thumb %s', (thumb) => {
+    const hand = syntheticHand({ fingers: { index: 'curved', middle: 'curved', ring: 'curved', pinky: 'curved' }, thumb, spread: 'together' });
+    expect(describeHandPose(hand).thumb).toBe(thumb);
+  });
+
+  it('tells spread fingers from fingers held together', () => {
+    const apart = describeHandPose(openHand({ spread: 'apart' })).spreadRadians;
+    const together = describeHandPose(openHand({ spread: 'together' })).spreadRadians;
+    expect(apart).toBeGreaterThan(together);
+  });
+
+  it('does not depend on hand size or position', () => {
+    const small = describeHandPose(openHand({ size: 0.05, wrist: { x: 0.2, y: 0.3 } }));
+    const large = describeHandPose(openHand({ size: 0.2, wrist: { x: 0.7, y: 0.8 } }));
+    expect(small.extension.index).toBeCloseTo(large.extension.index, 6);
+    expect(small.thumb).toBe(large.thumb);
+  });
+});
+
+describe('meanExtension', () => {
+  it('is high for an open hand and low for a fist', () => {
+    expect(meanExtension(describeHandPose(openHand()))).toBeGreaterThan(0.8);
+    expect(meanExtension(describeHandPose(fist()))).toBeLessThan(0.2);
+  });
+});
+
+describe('palmSize and palmOrientationRadians', () => {
+  it('measure the hand from wrist to the middle finger base', () => {
+    expect(palmSize(openHand({ size: 0.1 }))).toBeCloseTo(0.1);
+  });
+
+  it('follows the rotation of the hand', () => {
+    const upright = palmOrientationRadians(openHand());
+    const rotated = palmOrientationRadians(openHand({ rotationRadians: Math.PI / 2 }));
+    expect(Math.abs(rotated - upright)).toBeCloseTo(Math.PI / 2);
+  });
+});

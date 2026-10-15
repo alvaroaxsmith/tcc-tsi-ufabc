@@ -1,0 +1,22 @@
+# Science Signs
+
+Prototype for a UFABC undergraduate thesis: a card game where children answer science cards with Libras signs through the phone camera. Signs come from a snapshot of the Glossário Librateca, and recognition checks the handshape, location and movement parameters of each sign.
+
+Follow every rule in [docs/specs/engineering-rules.md](docs/specs/engineering-rules.md). In short:
+
+- Code, identifiers, file names and comments in English. User-facing text in Brazilian Portuguese.
+- No comments in code. Clean code with intention-revealing names and small functions.
+- Hexagonal architecture: `src/domain`, `src/application` with ports and services, `src/adapters`, wired only in `src/main.ts`.
+- kebab-case file names with a role suffix: `.model`, `.service`, `.util`, `.data`, `.port`, `.adapter`, `.controller`, `.view`, `.spec`.
+- Test-first for domain and application code, with fakes for every port.
+- Record every architecture, recognition, game-rule or third-party-data decision in `docs/decisoes/` and every known limitation in `docs/limitacoes-conhecidas.md`, both in Brazilian Portuguese.
+
+Commands:
+
+```bash
+npm install     # also copies the MediaPipe runtime and downloads the models into public/mediapipe
+npm test        # runs the specs
+npm run dev     # HTTPS dev server reachable from a phone on the same network
+npm run build   # type-checks and builds into dist/
+npm run glossary # refreshes the deck snapshot from the Glossário Librateca API
+```

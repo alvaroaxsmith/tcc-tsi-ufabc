@@ -1,0 +1,3 @@
+export const SIGNING_WINDOW_MS = 5000;
+export const SIGNING_COUNTDOWN_SECONDS = 0;
+export const LAB_COUNTDOWN_SECONDS = 3;

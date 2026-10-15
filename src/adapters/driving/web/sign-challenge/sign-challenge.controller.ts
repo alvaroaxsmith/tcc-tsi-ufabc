@@ -1,0 +1,111 @@
+import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
+import type { PlayedRound, SignChallengeService } from '../../../../application/services/sign-challenge.service';
+import { DEFAULT_DECK_SIZE, winners } from '../../../../domain/challenge/sign-challenge.model';
+import type { SignEvaluation } from '../../../../domain/recognition/sign-evaluator.service';
+import { CameraPanelController } from '../shared/camera-panel.controller';
+import { TEXT } from '../shared/pt-br-text.data';
+import type { Screen } from '../shared/screen.model';
+import { SignChallengeView } from './sign-challenge.view';
+
+const CARD_FLIP_MS = 700;
+const DEFAULT_PLAYER_COUNT = 2;
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+function revealedVariation(evaluations: SignEvaluation[]): number {
+  const best = evaluations.find((evaluation) => evaluation.correct) ?? [...evaluations].sort((a, b) => b.stars - a.stars)[0];
+  return best?.variationIndex ?? 0;
+}
+
+export class SignChallengeController implements Screen {
+  private readonly camera: CameraPanelController;
+  private readonly view: SignChallengeView;
+  private playerCount = DEFAULT_PLAYER_COUNT;
+  private variationIndex = 0;
+  private isMounted = false;
+
+  constructor(
+    private readonly game: SignChallengeService,
+    preview: CameraPreview,
+  ) {
+    this.camera = new CameraPanelController(preview);
+    this.view = new SignChallengeView(this.camera.view.root, {
+      choosePlayerCount: (count) => this.choosePlayerCount(count),
+      start: () => this.start(),
+      flipCard: () => void this.flipCard(),
+      toggleCorrect: (playerIndex) => this.toggleCorrect(playerIndex),
+      nextCard: () => this.nextCard(),
+      playAgain: () => void this.showSetup(),
+    });
+  }
+
+  async mount(container: HTMLElement): Promise<void> {
+    this.isMounted = true;
+    container.append(this.view.root);
+    await this.showSetup();
+  }
+
+  unmount(): void {
+    this.isMounted = false;
+    this.camera.release();
+    this.view.root.remove();
+  }
+
+  private async showSetup(): Promise<void> {
+    this.view.showSetup(this.playerCount);
+    await this.camera.connect();
+  }
+
+  private choosePlayerCount(count: number): void {
+    this.playerCount = count;
+    this.view.showSetup(count);
+  }
+
+  private start(): void {
+    const names = Array.from({ length: this.playerCount }, (_, i) => TEXT.challenge.playerName(i + 1));
+    const challenge = this.game.start(names, DEFAULT_DECK_SIZE);
+    this.camera.disconnect();
+    this.view.showWaiting(challenge);
+  }
+
+  private async flipCard(): Promise<void> {
+    const challenge = this.game.revealCard();
+    const term = this.game.currentTerm();
+    if (!term) return;
+    this.view.message.hide();
+    this.view.showSigning(challenge, term);
+    const cameraReady = await this.camera.connect();
+    await wait(CARD_FLIP_MS);
+    if (!this.isMounted) return;
+    const round = cameraReady ? await this.captureRound() : null;
+    this.camera.disconnect();
+    if (!round) this.view.message.show(TEXT.camera.unavailable, 'error');
+    this.variationIndex = round ? revealedVariation(round.evaluations) : 0;
+    this.showReveal(round?.challenge ?? this.game.scoreWithoutCamera());
+  }
+
+  private async captureRound(): Promise<PlayedRound | null> {
+    try {
+      return await this.camera.runCapture((onProgress) => this.game.playRound(onProgress));
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
+  }
+
+  private showReveal(challenge = this.game.challenge): void {
+    const term = this.game.currentTerm();
+    if (term) this.view.showReveal(challenge, term, this.variationIndex);
+  }
+
+  private toggleCorrect(playerIndex: number): void {
+    this.showReveal(this.game.toggleCorrect(playerIndex));
+  }
+
+  private nextCard(): void {
+    const challenge = this.game.nextCard();
+    this.view.message.hide();
+    if (challenge.phase === 'finished') this.view.showFinished(challenge, winners(challenge));
+    else this.view.showWaiting(challenge);
+  }
+}
