@@ -20,7 +20,7 @@ export const MAXIMUM_DECK_SIZE = 8;
 export const MAXIMUM_PLAYERS = 4;
 const STREAK_BONUS_PER_CARD = 1;
 export const REFEREE_ACCEPTED_MINIMUM_STARS = 2;
-const NO_SCORE: RoundScore = { stars: 0, correct: false };
+export const NO_SCORE: RoundScore = { stars: 0, correct: false };
 
 function shuffle<T>(items: readonly T[], random: () => number): T[] {
   const shuffled = [...items];
@@ -36,9 +36,10 @@ export function startChallenge(
   playerNames: readonly string[],
   deckSize: number,
   random: () => number,
+  maximumPlayers = MAXIMUM_PLAYERS,
 ): SignChallenge {
   if (playerNames.length === 0) throw new Error('A sign challenge needs at least one player');
-  const players = playerNames.slice(0, MAXIMUM_PLAYERS).map((name) => ({ name, score: 0, streak: 0, bestStreak: 0 }));
+  const players = playerNames.slice(0, maximumPlayers).map((name) => ({ name, score: 0, streak: 0, bestStreak: 0 }));
   return {
     deck: shuffle(cardSlugs, random).slice(0, Math.min(deckSize, MAXIMUM_DECK_SIZE)),
     cardIndex: 0,

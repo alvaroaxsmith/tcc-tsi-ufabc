@@ -16,6 +16,10 @@
   --player-1: #f77f00;
   --player-2: #1f8a70;
   --player-3: #d62e7a;
+  --player-4: #0077b6;
+  --player-5: #9c6644;
+  --player-6: #6a994e;
+  --player-7: #c1121f;
   --radius: 18px;
   --shadow: 0 2px 0 rgba(29, 24, 56, 0.12), 0 8px 24px rgba(29, 24, 56, 0.08);
   --touch: 48px;
@@ -411,6 +415,22 @@ h3 {
   --player-color: var(--player-3);
 }
 
+.player-4 {
+  --player-color: var(--player-4);
+}
+
+.player-5 {
+  --player-color: var(--player-5);
+}
+
+.player-6 {
+  --player-color: var(--player-6);
+}
+
+.player-7 {
+  --player-color: var(--player-7);
+}
+
 .setup-hint {
   margin: 0;
   color: var(--ink-soft);
@@ -421,11 +441,12 @@ h3 {
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .score {
-  flex: 1;
+  flex: 1 1 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -847,6 +868,105 @@ h3 {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.85rem;
+}
+
+.field-label {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.text-input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.text-input:focus {
+  border-color: var(--primary);
+}
+
+.code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+.room-card {
+  align-items: center;
+  text-align: center;
+}
+
+.room-code {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+
+.lobby-players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lobby-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 6px solid var(--player-color);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.lobby-player-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.lobby-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lobby-tag.is-self {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.waiting-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.deck-pile:disabled {
+  cursor: default;
+  opacity: 0.85;
 }
 
 @keyframes tick {

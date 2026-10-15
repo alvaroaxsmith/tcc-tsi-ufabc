@@ -18,7 +18,8 @@ export class HomeView {
       element('p', { class: 'home-tagline' }, [TEXT.appTagline]),
     ]),
     element('nav', { class: 'home-menu' }, [
-      menuLink('play', '1F0CF', TEXT.home.play, TEXT.home.playHint, 'is-primary'),
+      menuLink('online', '1F310', TEXT.home.online, TEXT.home.onlineHint, 'is-primary'),
+      menuLink('play', '1F0CF', TEXT.home.play, TEXT.home.playHint),
       menuLink('learn', '1F393', TEXT.home.learn, TEXT.home.learnHint),
       menuLink('lab', '1F52C', TEXT.home.lab, TEXT.home.labHint),
     ]),

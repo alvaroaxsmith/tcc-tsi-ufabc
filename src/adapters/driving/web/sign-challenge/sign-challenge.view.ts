@@ -53,14 +53,26 @@ export class SignChallengeView {
     ]);
   }
 
-  showWaiting(challenge: SignChallenge): void {
+  showWaiting(challenge: SignChallenge, canControl = true): void {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
       element('section', { class: 'deck-area' }, [
         element('p', { class: 'card-counter' }, [TEXT.challenge.cardCounter(challenge.cardIndex + 1, challenge.deck.length)]),
-        button([element('span', { class: 'deck-pile-mark' }, ['?'])], 'deck-pile', () => this.handlers.flipCard(), { 'aria-label': TEXT.challenge.flipCard }),
-        button(TEXT.challenge.flipCard, 'button is-primary is-large', () => this.handlers.flipCard()),
+        button([element('span', { class: 'deck-pile-mark' }, ['?'])], 'deck-pile', () => this.handlers.flipCard(), {
+          'aria-label': TEXT.challenge.flipCard,
+          disabled: !canControl,
+        }),
+        canControl
+          ? button(TEXT.challenge.flipCard, 'button is-primary is-large', () => this.handlers.flipCard())
+          : this.waitingNote(TEXT.online.waitingHostCard),
       ]),
+    ]);
+  }
+
+  showWaitingForOthers(challenge: SignChallenge, term: GlossaryTerm): void {
+    replaceChildren(this.content, [
+      this.scoreboard(challenge.players),
+      element('section', { class: 'signing-area' }, [this.cardFace(term), this.waitingNote(TEXT.online.waitingOthers)]),
     ]);
   }
 
@@ -75,7 +87,7 @@ export class SignChallengeView {
     ]);
   }
 
-  showReveal(challenge: SignChallenge, term: GlossaryTerm, variationIndex: number): void {
+  showReveal(challenge: SignChallenge, term: GlossaryTerm, variationIndex: number, canControl = true): void {
     const variation = term.variations[variationIndex] ?? term.variations[0]!;
     const isLastCard = challenge.cardIndex + 1 >= challenge.deck.length;
     replaceChildren(this.content, [
@@ -85,13 +97,15 @@ export class SignChallengeView {
         element('div', { class: 'reveal-sign' }, [this.cardFace(term), youTubeFrame(variation.youTubeId, TEXT.hints.playVideo(term.word))]),
         signHints(variation),
         sourceCredit(variation),
-        element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index))),
-        button(isLastCard ? TEXT.challenge.seeResults : TEXT.challenge.nextCard, 'button is-primary is-large', () => this.handlers.nextCard()),
+        element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index, canControl))),
+        canControl
+          ? button(isLastCard ? TEXT.challenge.seeResults : TEXT.challenge.nextCard, 'button is-primary is-large', () => this.handlers.nextCard())
+          : this.waitingNote(TEXT.online.waitingHostNext),
       ]),
     ]);
   }
 
-  showFinished(challenge: SignChallenge, winners: ChallengePlayer[]): void {
+  showFinished(challenge: SignChallenge, winners: ChallengePlayer[], canControl = true): void {
     const names = winners.map((player) => player.name).join(' e ');
     const ranking = [...challenge.players].sort((a, b) => b.score - a.score);
     replaceChildren(this.content, [
@@ -108,9 +122,15 @@ export class SignChallengeView {
             ]),
           ),
         ),
-        button(TEXT.challenge.playAgain, 'button is-primary is-large', () => this.handlers.playAgain()),
+        canControl
+          ? button(TEXT.challenge.playAgain, 'button is-primary is-large', () => this.handlers.playAgain())
+          : this.waitingNote(TEXT.online.waitingHostNext),
       ]),
     ]);
+  }
+
+  private waitingNote(text: string): HTMLElement {
+    return element('p', { class: 'waiting-note', role: 'status' }, [text]);
   }
 
   private cardFace(term: GlossaryTerm, className = ''): HTMLElement {
@@ -134,7 +154,7 @@ export class SignChallengeView {
     );
   }
 
-  private resultRow(challenge: SignChallenge, player: ChallengePlayer, index: number): HTMLLIElement {
+  private resultRow(challenge: SignChallenge, player: ChallengePlayer, index: number, canControl: boolean): HTMLLIElement {
     const outcome = challenge.outcomes[index]!;
     return element('li', { class: `result-row player-${index} ${outcome.correct ? 'is-correct' : 'is-wrong'}` }, [
       element('span', { class: 'result-name' }, [player.name]),
@@ -142,9 +162,10 @@ export class SignChallengeView {
       element('span', { class: 'result-verdict' }, [outcome.correct ? TEXT.challenge.correct : TEXT.challenge.wrong]),
       element('span', { class: 'result-points' }, [TEXT.challenge.points(outcome.points)]),
       outcome.streak > 1 && element('span', { class: 'result-streak' }, [TEXT.challenge.streak(outcome.streak)]),
-      button(TEXT.challenge.fixResult, 'button is-quiet result-fix', () => this.handlers.toggleCorrect(index), {
-        'aria-pressed': String(outcome.refereeAdjusted),
-      }),
+      canControl &&
+        button(TEXT.challenge.fixResult, 'button is-quiet result-fix', () => this.handlers.toggleCorrect(index), {
+          'aria-pressed': String(outcome.refereeAdjusted),
+        }),
     ]);
   }
 }

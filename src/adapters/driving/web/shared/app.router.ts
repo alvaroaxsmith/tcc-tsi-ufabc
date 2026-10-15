@@ -1,11 +1,20 @@
 import type { Screen, ScreenFactory } from './screen.model';
 
-export type Route = 'home' | 'learn' | 'play' | 'lab';
+export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab';
 
 const ROUTE_PREFIX = '#/';
+const QUERY_SEPARATOR = '?';
 const DEFAULT_ROUTE: Route = 'home';
 
-export const hrefTo = (route: Route): string => `${ROUTE_PREFIX}${route === DEFAULT_ROUTE ? '' : route}`;
+export const hrefTo = (route: Route, query?: Record<string, string>): string => {
+  const path = `${ROUTE_PREFIX}${route === DEFAULT_ROUTE ? '' : route}`;
+  return query ? `${path}${QUERY_SEPARATOR}${new URLSearchParams(query)}` : path;
+};
+
+export const absoluteUrlTo = (route: Route, query?: Record<string, string>): string =>
+  `${location.origin}${location.pathname}${hrefTo(route, query)}`;
+
+export const currentQuery = (): URLSearchParams => new URLSearchParams(location.hash.split(QUERY_SEPARATOR)[1] ?? '');
 
 export class AppRouter {
   private current: Screen | null = null;
@@ -21,7 +30,7 @@ export class AppRouter {
   }
 
   private currentRoute(): Route {
-    const path = location.hash.slice(ROUTE_PREFIX.length);
+    const path = location.hash.slice(ROUTE_PREFIX.length).split(QUERY_SEPARATOR)[0] ?? '';
     return path in this.screens ? (path as Route) : DEFAULT_ROUTE;
   }
 
