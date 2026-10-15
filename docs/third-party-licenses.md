@@ -20,7 +20,7 @@ OpenMoji attribution required by CC BY-SA 4.0: "All emojis designed by OpenMoji,
 | Service | Use | Cost |
 | --- | --- | --- |
 | Public Nostr relays, through Trystero | Let phones find each other before connecting directly | Free, no guarantee of availability |
-| Cloudflare Pages | Static hosting with HTTPS | Free plan |
+| Cloudflare Workers static assets | Static hosting with HTTPS, deployed by `wrangler` | Free plan |
 
 ## Content that is not open source
 

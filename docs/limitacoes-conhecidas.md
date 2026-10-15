@@ -29,7 +29,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 
 - **Vocabulário técnico.** O glossário não tem termos básicos como água, sol e chuva. O deck usa termos de biologia e física.
 - **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". Falta a autorização formal da autora para usar os vídeos e os dados.
-- **Site público.** O jogo publicado no Cloudflare Pages fica acessível a quem tiver o endereço, com os dados do glossário dentro dele, mesmo com o repositório privado.
+- **Site público.** O jogo publicado na Cloudflare fica acessível a quem tiver o endereço, com os dados do glossário dentro dele, mesmo com o repositório privado.
 - **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
 - **API sem documentação.** O retrato do deck foi gerado em 15/10/2026. Se o glossário mudar, é preciso rodar `npm run glossary` de novo e revisar o catálogo de mãos.
 

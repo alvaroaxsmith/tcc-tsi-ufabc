@@ -11,4 +11,4 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 | 5 | [Precisão do reconhecimento contra falsos positivos](0005-precisao-do-reconhecimento.md) | 15/10/2026 |
 | 6 | [Núcleo de reconhecimento em C11 e WebAssembly adiado](0006-nucleo-em-c11-adiado.md) | 15/10/2026 |
 | 7 | [Modo online com uma sala compartilhada](0007-modo-online.md) | 15/10/2026 |
-| 8 | [Hospedagem no Cloudflare Pages](0008-hospedagem-no-cloudflare-pages.md) | 15/10/2026 |
+| 8 | [Hospedagem na Cloudflare](0008-hospedagem-na-cloudflare.md) | 15/10/2026 |

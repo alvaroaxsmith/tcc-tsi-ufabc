@@ -61,7 +61,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 | `.script.mjs` | Node scripts for setup and tooling | `prepare-mediapipe.script.mjs` |
 
 - A spec keeps the full name of the file it covers, so `sign-evaluator.service.ts` is tested by `sign-evaluator.service.spec.ts`.
-- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc` and the Cloudflare `public/_headers` file.
+- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc`, `wrangler.jsonc` and the Cloudflare `public/_headers` file.
 - Third-party assets keep their upstream names. OpenMoji icons are named by Unicode code point, such as `public/openmoji/1F91F.svg`.
 
 ## 5. Tests
