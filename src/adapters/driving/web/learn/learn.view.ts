@@ -9,7 +9,11 @@ import { youTubeOnDemand } from '../shared/youtube-player.view';
 export class LearnView {
   readonly root: HTMLElement;
 
-  constructor(terms: readonly GlossaryTerm[], glossaryUrl: string) {
+  constructor(
+    terms: readonly GlossaryTerm[],
+    glossaryUrl: string,
+    private readonly onVideoPlayed?: (slug: string) => void,
+  ) {
     this.root = element('main', { class: 'screen learn-screen' }, [
       screenHeader(TEXT.learn.title, TEXT.learn.intro),
       element('ul', { class: 'term-list' }, terms.map((term) => this.termCard(term))),
@@ -26,7 +30,7 @@ export class LearnView {
     const show = (index: number) => {
       const variation = term.variations[index]!;
       replaceChildren(details, [
-        youTubeOnDemand(variation.youTubeId, TEXT.hints.playVideo(term.word)),
+        youTubeOnDemand(variation.youTubeId, TEXT.hints.playVideo(term.word), () => this.onVideoPlayed?.(term.slug)),
         signHints(variation),
         sourceCredit(variation),
       ]);

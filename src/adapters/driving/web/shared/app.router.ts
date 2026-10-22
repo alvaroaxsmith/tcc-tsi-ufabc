@@ -1,6 +1,6 @@
 import type { Screen, ScreenFactory } from './screen.model';
 
-export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab';
+export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab' | 'research';
 
 const ROUTE_PREFIX = '#/';
 const QUERY_SEPARATOR = '?';

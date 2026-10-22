@@ -61,6 +61,12 @@ describe('ResearchService', () => {
     expect(store.journeys.size).toBe(0);
   });
 
+  it('exposes the normalized participant code', () => {
+    const service = createService();
+    service.open('k7m2-qxab');
+    expect(service.participantCode).toBe(CODE);
+  });
+
   it('resumes a saved journey for the same code', () => {
     consentedService();
     expect(createService().open(CODE.toLowerCase())).toEqual({ kind: 'ready', stage: 'pretest' });

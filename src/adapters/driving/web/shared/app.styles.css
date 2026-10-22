@@ -1006,3 +1006,28 @@ h3 {
     transition: none !important;
   }
 }
+
+.research-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consent h2 {
+  font-size: 1.2rem;
+}
+
+.consent-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  font-weight: 700;
+}
+
+.consent-checkbox {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}

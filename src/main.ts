@@ -3,6 +3,8 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import './adapters/driving/web/shared/app.styles.css';
 import { BrowserCameraAdapter } from './adapters/driven/browser/browser-camera.adapter';
 import { BrowserSchedulerAdapter } from './adapters/driven/browser/browser-scheduler.adapter';
+import { HttpResearchLog } from './adapters/driven/browser/http-research-log.adapter';
+import { LocalStorageJourneyStore } from './adapters/driven/browser/local-storage-journey-store.adapter';
 import { VibrationHapticsAdapter } from './adapters/driven/browser/vibration-haptics.adapter';
 import { LandmarkOverlayAdapter } from './adapters/driven/mediapipe/landmark-overlay.adapter';
 import { MediaPipeSignCaptureAdapter } from './adapters/driven/mediapipe/mediapipe-sign-capture.adapter';
@@ -12,10 +14,12 @@ import { HomeController } from './adapters/driving/web/home/home.controller';
 import { LearnController } from './adapters/driving/web/learn/learn.controller';
 import { OnlineRoomController } from './adapters/driving/web/online-room/online-room.controller';
 import { RecognitionLabController } from './adapters/driving/web/recognition-lab/recognition-lab.controller';
+import { ResearchController } from './adapters/driving/web/research/research.controller';
 import { AppRouter } from './adapters/driving/web/shared/app.router';
 import { SignChallengeController } from './adapters/driving/web/sign-challenge/sign-challenge.controller';
 import { OnlineRoomService } from './application/services/online-room.service';
 import { RecognitionLabService } from './application/services/recognition-lab.service';
+import { ResearchService } from './application/services/research.service';
 import { SignChallengeService } from './application/services/sign-challenge.service';
 import { GLOSSARY_SOURCE_URL, SCIENCE_DECK } from './domain/glossary/science-deck.data';
 
@@ -27,6 +31,8 @@ const signCapture = new MediaPipeSignCaptureAdapter(
 const haptics = new VibrationHapticsAdapter();
 const roomTransport = new TrysteroRoomAdapter();
 const scheduler = new BrowserSchedulerAdapter();
+const journeyStore = new LocalStorageJourneyStore();
+const researchLog = new HttpResearchLog();
 
 new AppRouter(document.getElementById('app')!, {
   home: () => new HomeController(),
@@ -39,4 +45,10 @@ new AppRouter(document.getElementById('app')!, {
       Math.random,
     ),
   lab: () => new RecognitionLabController(new RecognitionLabService(signCapture), SCIENCE_DECK, signCapture),
+  research: () =>
+    new ResearchController(
+      new ResearchService(journeyStore, researchLog, signCapture, SCIENCE_DECK, Math.random, Date.now, () => crypto.randomUUID()),
+      SCIENCE_DECK,
+      GLOSSARY_SOURCE_URL,
+    ),
 }).start();

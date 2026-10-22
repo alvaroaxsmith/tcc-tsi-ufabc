@@ -61,6 +61,10 @@ export class ResearchService {
     return this.status();
   }
 
+  get participantCode(): string {
+    return this.journey.participantCode;
+  }
+
   status(): JourneyStatus {
     return journeyStatus(this.journey, this.now());
   }

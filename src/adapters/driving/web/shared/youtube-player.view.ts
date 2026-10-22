@@ -28,7 +28,7 @@ export function youTubeFrame(videoId: string, title: string): HTMLIFrameElement 
   });
 }
 
-export function youTubeOnDemand(videoId: string, title: string): HTMLElement {
+export function youTubeOnDemand(videoId: string, title: string, onPlay?: () => void): HTMLElement {
   const container = element('div', { class: 'youtube-lite' });
   const play = button(
     [
@@ -36,7 +36,10 @@ export function youTubeOnDemand(videoId: string, title: string): HTMLElement {
       element('span', { class: 'youtube-play', 'aria-hidden': 'true' }, ['▶']),
     ],
     'youtube-lite-button',
-    () => container.replaceChildren(youTubeFrame(videoId, title)),
+    () => {
+      container.replaceChildren(youTubeFrame(videoId, title));
+      onPlay?.();
+    },
     { 'aria-label': title },
   );
   container.append(play);
