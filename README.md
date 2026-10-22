@@ -2,7 +2,7 @@
 
 Protótipo do TCC em Tecnologias e Sistemas da Informação na UFABC. É um jogo de cartas de ciências em que crianças surdas e ouvintes respondem fazendo o sinal em Libras na câmera do celular.
 
-O jogo roda no navegador, sem instalação e sem servidor. Todo o processamento da câmera acontece no próprio aparelho, e nada da câmera é guardado ou enviado.
+O jogo roda no navegador, sem instalação. Todo o processamento da câmera acontece no próprio aparelho, e nada da câmera é guardado ou enviado. O único servidor é o da coleta de dados da pesquisa, usado só por quem abre o jogo com um link de participante.
 
 ## Como se joga
 
@@ -28,6 +28,7 @@ Uma partida tem 6 cartas, sorteadas entre 10 termos de ciências do Glossário L
 - **Jogar aqui:** o Desafio de Sinais numa câmera só.
 - **Aprender os sinais:** os vídeos e as dicas de cada termo, com todas as formas do sinal.
 - **Laboratório:** faz um sinal e mostra o que a câmera detectou em cada parâmetro, além dos quadros por segundo. Serve para calibrar e medir o reconhecimento.
+- **Pesquisa:** aberta só pelo link pessoal de cada participante (`#/research?p=CÓDIGO`). Guia o participante pelo consentimento, pelos testes, pelas sessões de jogo e pelo questionário da [decisão 9](docs/decisoes/0009-plano-de-validacao.md). Como conduzir o estudo está no [guia da pesquisa](docs/guia-da-pesquisa.md).
 
 ## Como o reconhecimento funciona
 
@@ -60,6 +61,7 @@ Outros comandos:
 npm test           # roda as especificações
 npm run build      # verifica os tipos e gera a versão final em dist/
 npm run glossary   # copia de novo os dados do deck do site do Glossário Librateca
+npm run participants -- 20 https://<site>   # gera 20 códigos e links de participante
 ```
 
 ## Arquitetura
@@ -73,13 +75,17 @@ src/
     recognition/   mão, locação, movimento e avaliação do sinal
     challenge/     regras da partida, pontuação e sequência
     online/        sala, código, estado da partida online e validação das mensagens
+    research/      jornada do participante, testes, questionário e eventos da pesquisa
+    shared/        sorteio e códigos curtos
   application/
-    ports/         interfaces de captura, prévia da câmera, vibração, sala e agendador
-    services/      casos de uso: jogar uma rodada, jogar online, analisar no laboratório
+    ports/         interfaces de captura, prévia da câmera, vibração, sala, agendador e pesquisa
+    services/      casos de uso: jogar uma rodada, jogar online, analisar no laboratório, conduzir a pesquisa
   adapters/
-    driven/        MediaPipe, câmera, vibração, agendador e sala online com Trystero
+    driven/        MediaPipe, câmera, vibração, agendador, sala online com Trystero, jornada e fila da pesquisa
     driving/web/   telas: controllers e views
   main.ts          raiz de composição
+worker/            Cloudflare Worker que grava e exporta os eventos da pesquisa no D1
+migrations/        tabela do banco D1
 tests/             especificações *.spec.ts com mãos sintéticas e fakes para cada porta
 ```
 

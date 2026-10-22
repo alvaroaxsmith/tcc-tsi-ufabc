@@ -1,6 +1,6 @@
 # 9. Plano de validação da aprendizagem e da usabilidade
 
-**Situação:** aceita, em 22/10/2026. Ainda não implementada.
+**Situação:** aceita, em 22/10/2026. A fase 1 foi implementada em 22/10/2026 no modo pesquisa do jogo ([decisão 10](0010-coleta-de-dados-da-pesquisa.md)).
 
 ## Contexto
 
@@ -31,7 +31,9 @@ Verificar se adultos ouvintes que não sabem Libras **aprendem os 10 sinais cien
 | Pós-teste e questionário | Logo depois da sessão 3 |
 | Teste de retenção | 7 dias depois do pós-teste |
 
-Cada sessão de jogo tem duração fixa de 2 partidas, para que todos joguem a mesma quantidade. O autor envia os lembretes à mão, e o app não pede contato.
+Cada sessão de jogo tem duração fixa de 2 partidas de 5 cartas, que juntas passam pelos 10 termos do deck uma vez cada. Assim, todos treinam os mesmos termos na mesma quantidade. O autor envia os lembretes à mão, e o app não pede contato.
+
+No teste inicial, no final e no de memória, a produção vem antes da recepção. Se a recepção viesse primeiro, os vídeos ensinariam o sinal antes de a pessoa tentar fazê-lo.
 
 **Medida principal: teste de recepção.** O jogo mostra o vídeo do sinal e a pessoa escolhe a imagem certa entre 4. A nota vai de 0 a 10. O mesmo teste é aplicado no pré, no pós e na retenção.
 
@@ -39,7 +41,7 @@ Cada sessão de jogo tem duração fixa de 2 partidas, para que todos joguem a m
 - Teste de produção: o jogo mostra a imagem e a pessoa faz o sinal. A nota é dada pelo reconhecedor, de 0 a 3 estrelas, com a nota de cada parâmetro (mão, locação, movimento).
 - Estrelas por sessão de jogo, como curva de aprendizagem.
 - Quantas vezes cada vídeo foi repetido.
-- Questionário depois do pós-teste: a SUS (System Usability Scale) na versão validada em português, 4 itens Likert (diversão, vontade de jogar de novo, aprendizagem percebida e se as estrelas pareceram justas) e 2 perguntas abertas (o que mais ajudou e o que atrapalhou).
+- Questionário depois do pós-teste: a SUS (System Usability Scale) na versão validada em português, 4 itens Likert (diversão, vontade de jogar de novo, aprendizagem percebida e se as estrelas pareceram justas) e 2 perguntas abertas (o que mais ajudou e o que atrapalhou). No jogo, os itens da SUS trocam "sistema" por "jogo". Antes do estudo, o autor confere o texto com a versão validada que vai citar no TCC e registra a citação aqui.
 
 **Análise.**
 - Teste de Wilcoxon pareado entre pré e pós e entre pré e retenção, com tamanho do efeito. Ele funciona com amostra pequena e não supõe distribuição normal.

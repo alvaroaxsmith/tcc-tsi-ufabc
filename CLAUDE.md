@@ -19,4 +19,7 @@ npm test        # runs the specs
 npm run dev     # HTTPS dev server reachable from a phone on the same network
 npm run build   # type-checks and builds into dist/
 npm run glossary # re-copies the deck snapshot from the Glossário Librateca site's internal, undocumented JSON endpoints (it offers no public API)
+npm run participants -- <count> <site url> # prints research participant codes and links
 ```
+
+Research mode (`#/research?p=CODE`) sends pseudonymized events to the Cloudflare Worker in `worker/`, stored in D1. How to run the study: [docs/guia-da-pesquisa.md](docs/guia-da-pesquisa.md).

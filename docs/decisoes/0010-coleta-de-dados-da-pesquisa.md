@@ -1,6 +1,6 @@
 # 10. Coleta de dados da pesquisa com um servidor próprio
 
-**Situação:** aceita, em 22/10/2026. Ainda não implementada.
+**Situação:** aceita, em 22/10/2026. Implementada em 22/10/2026. Falta criar o banco D1 na conta da Cloudflare, como descreve o [guia da pesquisa](../guia-da-pesquisa.md).
 
 ## Contexto
 
@@ -8,7 +8,9 @@ O plano de validação da [decisão 9](0009-plano-de-validacao.md) é remoto. Os
 
 ## Decisão
 
-**Modo pesquisa, desligado por padrão.** A coleta só acontece quando o jogo é aberto pelo link pessoal do participante, com o código no endereço (`?p=K7M2QX`). Sem o código, o jogo funciona como antes e não envia nada. As sessões com crianças da decisão 9 usam o jogo sem código.
+**Modo pesquisa, desligado por padrão.** A coleta só acontece quando o jogo é aberto pelo link pessoal do participante, com o código no endereço (`#/research?p=K7M2QXAB`). O código tem 8 letras e números, sem caracteres que se confundem. Sem o código, o jogo funciona como antes e não envia nada. As sessões com crianças da decisão 9 usam o jogo sem código.
+
+Assim que a tela da pesquisa abre, o código sai do endereço e fica guardado só naquela aba do navegador. O motivo é que o player do YouTube recebe o endereço da página, e o código não deve chegar a ele.
 
 **Jornada guiada.** O link abre a jornada em etapas: consentimento, pré-teste, sessões de jogo 1 a 3, pós-teste com o questionário e retenção. Cada etapa libera a seguinte segundo os prazos da decisão 9.
 
@@ -16,25 +18,29 @@ O plano de validação da [decisão 9](0009-plano-de-validacao.md) é remoto. Os
 
 | Evento | Dados |
 | --- | --- |
-| `consent_given` | Versão do termo, idade de 18 anos ou mais, se sabe Libras |
+| `consent_given` | Versão do termo |
 | `session_started` / `session_ended` | Etapa: pré, sessão 1 a 3, pós ou retenção |
 | `reception_answered` | Termo, opção escolhida, acerto, tempo de resposta |
 | `production_scored` | Termo, estrelas do reconhecedor, nota de cada parâmetro |
-| `learn_video_played` | Termo, número da repetição |
-| `card_attempted` | Termo, estrelas, número da tentativa na partida |
+| `learn_video_played` | Termo. Cada toque para ver um vídeo em "Rever os sinais" é um evento. |
+| `card_attempted` | Termo, estrelas dadas pelo reconhecedor, posição da carta na sessão (1 a 10) |
 | `questionnaire_answered` | Item, resposta |
 | `capture_performance` | Quadros por segundo e milissegundos de inferência |
 
 Não há registro de cliques genéricos, rolagem, imagem nem landmarks.
+
+**Quem não pode participar não envia nada.** Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum evento sai do aparelho, nem o de consentimento. Por isso o `consent_given` só leva a versão do termo.
+
+**Vídeos do teste de recepção.** Todo vídeo do Glossário Librateca começa com uma vinheta que mostra o nome do termo, e o player do YouTube mostra o título do vídeo, como "Célula - Sinal". No teste de recepção, isso entregaria a resposta. Por isso, o teste usa a API de iframe do YouTube para começar cada vídeo depois da vinheta e voltar a esse ponto a cada repetição. O vídeo fica coberto até começar a tocar, uma faixa cobre o título e uma camada impede cliques que abririam o YouTube. O ponto de início de cada termo está em `src/adapters/driving/web/research/reception-video-starts.data.ts`, com 1,5 segundo para todos. O autor precisa conferir cada vídeo antes do estudo.
 
 **Armazenamento.** Um Cloudflare Worker com banco D1 (SQLite), no plano gratuito e na mesma conta que já hospeda o jogo.
 - O endereço de escrita só aceita lotes de eventos. Cada evento é validado contra o formato esperado, e o que não confere é descartado.
 - O IP e o navegador de quem envia não são gravados.
 - Um endereço de exportação, protegido por um token secreto que só o autor tem, devolve todos os eventos em CSV. A análise é feita em planilha ou em Python. Não há painel no app.
 
-**Envio.** No aparelho, os eventos entram numa fila guardada no navegador e são enviados em lote. Se a internet cair, o envio é tentado de novo depois.
+**Envio.** No aparelho, os eventos entram numa fila guardada no navegador e são enviados em lotes de até 50. Cada evento tem um identificador único, e o banco ignora um evento repetido, então reenviar não duplica dados. O lote só sai da fila quando o Worker o aceita ou o recusa como inválido (respostas 400 e 413). Em qualquer outra falha, como falta de internet ou o Worker fora do ar, a fila espera 30 segundos e tenta de novo. Ela também tenta ao voltar a internet, ao fechar a página e na próxima vez que o jogo abrir.
 
-**Arquitetura.** Uma porta `ResearchLogPort` em `src/application/ports`, um adapter para o Worker em `src/adapters/driven` e uma fake nos testes. O formato dos eventos e a jornada ficam no domínio.
+**Arquitetura.** As portas `ResearchLog` e `JourneyStore` ficam em `src/application/ports`, com adapters em `src/adapters/driven/browser` e fakes nos testes. O formato dos eventos, a validação, a jornada e os testes ficam no domínio, em `src/domain/research`, e são usados tanto pelo jogo quanto pelo Worker. O Worker fica na pasta `worker/`, e a tabela do banco em `migrations/`.
 
 ## Alternativas consideradas
 
@@ -51,4 +57,5 @@ Não há registro de cliques genéricos, rolagem, imagem nem landmarks.
 - **O projeto passa a ter um servidor**, usado só no modo pesquisa. A regra "sem servidor" das regras de engenharia vale para o jogo, mas não para a coleta da pesquisa.
 - A promessa "nenhuma imagem sai do aparelho" continua valendo. Fora do modo pesquisa, nenhum dado sai do aparelho além do que o modo online já troca.
 - O Worker é mais uma peça fora do requisito de código aberto, como a hospedagem da decisão 8.
+- O teste de recepção carrega o script da API de iframe do YouTube, de `youtube.com`. Os vídeos continuam sendo exibidos por `youtube-nocookie.com`.
 - O endereço de escrita é público. Uma pessoa mal-intencionada poderia enviar eventos falsos com códigos inventados. A análise só considera códigos que constam na planilha do autor.

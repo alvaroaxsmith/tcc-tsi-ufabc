@@ -21,6 +21,8 @@ OpenMoji attribution required by CC BY-SA 4.0: "All emojis designed by OpenMoji,
 | --- | --- | --- |
 | Public Nostr relays, through Trystero | Let phones find each other before connecting directly | Free, no guarantee of availability |
 | Cloudflare Workers static assets | Static hosting with HTTPS, deployed by `wrangler` | Free plan |
+| Cloudflare Workers and D1 | Research event collection and CSV export, in `worker/` | Free plan |
+| YouTube IFrame Player API | Starts the reception-test videos after the intro, loaded from `youtube.com` only in research mode | Free, YouTube terms of service |
 
 ## Content that is not open source
 

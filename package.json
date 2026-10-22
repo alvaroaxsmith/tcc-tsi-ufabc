@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "node scripts/prepare-mediapipe.script.mjs",
-    "glossary": "node scripts/fetch-glossary-deck.script.mjs"
+    "glossary": "node scripts/fetch-glossary-deck.script.mjs",
+    "participants": "node scripts/generate-participant-codes.script.mjs"
   },
   "devDependencies": {
     "@vitejs/plugin-basic-ssl": "^2.3.0",
