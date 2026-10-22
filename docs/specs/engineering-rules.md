@@ -29,6 +29,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 | Application | `src/application` | domain | adapters, browser APIs, MediaPipe |
 | Driven adapters | `src/adapters/driven` | application ports, domain types, libraries | driving adapters |
 | Driving adapters | `src/adapters/driving` | application services, domain types | driven adapter internals |
+| Research worker | `worker/` | domain | `src/application`, `src/adapters`, browser APIs |
 | Composition root | `src/main.ts` | everything | nothing depends on it |
 
 - **Domain** holds the sign recognition rules, the game rules and the glossary snapshot. It is pure TypeScript.
@@ -53,6 +54,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 | `.adapter.ts` | Implementation of a port | `mediapipe-sign-capture.adapter.ts` |
 | `.controller.ts` | Driving adapter that handles user events and calls services | `sign-challenge.controller.ts` |
 | `.view.ts` | Rendering only, no business logic | `sign-challenge.view.ts` |
+| `.worker.ts` | Cloudflare Worker entry point | `research-log.worker.ts` |
 | `.router.ts` | Navigation between screens | `app.router.ts` |
 | `.styles.css` | Stylesheets | `app.styles.css` |
 | `.spec.ts` | Automated tests | `sign-evaluator.service.spec.ts` |
@@ -61,7 +63,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 | `.script.mjs` | Node scripts for setup and tooling | `prepare-mediapipe.script.mjs` |
 
 - A spec keeps the full name of the file it covers, so `sign-evaluator.service.ts` is tested by `sign-evaluator.service.spec.ts`.
-- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc`, `wrangler.jsonc` and the Cloudflare `public/_headers` file.
+- Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc`, `wrangler.jsonc`, the Cloudflare `public/_headers` file and the D1 migrations in `migrations/`, named `NNNN_description.sql` as wrangler expects.
 - Third-party assets keep their upstream names. OpenMoji icons are named by Unicode code point, such as `public/openmoji/1F91F.svg`.
 
 ## 5. Tests
