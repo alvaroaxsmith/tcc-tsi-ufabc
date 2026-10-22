@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const API_BASE = 'https://katekumada.com.br/api/v1';
+const SITE_INTERNAL_ENDPOINTS = 'https://katekumada.com.br/api/v1';
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const deckFile = join(projectRoot, 'src', 'domain', 'glossary', 'science-deck.data.ts');
 const parametersFile = join(projectRoot, 'src', 'domain', 'glossary', 'librateca-parameters.data.ts');
@@ -23,7 +23,7 @@ const DECK = [
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function getJson(path) {
-  const response = await fetch(`${API_BASE}${path}`);
+  const response = await fetch(`${SITE_INTERNAL_ENDPOINTS}${path}`);
   if (!response.ok) throw new Error(`GET ${path} failed with HTTP ${response.status}`);
   return response.json();
 }
