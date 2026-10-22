@@ -10,6 +10,7 @@ import {
 import { buildReceptionTest, type ReceptionQuestion } from '../../domain/research/reception-test.model';
 import {
   CONSENT_TERMS_VERSION,
+  MAXIMUM_RESPONSE_MS,
   type EventStage,
   type ResearchEvent,
   type ResearchEventBody,
@@ -109,7 +110,8 @@ export class ResearchService {
 
   answerReception(question: ReceptionQuestion, chosenSlug: string, responseMs: number): void {
     const correct = chosenSlug === question.slug;
-    this.recordInStage({ type: 'reception_answered', slug: question.slug, chosenSlug, correct, responseMs: Math.round(responseMs) });
+    const cappedMs = Math.min(Math.round(responseMs), MAXIMUM_RESPONSE_MS);
+    this.recordInStage({ type: 'reception_answered', slug: question.slug, chosenSlug, correct, responseMs: cappedMs });
   }
 
   sessionDecks(): string[][] {

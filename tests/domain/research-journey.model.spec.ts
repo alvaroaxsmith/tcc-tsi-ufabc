@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   beginStage,
+  canReviewSigns,
   completeStage,
   dealSessionMatches,
   journeyStatus,
@@ -88,6 +89,16 @@ describe('research journey', () => {
   it('refuses to begin a stage that is not ready', () => {
     expect(() => beginStage(consented(), 'session2')).toThrow();
     expect(() => beginStage(startJourney('K7M2QXAB'), 'pretest')).toThrow();
+  });
+
+  it('offers the signs for review only between stages and before play sessions', () => {
+    expect(canReviewSigns({ kind: 'ready', stage: 'pretest' })).toBe(false);
+    expect(canReviewSigns({ kind: 'ready', stage: 'session2' })).toBe(true);
+    expect(canReviewSigns({ kind: 'ready', stage: 'posttest' })).toBe(false);
+    expect(canReviewSigns({ kind: 'ready', stage: 'retention' })).toBe(false);
+    expect(canReviewSigns({ kind: 'waiting', stage: 'retention', availableAt: T0 })).toBe(true);
+    expect(canReviewSigns({ kind: 'needsConsent' })).toBe(false);
+    expect(canReviewSigns({ kind: 'finished' })).toBe(false);
   });
 
   it('deals every term once across the session matches', () => {

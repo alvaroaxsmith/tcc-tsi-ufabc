@@ -33,10 +33,16 @@ describe('toCsv', () => {
   });
 
   it('never starts a cell with a spreadsheet formula', () => {
-    const csv = toCsv([answer('=HYPERLINK("x")')]);
-    expect(csv).toContain(`'=HYPERLINK`);
-    const cells = rowsOf(csv)[1]!.split(',');
-    expect(cells.every((cell) => !/^["]?[=+\-@]/.test(cell))).toBe(true);
+    const cells = rowsOf(toCsv([{ ...answer('x'), participantCode: '=CMD()' }]))[1]!.split(',');
+    expect(cells[1]).toBe(`'=CMD()`);
+  });
+
+  it('keeps open answers unchanged inside the payload', () => {
+    const csv = toCsv([answer('- o tempo de câmera'), answer('=HYPERLINK("x")')]);
+    const payloads = rowsOf(csv)
+      .slice(1, 3)
+      .map((row) => JSON.parse(row.slice(row.indexOf(',"{') + 2, -1).replaceAll('""', '"')));
+    expect(payloads.map((payload) => payload.answer)).toEqual(['- o tempo de câmera', '=HYPERLINK("x")']);
   });
 
   it('ends every line with CRLF', () => {

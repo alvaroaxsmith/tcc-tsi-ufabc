@@ -51,6 +51,7 @@ No teste inicial, no final e no de memória, a produção vem antes da recepçã
 
 **Cuidados para o teste não ficar viciado.**
 - Durante os testes, a tela "Aprender os sinais" e a revelação ficam bloqueadas, e o teste não mostra se a resposta está certa.
+- "Rever os sinais" só aparece entre as etapas e antes das sessões de jogo. Quando um teste está liberado (inicial, final ou de memória), a opção some, para a pessoa não rever os vídeos logo antes de ser testada.
 - A ordem das perguntas e a posição das alternativas são sorteadas em cada teste.
 - As alternativas erradas são sorteadas entre os termos do próprio deck.
 

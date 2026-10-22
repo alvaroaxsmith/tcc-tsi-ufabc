@@ -2,7 +2,7 @@ import type { CameraPreview } from '../../../../application/ports/camera-preview
 import type { ResearchService } from '../../../../application/services/research.service';
 import type { RoundObserver, SignChallengeService } from '../../../../application/services/sign-challenge.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
-import type { ConsentAnswers, JourneyStatus, StageStep } from '../../../../domain/research/research-journey.model';
+import { canReviewSigns, type ConsentAnswers, type JourneyStatus, type StageStep } from '../../../../domain/research/research-journey.model';
 import { LearnView } from '../learn/learn.view';
 import { currentQuery, hrefTo } from '../shared/app.router';
 import { CameraPanelController } from '../shared/camera-panel.controller';
@@ -42,9 +42,6 @@ function takeCodeFromLink(): string {
   history.replaceState(null, '', hrefTo('research'));
   return fromLink;
 }
-
-const canReviewSigns = (status: JourneyStatus): boolean =>
-  (status.kind === 'ready' || status.kind === 'waiting') && !(status.kind === 'ready' && status.stage === 'pretest');
 
 export class ResearchController implements Screen {
   private readonly view: ResearchHubView;

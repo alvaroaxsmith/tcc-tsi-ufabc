@@ -6,7 +6,7 @@ import { RESEARCH_STAGES, type ResearchStage } from './research-journey.model';
 
 export const CONSENT_TERMS_VERSION = 'v1';
 export const MAXIMUM_BATCH_SIZE = 50;
-const MAXIMUM_RESPONSE_MS = 600_000;
+export const MAXIMUM_RESPONSE_MS = 600_000;
 const MAXIMUM_TERMS_VERSION_LENGTH = 20;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

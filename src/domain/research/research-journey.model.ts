@@ -85,6 +85,13 @@ export function journeyStatus(journey: ResearchJourney, now: number): JourneySta
   return now >= opensAt ? { kind: 'ready', stage } : { kind: 'waiting', stage, availableAt: opensAt };
 }
 
+const TEST_STAGES: readonly ResearchStage[] = ['pretest', 'posttest', 'retention'];
+
+export function canReviewSigns(status: JourneyStatus): boolean {
+  if (status.kind === 'waiting') return true;
+  return status.kind === 'ready' && !TEST_STAGES.includes(status.stage);
+}
+
 export function beginStage(journey: ResearchJourney, stage: ResearchStage): ResearchJourney {
   if (currentStage(journey) !== stage) throw new Error(`The stage ${stage} is not the current one`);
   return { ...journey, attempts: { ...journey.attempts, [stage]: (journey.attempts[stage] ?? 0) + 1 } };

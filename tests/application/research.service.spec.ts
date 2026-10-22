@@ -5,6 +5,7 @@ import { startChallenge } from '../../src/domain/challenge/sign-challenge.model'
 import { findTerm, type GlossaryTerm } from '../../src/domain/glossary/glossary-term.model';
 import { SCIENCE_DECK } from '../../src/domain/glossary/science-deck.data';
 import { evaluateSign } from '../../src/domain/recognition/sign-evaluator.service';
+import { MAXIMUM_RESPONSE_MS, parseResearchEvent } from '../../src/domain/research/research-event.model';
 import { JourneyStoreFake } from '../support/journey-store.fake';
 import { ResearchLogFake } from '../support/research-log.fake';
 import { seededRandom } from '../support/seeded-random.util';
@@ -147,6 +148,16 @@ describe('ResearchService', () => {
     const wrong = question.options.find((option) => option !== question.slug)!;
     service.answerReception(question, wrong, 2300);
     expect(log.ofType('reception_answered')).toMatchObject([{ slug: question.slug, chosenSlug: wrong, correct: false, responseMs: 2300 }]);
+  });
+
+  it('keeps a reception answer given after a very long pause', () => {
+    const service = consentedService();
+    service.beginStage();
+    const question = service.receptionTest()[0]!;
+    service.answerReception(question, question.slug, 25 * 60 * 1000);
+    const [answer] = log.ofType('reception_answered');
+    expect(parseResearchEvent(answer)).not.toBeNull();
+    expect(answer!.responseMs).toBe(MAXIMUM_RESPONSE_MS);
   });
 
   it('deals two matches covering the whole deck', () => {

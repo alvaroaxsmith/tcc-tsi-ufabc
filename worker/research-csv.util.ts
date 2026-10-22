@@ -14,10 +14,7 @@ function quoted(text: string): string {
 
 function payloadOf(event: StoredResearchEvent): string {
   const { id: _id, participantCode: _code, stage: _stage, type: _type, occurredAt: _occurred, receivedAt: _received, ...payload } = event;
-  const safePayload = Object.fromEntries(
-    Object.entries(payload).map(([name, value]) => [name, typeof value === 'string' ? neutralizeFormula(value) : value]),
-  );
-  return JSON.stringify(safePayload);
+  return JSON.stringify(payload);
 }
 
 const rowOf = (event: StoredResearchEvent): string =>
