@@ -4,7 +4,7 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 
 | Nº | Decisão | Data |
 | --- | --- | --- |
-| 1 | [Glossário Librateca como fonte dos sinais](0001-glossario-librateca-como-fonte.md) | 15/10/2026 |
+| 1 | [Glossário Librateca como fonte dos sinais](0001-glossario-librateca-como-fonte.md) | 15/10/2026, corrigida em 22/10/2026 |
 | 2 | [Reconhecimento por parâmetros da Libras](0002-reconhecimento-por-parametros.md) | 15/10/2026 |
 | 3 | [Mecânica do Desafio de Sinais](0003-mecanica-desafio-de-sinais.md) | 15/10/2026 |
 | 4 | [Economia de processamento](0004-economia-de-processamento.md) | 15/10/2026 |

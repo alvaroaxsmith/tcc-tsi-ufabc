@@ -59,7 +59,7 @@ Outros comandos:
 ```bash
 npm test           # roda as especificações
 npm run build      # verifica os tipos e gera a versão final em dist/
-npm run glossary   # atualiza o retrato do deck a partir da API do Glossário Librateca
+npm run glossary   # copia de novo os dados do deck do site do Glossário Librateca
 ```
 
 ## Arquitetura

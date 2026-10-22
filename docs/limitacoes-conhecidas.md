@@ -31,7 +31,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". Falta a autorização formal da autora para usar os vídeos e os dados.
 - **Site público.** O jogo publicado na Cloudflare fica acessível a quem tiver o endereço, com os dados do glossário dentro dele, mesmo com o repositório privado.
 - **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
-- **API sem documentação.** O retrato do deck foi gerado em 15/10/2026. Se o glossário mudar, é preciso rodar `npm run glossary` de novo e revisar o catálogo de mãos.
+- **Sem API oficial.** O glossário não oferece uma API pública. O retrato do deck foi copiado em 15/10/2026 dos endereços internos do site, que podem mudar sem aviso. Se o glossário mudar, é preciso rodar `npm run glossary` de novo, ajustar o script se os endereços tiverem mudado e revisar o catálogo de mãos.
 
 ## Desempenho
 

@@ -1,6 +1,6 @@
 # 1. Glossário Librateca como fonte dos sinais
 
-**Situação:** aceita, em 15/10/2026.
+**Situação:** aceita, em 15/10/2026. Corrigida em 22/10/2026 para descrever como os dados foram obtidos.
 
 ## Contexto
 
@@ -10,12 +10,28 @@ O jogo precisa de sinais de ciências em Libras para montar as cartas e mostrar 
 
 Usar o [Glossário Librateca](https://katekumada.com.br/glossario-librateca) como fonte dos termos, dos vídeos e da descrição de cada sinal.
 
-- O jogo guarda um **retrato fixo** dos termos escolhidos em `src/domain/glossary/science-deck.data.ts`. O retrato é gerado pelo comando `npm run glossary`, que consulta a API pública do glossário uma única vez.
-- O jogo **não consulta a API durante a partida**. Assim ele funciona mesmo se a API mudar ou sair do ar.
+- O jogo guarda um **retrato fixo** dos termos escolhidos em `src/domain/glossary/science-deck.data.ts`. O retrato é gerado pelo comando `npm run glossary`, que copia os dados do site do glossário uma única vez. Veja "Como os dados foram obtidos", abaixo.
+- O jogo **não se comunica com o glossário durante a partida**. Assim ele funciona mesmo se o site mudar ou sair do ar.
 - Os vídeos são **exibidos pelo player do YouTube**, no domínio `youtube-nocookie.com`. Nenhum vídeo é baixado nem hospedado pelo projeto.
 - Cada sinal mostra a **fonte original** indicada pelo glossário, e a tela "Aprender os sinais" leva ao glossário.
 
 O deck tem 10 termos: Célula, Sistema Solar, Coração, Calor, Folha, Corpo Humano, Floresta Tropical, Fotossíntese, Vertebrado e Molécula. Eles foram escolhidos por existirem no glossário, por terem uma imagem clara para a carta e por usarem sinais de uma ou duas mãos sem sequências longas.
+
+## Como os dados foram obtidos
+
+**A Librateca não oferece uma API pública.** Não há documentação, termos de uso nem anúncio de acesso para terceiros.
+
+O site do glossário é feito em Next.js e, para montar as próprias páginas, busca os dados em endereços internos que devolvem JSON:
+
+| Endereço | Conteúdo |
+| --- | --- |
+| `katekumada.com.br/api/v1/words/{termo}` | Nome do termo e variações do sinal: link do vídeo no YouTube, fonte, configurações de mão, locações e movimentos |
+| `katekumada.com.br/api/v1/locations` | Nomes das locações |
+| `katekumada.com.br/api/v1/movements` | Nomes e características dos movimentos |
+
+Esses endereços foram encontrados inspecionando o JavaScript do próprio site. O script `scripts/fetch-glossary-deck.script.mjs` os consultou uma única vez, em 15/10/2026, com uma pausa entre as consultas para não sobrecarregar o site. Foram 10 termos, no total de 12 consultas. O resultado ficou gravado em `src/domain/glossary/science-deck.data.ts` e `src/domain/glossary/librateca-parameters.data.ts`.
+
+Na prática, os dados foram **coletados do site de forma automatizada**, e não obtidos por um serviço oferecido pela autora. No texto do TCC, isso deve ser descrito como coleta dos dados do site, e não como uso de API.
 
 ## Alternativas consideradas
 
@@ -29,5 +45,5 @@ O deck tem 10 termos: Célula, Sistema Solar, Coração, Calor, Folha, Corpo Hum
 ## Consequências
 
 - O vocabulário básico de ciências para crianças, como água, sol e chuva, não existe no glossário. O deck usa termos um pouco mais técnicos.
-- O site declara "Todos os direitos reservados". O uso atual se limita a exibir os vídeos pelo YouTube e a copiar dados descritivos dos sinais, com crédito. **Falta pedir autorização formal à autora do glossário**, o que também fortalece a parceria com a UFABC no TCC.
-- Alguns termos da API devolvem erro, como "Ciclo da Água", "Oxigênio" e "Clima". Eles ficaram fora do deck.
+- O site declara "Todos os direitos reservados". O uso atual se limita a exibir os vídeos pelo YouTube e a copiar dados descritivos dos sinais, com crédito. **Falta pedir autorização formal à autora do glossário**, inclusive para a coleta automatizada dos dados, o que também fortalece a parceria com a UFABC no TCC.
+- Alguns termos devolvem erro nos endereços internos do site, como "Ciclo da Água", "Oxigênio" e "Clima". Eles ficaram fora do deck.

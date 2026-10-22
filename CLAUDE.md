@@ -18,5 +18,5 @@ npm install     # also copies the MediaPipe runtime and downloads the models int
 npm test        # runs the specs
 npm run dev     # HTTPS dev server reachable from a phone on the same network
 npm run build   # type-checks and builds into dist/
-npm run glossary # refreshes the deck snapshot from the Glossário Librateca API
+npm run glossary # re-copies the deck snapshot from the Glossário Librateca site's internal, undocumented JSON endpoints (it offers no public API)
 ```

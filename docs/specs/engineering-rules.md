@@ -82,7 +82,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 - Third-party content that the project may not redistribute, such as the glossary videos, is only embedded from its original host, never downloaded or re-hosted.
 - Messages from other devices in the online mode are untrusted. They are parsed and validated in the domain (`room-message.model.ts`) before any use, and only the host may change the match state.
 - Only nicknames, stars and verdicts may travel between devices. Camera data never does.
-- The game never calls an undocumented external API at runtime. Data from such APIs is copied into a versioned snapshot by a script.
+- The game never calls an undocumented external endpoint at runtime. Data from such endpoints is copied into a versioned snapshot by a script.
 
 ## 7. Accessibility
 
