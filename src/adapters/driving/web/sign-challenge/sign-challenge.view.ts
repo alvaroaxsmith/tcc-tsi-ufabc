@@ -18,6 +18,8 @@ export type SignChallengeViewHandlers = {
   playAgain(): void;
 };
 
+export type FinishedAction = { label: string; run(): void };
+
 const PLAYER_COUNT_OPTIONS = Array.from({ length: MAXIMUM_PLAYERS }, (_, i) => i + 1);
 
 const starRow = (stars: number) =>
@@ -37,7 +39,7 @@ export class SignChallengeView {
     this.root = element('main', { class: 'screen challenge-screen' }, [screenHeader(TEXT.challenge.title), this.message.root, this.content]);
   }
 
-  showSetup(selectedPlayerCount: number): void {
+  showSetup(selectedPlayerCount: number, canChoosePlayers = true): void {
     const options = PLAYER_COUNT_OPTIONS.map((count) =>
       button(String(count), `player-count player-${count - 1} ${count === selectedPlayerCount ? 'is-selected' : ''}`, () => this.handlers.choosePlayerCount(count), {
         'aria-pressed': String(count === selectedPlayerCount),
@@ -45,8 +47,8 @@ export class SignChallengeView {
     );
     replaceChildren(this.content, [
       element('section', { class: 'card-panel setup' }, [
-        element('h2', {}, [TEXT.challenge.howManyPlayers]),
-        element('div', { class: 'player-count-options' }, options),
+        canChoosePlayers && element('h2', {}, [TEXT.challenge.howManyPlayers]),
+        canChoosePlayers && element('div', { class: 'player-count-options' }, options),
         element('p', { class: 'setup-hint' }, [TEXT.challenge.positioning]),
         this.cameraPanel,
         button(TEXT.challenge.start, 'button is-primary is-large', () => this.handlers.start()),
@@ -106,7 +108,7 @@ export class SignChallengeView {
     ]);
   }
 
-  showFinished(challenge: SignChallenge, winners: ChallengePlayer[], canControl = true): void {
+  showFinished(challenge: SignChallenge, winners: ChallengePlayer[], canControl = true, action?: FinishedAction): void {
     const names = winners.map((player) => player.name).join(' e ');
     const ranking = [...challenge.players].sort((a, b) => b.score - a.score);
     replaceChildren(this.content, [
@@ -123,11 +125,15 @@ export class SignChallengeView {
             ]),
           ),
         ),
-        canControl
-          ? button(TEXT.challenge.playAgain, 'button is-primary is-large', () => this.handlers.playAgain())
-          : this.waitingNote(TEXT.online.waitingHostNext),
+        canControl ? this.finishedButton(action) : this.waitingNote(TEXT.online.waitingHostNext),
       ]),
     ]);
+  }
+
+  private finishedButton(action?: FinishedAction): HTMLButtonElement {
+    return action
+      ? button(action.label, 'button is-primary is-large', () => action.run())
+      : button(TEXT.challenge.playAgain, 'button is-primary is-large', () => this.handlers.playAgain());
   }
 
   private waitingNote(text: string): HTMLElement {

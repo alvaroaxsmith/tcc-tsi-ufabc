@@ -1107,3 +1107,58 @@ h3 {
   background: var(--ink);
   border-radius: 12px;
 }
+
+.questionnaire-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.questionnaire-item legend {
+  padding: 0 0 8px;
+  font-weight: 700;
+}
+
+.agreement-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.agreement-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch);
+  padding: 6px 2px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.agreement-choice:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.agreement-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.agreement-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.agreement-label {
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}

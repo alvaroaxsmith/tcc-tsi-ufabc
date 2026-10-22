@@ -1,16 +1,22 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { ResearchService } from '../../../../application/services/research.service';
+import type { RoundObserver, SignChallengeService } from '../../../../application/services/sign-challenge.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import type { ConsentAnswers, JourneyStatus, StageStep } from '../../../../domain/research/research-journey.model';
 import { LearnView } from '../learn/learn.view';
 import { currentQuery, hrefTo } from '../shared/app.router';
 import { CameraPanelController } from '../shared/camera-panel.controller';
+import { SignChallengeController } from '../sign-challenge/sign-challenge.controller';
 import type { Screen } from '../shared/screen.model';
 import { ProductionTestController } from './production-test.controller';
+import { questionnaireView } from './questionnaire.view';
 import { ReceptionTestController } from './reception-test.controller';
 import { ResearchHubView } from './research-hub.view';
 
 const PARTICIPANT_QUERY = 'p';
+const SESSION_PLAYER_NAME = 'Você';
+
+export type SessionGameFactory = (onRoundPlayed: RoundObserver) => SignChallengeService;
 const ACTIVE_CODE_KEY = 'science-signs.research.activeCode';
 
 function rememberCode(code: string): void {
@@ -43,14 +49,16 @@ const canReviewSigns = (status: JourneyStatus): boolean =>
 export class ResearchController implements Screen {
   private readonly view: ResearchHubView;
   private readonly camera: CameraPanelController;
+  private session: SignChallengeController | null = null;
   private participantCode = '';
   private isMounted = false;
 
   constructor(
     private readonly research: ResearchService,
-    preview: CameraPreview,
+    private readonly preview: CameraPreview,
     private readonly terms: readonly GlossaryTerm[],
     private readonly glossaryUrl: string,
+    private readonly createSessionGame: SessionGameFactory,
   ) {
     this.camera = new CameraPanelController(preview);
     this.view = new ResearchHubView({
@@ -72,6 +80,7 @@ export class ResearchController implements Screen {
 
   unmount(): void {
     this.isMounted = false;
+    this.session?.unmount();
     this.camera.release();
     this.view.root.remove();
   }
@@ -111,8 +120,38 @@ export class ResearchController implements Screen {
         this.view.showStep(reception.view.root);
         return reception.run(isActive);
       }
-      default:
-        return;
+      case 'play':
+        return this.playSession();
+      case 'questionnaire':
+        return this.answerQuestionnaire();
     }
+  }
+
+  private playSession(): Promise<void> {
+    return new Promise((resolve) => {
+      const game = this.createSessionGame((round, term) => this.research.recordCardAttempt(round, term));
+      const series = { playerName: SESSION_PLAYER_NAME, decks: this.research.sessionDecks(), onSeriesFinished: () => this.endSession(resolve) };
+      this.session = new SignChallengeController(game, this.preview, series);
+      const slot = document.createElement('div');
+      this.view.showStep(slot);
+      void this.session.mount(slot);
+    });
+  }
+
+  private endSession(resolve: () => void): void {
+    this.session?.unmount();
+    this.session = null;
+    resolve();
+  }
+
+  private answerQuestionnaire(): Promise<void> {
+    return new Promise((resolve) =>
+      this.view.showStep(
+        questionnaireView((answers) => {
+          this.research.answerQuestionnaire(answers);
+          resolve();
+        }),
+      ),
+    );
   }
 }

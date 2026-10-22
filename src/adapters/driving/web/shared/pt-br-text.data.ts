@@ -84,6 +84,8 @@ export const TEXT = {
     winner: (names: string) => `${names} venceu!`,
     tie: (names: string) => `Empate: ${names}!`,
     playAgain: 'Jogar de novo',
+    nextMatch: 'Próxima partida',
+    finishSession: 'Concluir sessão',
     starsLabel: (stars: number) => `${stars} de 3 estrelas`,
   },
   online: {

@@ -1,11 +1,11 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { PlayedRound, SignChallengeService } from '../../../../application/services/sign-challenge.service';
-import { DEFAULT_DECK_SIZE, winners } from '../../../../domain/challenge/sign-challenge.model';
+import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
 import type { SignEvaluation } from '../../../../domain/recognition/sign-evaluator.service';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { Screen } from '../shared/screen.model';
-import { SignChallengeView } from './sign-challenge.view';
+import { SignChallengeView, type FinishedAction } from './sign-challenge.view';
 
 const CARD_FLIP_MS = 700;
 const DEFAULT_PLAYER_COUNT = 2;
@@ -17,16 +17,24 @@ function revealedVariation(evaluations: SignEvaluation[]): number {
   return best?.variationIndex ?? 0;
 }
 
+export type MatchSeries = {
+  playerName: string;
+  decks: readonly (readonly string[])[];
+  onSeriesFinished(): void;
+};
+
 export class SignChallengeController implements Screen {
   private readonly camera: CameraPanelController;
   private readonly view: SignChallengeView;
   private playerCount = DEFAULT_PLAYER_COUNT;
   private variationIndex = 0;
+  private matchIndex = 0;
   private isMounted = false;
 
   constructor(
     private readonly game: SignChallengeService,
     preview: CameraPreview,
+    private readonly series?: MatchSeries,
   ) {
     this.camera = new CameraPanelController(preview);
     this.view = new SignChallengeView(this.camera.view.root, {
@@ -52,20 +60,42 @@ export class SignChallengeController implements Screen {
   }
 
   private async showSetup(): Promise<void> {
-    this.view.showSetup(this.playerCount);
+    this.view.showSetup(this.playerCount, !this.series);
     await this.camera.connect();
   }
 
   private choosePlayerCount(count: number): void {
     this.playerCount = count;
-    this.view.showSetup(count);
+    this.view.showSetup(count, !this.series);
   }
 
   private start(): void {
-    const names = Array.from({ length: this.playerCount }, (_, i) => TEXT.challenge.playerName(i + 1));
-    const challenge = this.game.start(names, DEFAULT_DECK_SIZE);
+    const challenge = this.series ? this.startSeriesMatch(this.series) : this.startFreeMatch();
     this.camera.disconnect();
     this.view.showWaiting(challenge);
+  }
+
+  private startFreeMatch(): SignChallenge {
+    const names = Array.from({ length: this.playerCount }, (_, i) => TEXT.challenge.playerName(i + 1));
+    return this.game.start(names, DEFAULT_DECK_SIZE);
+  }
+
+  private startSeriesMatch(series: MatchSeries): SignChallenge {
+    const deck = series.decks[this.matchIndex] ?? [];
+    return this.game.start([series.playerName], deck.length, deck);
+  }
+
+  private finishedAction(): FinishedAction | undefined {
+    const series = this.series;
+    if (!series) return undefined;
+    if (this.matchIndex + 1 >= series.decks.length) return { label: TEXT.challenge.finishSession, run: () => series.onSeriesFinished() };
+    return {
+      label: TEXT.challenge.nextMatch,
+      run: () => {
+        this.matchIndex += 1;
+        this.start();
+      },
+    };
   }
 
   private async flipCard(): Promise<void> {
@@ -105,7 +135,7 @@ export class SignChallengeController implements Screen {
   private nextCard(): void {
     const challenge = this.game.nextCard();
     this.view.message.hide();
-    if (challenge.phase === 'finished') this.view.showFinished(challenge, winners(challenge));
+    if (challenge.phase === 'finished') this.view.showFinished(challenge, winners(challenge), true, this.finishedAction());
     else this.view.showWaiting(challenge);
   }
 }

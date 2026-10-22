@@ -51,5 +51,6 @@ new AppRouter(document.getElementById('app')!, {
       signCapture,
       SCIENCE_DECK,
       GLOSSARY_SOURCE_URL,
+      (onRoundPlayed) => new SignChallengeService(signCapture, haptics, SCIENCE_DECK, Math.random, onRoundPlayed),
     ),
 }).start();
