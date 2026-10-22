@@ -1,9 +1,9 @@
 import { MAXIMUM_BATCH_SIZE, type ResearchEvent } from './research-event.model';
 
 export const MAXIMUM_QUEUED_EVENTS = 5000;
-const RETRYABLE_STATUSES: readonly number[] = [408, 429];
+const REJECTED_BATCH_STATUSES: readonly number[] = [400, 413];
 const HTTP_OK_MINIMUM = 200;
-const HTTP_SERVER_ERROR_MINIMUM = 500;
+const HTTP_REDIRECT_MINIMUM = 300;
 
 export const enqueue = (queue: readonly ResearchEvent[], events: readonly ResearchEvent[]): ResearchEvent[] =>
   [...queue, ...events].slice(-MAXIMUM_QUEUED_EVENTS);
@@ -16,4 +16,4 @@ export function acknowledge(queue: readonly ResearchEvent[], sentIds: readonly s
 }
 
 export const shouldDiscardBatch = (httpStatus: number): boolean =>
-  httpStatus >= HTTP_OK_MINIMUM && httpStatus < HTTP_SERVER_ERROR_MINIMUM && !RETRYABLE_STATUSES.includes(httpStatus);
+  (httpStatus >= HTTP_OK_MINIMUM && httpStatus < HTTP_REDIRECT_MINIMUM) || REJECTED_BATCH_STATUSES.includes(httpStatus);

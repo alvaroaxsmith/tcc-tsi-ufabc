@@ -42,7 +42,7 @@ describe('research queue', () => {
     expect(shouldDiscardBatch(status)).toBe(true);
   });
 
-  it.each([0, 408, 429, 500, 503])('keeps a batch answered with %i to send again', (status) => {
+  it.each([0, 401, 403, 404, 405, 408, 429, 500, 503])('keeps a batch answered with %i to send again', (status) => {
     expect(shouldDiscardBatch(status)).toBe(false);
   });
 });
