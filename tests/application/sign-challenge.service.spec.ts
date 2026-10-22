@@ -2,18 +2,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { SignChallengeService } from '../../src/application/services/sign-challenge.service';
 import { SIGNING_WINDOW_MS } from '../../src/application/services/capture-requests.data';
 import { SCIENCE_DECK } from '../../src/domain/glossary/science-deck.data';
-import { findHandshape } from '../../src/domain/recognition/handshape-catalog.data';
 import { HapticsFake } from '../support/haptics.fake';
 import { seededRandom } from '../support/seeded-random.util';
 import { SignCaptureFake } from '../support/sign-capture.fake';
-import { handFor } from '../support/synthetic-hand.fixture';
-import { HAND_SIZE, circlePath, recordFrames } from '../support/synthetic-sign.fixture';
-
-const solarSystemSign = () =>
-  recordFrames((progress) => [
-    handFor(findHandshape(73)!, { wrist: circlePath(0.45, 0.62, 0.1)(progress), size: HAND_SIZE }),
-    handFor(findHandshape(73)!, { wrist: { x: 0.62, y: 0.68 }, size: HAND_SIZE, side: 'Left' }),
-  ]);
+import { solarSystemSign } from '../support/synthetic-sign.fixture';
 
 describe('SignChallengeService', () => {
   let capture: SignCaptureFake;
@@ -74,5 +66,24 @@ describe('SignChallengeService', () => {
     const challenge = service.scoreWithoutCamera();
     expect(challenge.phase).toBe('revealing');
     expect(challenge.outcomes.every((outcome) => outcome.stars === 0)).toBe(true);
+  });
+
+  it('tells the observer about every round played', async () => {
+    const observed: string[] = [];
+    const solarSystemOnly = SCIENCE_DECK.filter((term) => term.slug === 'sistema-solar');
+    const observedService = new SignChallengeService(capture, haptics, solarSystemOnly, seededRandom(2), (round, term) =>
+      observed.push(`${term.slug}:${round.evaluations[0]!.stars}`),
+    );
+    observedService.start(['Ana'], 6);
+    observedService.revealCard();
+    capture.willCapture([solarSystemSign()]);
+    await observedService.playRound();
+    expect(observed).toEqual(['sistema-solar:3']);
+  });
+
+  it('deals only the given cards', () => {
+    const fullDeckService = new SignChallengeService(capture, haptics, SCIENCE_DECK, seededRandom(2));
+    const challenge = fullDeckService.start(['Ana'], 2, ['calor', 'folha']);
+    expect([...challenge.deck].sort()).toEqual(['calor', 'folha']);
   });
 });

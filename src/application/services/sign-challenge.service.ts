@@ -19,6 +19,8 @@ export type PlayedRound = {
   performance: CapturePerformance;
 };
 
+export type RoundObserver = (round: PlayedRound, term: GlossaryTerm) => void;
+
 export class SignChallengeService {
   private state: SignChallenge | null = null;
 
@@ -27,6 +29,7 @@ export class SignChallengeService {
     private readonly haptics: Haptics,
     private readonly terms: readonly GlossaryTerm[],
     private readonly random: () => number,
+    private readonly onRoundPlayed?: RoundObserver,
   ) {}
 
   get challenge(): SignChallenge {
@@ -34,8 +37,8 @@ export class SignChallengeService {
     return this.state;
   }
 
-  start(playerNames: readonly string[], deckSize: number): SignChallenge {
-    this.state = startChallenge(this.terms.map((term) => term.slug), playerNames, deckSize, this.random);
+  start(playerNames: readonly string[], deckSize: number, cardSlugs: readonly string[] = this.terms.map((term) => term.slug)): SignChallenge {
+    this.state = startChallenge(cardSlugs, playerNames, deckSize, this.random);
     return this.state;
   }
 
@@ -59,7 +62,9 @@ export class SignChallengeService {
     const evaluations = this.challenge.players.map((_, index) => evaluateSign(captured.players[index] ?? [], term));
     this.state = recordRound(this.challenge, evaluations);
     this.giveFeedback(evaluations);
-    return { challenge: this.state, evaluations, performance: captured.performance };
+    const round = { challenge: this.state, evaluations, performance: captured.performance };
+    this.onRoundPlayed?.(round, term);
+    return round;
   }
 
   scoreWithoutCamera(): SignChallenge {
