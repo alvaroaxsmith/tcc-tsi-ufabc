@@ -77,7 +77,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 
 - Only open source or free tools and assets with a license that allows reuse in an open repository.
 - Every third-party asset is credited in `docs/third-party-licenses.md`.
-- No paid service and no server. The game runs in the browser and processes the camera on the device.
+- No paid service and no server for the game. The game runs in the browser and processes the camera on the device. The only server is the research log of decision 10, used only in research mode.
 - Camera frames never leave the device and nothing from the camera is stored.
 - Third-party content that the project may not redistribute, such as the glossary videos, is only embedded from its original host, never downloaded or re-hosted.
 - Messages from other devices in the online mode are untrusted. They are parsed and validated in the domain (`room-message.model.ts`) before any use, and only the host may change the match state.

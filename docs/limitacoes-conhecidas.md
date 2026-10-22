@@ -33,6 +33,14 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
 - **Sem API oficial.** O glossário não oferece uma API pública. O retrato do deck foi copiado em 15/10/2026 dos endereços internos do site, que podem mudar sem aviso. Se o glossário mudar, é preciso rodar `npm run glossary` de novo, ajustar o script se os endereços tiverem mudado e revisar o catálogo de mãos.
 
+## Validação
+
+- **Sem dados de crianças.** A coleta da fase 1 é só com adultos ouvintes. Com crianças, há apenas um teste de usabilidade observado, sem dados. Afirmar que crianças surdas aprendem com o jogo depende da fase 2, que precisa de aprovação do CEP.
+- **Grupo único, sem controle.** Sem grupo de controle, a melhora do pré para o pós pode vir também do próprio teste repetido. O teste de retenção reduz, mas não elimina, essa dúvida.
+- **Produção avaliada pelo reconhecedor.** A nota de produção depende do reconhecedor, que só será validado no estudo com avaliadores surdos. Por isso a medida principal é a recepção.
+- **Participação remota sem supervisão.** Não há como garantir que o participante não consultou outras fontes entre as sessões.
+- **Endereço de coleta público.** Qualquer pessoa pode enviar eventos falsos ao Worker. A análise considera só os códigos distribuídos pelo autor.
+
 ## Desempenho
 
 - **Medição em ambiente simulado.** Os números de desempenho vieram de um navegador sem GPU num computador. É preciso medir em celulares reais, principalmente nos mais simples.

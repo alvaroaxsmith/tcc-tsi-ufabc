@@ -12,3 +12,5 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 | 6 | [Núcleo de reconhecimento em C11 e WebAssembly adiado](0006-nucleo-em-c11-adiado.md) | 15/10/2026 |
 | 7 | [Modo online com uma sala compartilhada](0007-modo-online.md) | 15/10/2026 |
 | 8 | [Hospedagem na Cloudflare](0008-hospedagem-na-cloudflare.md) | 15/10/2026 |
+| 9 | [Plano de validação da aprendizagem e da usabilidade](0009-plano-de-validacao.md) | 22/10/2026 |
+| 10 | [Coleta de dados da pesquisa com um servidor próprio](0010-coleta-de-dados-da-pesquisa.md) | 22/10/2026 |
