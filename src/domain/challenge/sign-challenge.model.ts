@@ -1,3 +1,5 @@
+import { shuffle } from '../shared/shuffle.util';
+
 export type ChallengePlayer = { name: string; score: number; streak: number; bestStreak: number };
 
 export type RoundScore = { stars: number; correct: boolean };
@@ -21,15 +23,6 @@ export const MAXIMUM_PLAYERS = 4;
 const STREAK_BONUS_PER_CARD = 1;
 export const REFEREE_ACCEPTED_MINIMUM_STARS = 2;
 export const NO_SCORE: RoundScore = { stars: 0, correct: false };
-
-function shuffle<T>(items: readonly T[], random: () => number): T[] {
-  const shuffled = [...items];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
-  }
-  return shuffled;
-}
 
 export function startChallenge(
   cardSlugs: readonly string[],
