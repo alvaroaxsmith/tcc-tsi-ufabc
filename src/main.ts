@@ -48,6 +48,7 @@ new AppRouter(document.getElementById('app')!, {
   research: () =>
     new ResearchController(
       new ResearchService(journeyStore, researchLog, signCapture, SCIENCE_DECK, Math.random, Date.now, () => crypto.randomUUID()),
+      signCapture,
       SCIENCE_DECK,
       GLOSSARY_SOURCE_URL,
     ),

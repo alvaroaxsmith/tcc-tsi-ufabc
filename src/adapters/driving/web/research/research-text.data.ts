@@ -25,6 +25,21 @@ export const RESEARCH_TEXT = {
   finished: 'Você concluiu todas as etapas. Muito obrigado!',
   start: (stage: ResearchStage) => `Começar: ${STAGE_NAMES[stage]}`,
   reviewSigns: 'Rever os sinais',
+  next: 'Próximo',
+  progress: (position: number, total: number) => `${position} de ${total}`,
+  production: {
+    title: 'Fazer os sinais',
+    intro: 'Veja a carta e faça o sinal dela em Libras. Se não souber, tente mesmo assim. O jogo não mostra se acertou.',
+    signThis: 'Faça este sinal',
+    record: 'Gravar sinal',
+    recorded: 'Sinal registrado',
+    skip: 'Pular esta parte',
+  },
+  reception: {
+    title: 'Reconhecer os sinais',
+    intro: 'Veja o vídeo e escolha o que o sinal significa. O jogo não mostra se acertou.',
+    question: 'Qual é este sinal?',
+  },
   backToResearch: 'Voltar para a pesquisa',
   consent: {
     title: 'Pesquisa: aprendizagem de sinais de ciências em Libras com um jogo',

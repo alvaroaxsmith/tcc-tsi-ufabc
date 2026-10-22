@@ -20,7 +20,7 @@ export class HttpResearchLog implements ResearchLog {
 
   append(events: readonly ResearchEvent[]): void {
     this.saveQueue(enqueue(this.loadQueue(), events));
-    void this.flush();
+    if (!this.retryTimer) void this.flush();
   }
 
   private async flush(): Promise<void> {

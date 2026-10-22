@@ -4,6 +4,7 @@ import { MAXIMUM_STARS } from '../../../../domain/recognition/sign-evaluator.ser
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { openMojiImage } from '../shared/openmoji.view';
 import { TEXT } from '../shared/pt-br-text.data';
+import { scienceCard } from '../shared/science-card.view';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
 import { signHints, sourceCredit } from '../shared/sign-hints.view';
 import { youTubeFrame } from '../shared/youtube-player.view';
@@ -72,7 +73,7 @@ export class SignChallengeView {
   showWaitingForOthers(challenge: SignChallenge, term: GlossaryTerm): void {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
-      element('section', { class: 'signing-area' }, [this.cardFace(term), this.waitingNote(TEXT.online.waitingOthers)]),
+      element('section', { class: 'signing-area' }, [scienceCard(term), this.waitingNote(TEXT.online.waitingOthers)]),
     ]);
   }
 
@@ -80,7 +81,7 @@ export class SignChallengeView {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
       element('section', { class: 'signing-area' }, [
-        this.cardFace(term, 'is-flipping'),
+        scienceCard(term, 'is-flipping'),
         element('p', { class: 'signing-call' }, [TEXT.challenge.signNow]),
         this.cameraPanel,
       ]),
@@ -94,7 +95,7 @@ export class SignChallengeView {
       this.scoreboard(challenge.players),
       element('section', { class: 'reveal-area card-panel' }, [
         element('h2', {}, [TEXT.challenge.resultsTitle]),
-        element('div', { class: 'reveal-sign' }, [this.cardFace(term), youTubeFrame(variation.youTubeId, TEXT.hints.playVideo(term.word))]),
+        element('div', { class: 'reveal-sign' }, [scienceCard(term), youTubeFrame(variation.youTubeId, TEXT.hints.playVideo(term.word))]),
         signHints(variation),
         sourceCredit(variation),
         element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index, canControl))),
@@ -131,13 +132,6 @@ export class SignChallengeView {
 
   private waitingNote(text: string): HTMLElement {
     return element('p', { class: 'waiting-note', role: 'status' }, [text]);
-  }
-
-  private cardFace(term: GlossaryTerm, className = ''): HTMLElement {
-    return element('div', { class: `science-card ${className}` }, [
-      openMojiImage(term.openMojiCode, '', 'science-card-symbol'),
-      element('span', { class: 'science-card-word' }, [term.word]),
-    ]);
   }
 
   private scoreboard(players: ChallengePlayer[]): HTMLElement {
