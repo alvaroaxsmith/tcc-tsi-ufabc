@@ -11,9 +11,9 @@ import { ProductionTestController } from './production-test.controller';
 import { questionnaireView } from './questionnaire.view';
 import { ReceptionTestController } from './reception-test.controller';
 import { ResearchHubView } from './research-hub.view';
+import { RESEARCH_TEXT } from './research-text.data';
 
 const PARTICIPANT_QUERY = 'p';
-const SESSION_PLAYER_NAME = 'Você';
 
 export type SessionGameFactory = (onRoundPlayed: RoundObserver) => SignChallengeService;
 const ACTIVE_CODE_KEY = 'science-signs.research.activeCode';
@@ -119,7 +119,7 @@ export class ResearchController implements Screen {
   private playSession(): Promise<void> {
     return new Promise((resolve) => {
       const game = this.createSessionGame((round, term) => this.research.recordCardAttempt(round, term));
-      const series = { playerName: SESSION_PLAYER_NAME, decks: this.research.sessionDecks(), onSeriesFinished: () => this.endSession(resolve) };
+      const series = { playerName: RESEARCH_TEXT.sessionPlayerName, decks: this.research.sessionDecks(), onSeriesFinished: () => this.endSession(resolve) };
       this.session = new SignChallengeController(game, this.preview, series);
       const slot = document.createElement('div');
       this.view.showStep(slot);

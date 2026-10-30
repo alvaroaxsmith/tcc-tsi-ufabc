@@ -14,8 +14,9 @@ import { HomeController } from './adapters/driving/web/home/home.controller';
 import { LearnController } from './adapters/driving/web/learn/learn.controller';
 import { OnlineRoomController } from './adapters/driving/web/online-room/online-room.controller';
 import { RecognitionLabController } from './adapters/driving/web/recognition-lab/recognition-lab.controller';
+import { ReceptionVideoCheckController } from './adapters/driving/web/research/reception-video-check.controller';
 import { ResearchController } from './adapters/driving/web/research/research.controller';
-import { AppRouter } from './adapters/driving/web/shared/app.router';
+import { AppRouter, type ScreenFactories } from './adapters/driving/web/shared/app.router';
 import { SignChallengeController } from './adapters/driving/web/sign-challenge/sign-challenge.controller';
 import { OnlineRoomService } from './application/services/online-room.service';
 import { RecognitionLabService } from './application/services/recognition-lab.service';
@@ -35,7 +36,7 @@ const scheduler = new BrowserSchedulerAdapter();
 const journeyStore = new LocalStorageJourneyStore();
 const researchLog = new HttpResearchLog();
 
-new AppRouter(document.getElementById('app')!, {
+const screens: ScreenFactories = {
   home: () => new HomeController(),
   learn: () => new LearnController(SCIENCE_DECK, GLOSSARY_SOURCE_URL),
   play: () => new SignChallengeController(new SignChallengeService(signCapture, haptics, SCIENCE_DECK, Math.random), signCapture),
@@ -54,4 +55,8 @@ new AppRouter(document.getElementById('app')!, {
       (onRoundPlayed) =>
         new SignChallengeService(signCapture, haptics, SCIENCE_DECK, Math.random, onRoundPlayed, RESEARCH_SIGNING_WINDOW_MS),
     ),
-}).start();
+};
+
+if (import.meta.env.DEV) screens['research-videos'] = () => new ReceptionVideoCheckController(SCIENCE_DECK);
+
+new AppRouter(document.getElementById('app')!, screens).start();

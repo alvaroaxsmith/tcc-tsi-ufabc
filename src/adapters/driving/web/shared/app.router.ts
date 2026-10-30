@@ -1,6 +1,8 @@
 import type { Screen, ScreenFactory } from './screen.model';
 
-export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab' | 'research';
+export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab' | 'research' | 'research-videos';
+
+export type ScreenFactories = Partial<Record<Route, ScreenFactory>>;
 
 const ROUTE_PREFIX = '#/';
 const QUERY_SEPARATOR = '?';
@@ -21,7 +23,7 @@ export class AppRouter {
 
   constructor(
     private readonly outlet: HTMLElement,
-    private readonly screens: Record<Route, ScreenFactory>,
+    private readonly screens: ScreenFactories,
   ) {}
 
   start(): void {
@@ -31,13 +33,13 @@ export class AppRouter {
 
   private currentRoute(): Route {
     const path = location.hash.slice(ROUTE_PREFIX.length).split(QUERY_SEPARATOR)[0] ?? '';
-    return path in this.screens ? (path as Route) : DEFAULT_ROUTE;
+    return this.screens[path as Route] ? (path as Route) : DEFAULT_ROUTE;
   }
 
   private render(): void {
     this.current?.unmount();
     this.outlet.replaceChildren();
-    this.current = this.screens[this.currentRoute()]();
+    this.current = this.screens[this.currentRoute()]!();
     void this.current.mount(this.outlet);
     window.scrollTo(0, 0);
   }

@@ -1,8 +1,11 @@
+import { RESEARCH_SIGNING_WINDOW_MS } from '../../../../application/services/capture-requests.data';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { scienceCard } from '../shared/science-card.view';
 import { MessageView } from '../shared/screen-header.view';
 import { RESEARCH_TEXT } from './research-text.data';
+
+const MILLISECONDS_PER_SECOND = 1000;
 
 export class ProductionTestView {
   readonly root: HTMLElement;
@@ -12,7 +15,7 @@ export class ProductionTestView {
   constructor(private readonly cameraPanel: HTMLElement) {
     this.root = element('section', { class: 'card-panel research-test' }, [
       element('h2', {}, [RESEARCH_TEXT.production.title]),
-      element('p', { class: 'setup-hint' }, [RESEARCH_TEXT.production.intro]),
+      element('p', { class: 'setup-hint' }, [RESEARCH_TEXT.production.intro(RESEARCH_SIGNING_WINDOW_MS / MILLISECONDS_PER_SECOND)]),
       this.message.root,
       this.content,
     ]);

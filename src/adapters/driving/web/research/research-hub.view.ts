@@ -18,10 +18,12 @@ export class ResearchHubView {
   }
 
   showInvalidLink(): void {
+    this.setRunning(false);
     this.showNote(RESEARCH_TEXT.invalidLink);
   }
 
   showStatus(status: JourneyStatus, participantCode: string): void {
+    this.setRunning(false);
     this.message.hide();
     switch (status.kind) {
       case 'needsConsent':
@@ -38,12 +40,17 @@ export class ResearchHubView {
   }
 
   showStep(step: HTMLElement): void {
+    this.setRunning(true);
     this.message.hide();
     this.show([step]);
   }
 
   private showPanel(children: HTMLElement[]): void {
     this.show([element('section', { class: 'card-panel' }, children)]);
+  }
+
+  private setRunning(isRunning: boolean): void {
+    this.root.classList.toggle('is-running', isRunning);
   }
 
   private showNote(text: string): void {

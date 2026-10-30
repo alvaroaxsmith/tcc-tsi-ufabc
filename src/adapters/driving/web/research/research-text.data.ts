@@ -8,6 +8,7 @@ export const STAGE_NAMES: Record<ResearchStage, string> = {
 
 export const RESEARCH_TEXT = {
   title: 'Pesquisa',
+  sessionPlayerName: 'Você',
   invalidLink: 'Este link de pesquisa não é válido. Confira o endereço que você recebeu.',
   declined: 'Tudo bem. Nenhum dado foi registrado. Você pode jogar normalmente pela tela inicial.',
   ineligible:
@@ -18,7 +19,8 @@ export const RESEARCH_TEXT = {
   progress: (position: number, total: number) => `${position} de ${total}`,
   production: {
     title: 'Fazer os sinais',
-    intro: 'Veja a carta e faça o sinal dela em Libras. Você tem 5 segundos. Se não souber, tente mesmo assim. O jogo não mostra se acertou.',
+    intro: (seconds: number) =>
+      `Veja a carta e faça o sinal dela em Libras. Você tem ${seconds} segundos. Se não souber, tente mesmo assim. O jogo não mostra se acertou.`,
     signThis: 'Faça este sinal',
     record: 'Gravar sinal',
     recorded: 'Sinal registrado',

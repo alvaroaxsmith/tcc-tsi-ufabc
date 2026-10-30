@@ -1162,3 +1162,13 @@ h3 {
   font-size: 0.7rem;
   color: var(--ink-soft);
 }
+
+.research-screen.is-running .back-link {
+  visibility: hidden;
+}
+
+.video-check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
