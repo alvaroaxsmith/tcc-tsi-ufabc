@@ -12,15 +12,18 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 
 export type EventStage = 'consent' | ResearchStage;
 
-export type ResearchEventBody =
-  | { type: 'consent_given'; termsVersion: string }
-  | { type: 'session_started'; attempt: number }
-  | { type: 'session_ended'; attempt: number }
+export type StageEventBody =
   | { type: 'reception_answered'; slug: string; chosenSlug: string; correct: boolean; responseMs: number }
   | { type: 'production_scored'; slug: string; stars: number; handshape: boolean; location: boolean; movement: boolean }
   | { type: 'card_attempted'; slug: string; stars: number; cardNumber: number }
   | { type: 'questionnaire_answered'; itemId: QuestionnaireItemId; answer: number | string }
   | { type: 'capture_performance'; framesPerSecond: number; averageInferenceMs: number };
+
+export type ResearchEventBody =
+  | { type: 'consent_given'; termsVersion: string }
+  | { type: 'session_started'; attempt: number }
+  | { type: 'session_ended'; attempt: number }
+  | (StageEventBody & { attempt: number });
 
 type EventEnvelope = { id: string; participantCode: string; stage: EventStage; occurredAt: string };
 
@@ -55,13 +58,13 @@ function parseEnvelope(value: Fields): EventEnvelope | null {
     : null;
 }
 
-function parseQuestionnaireAnswer(value: Fields): ResearchEventBody | null {
+function parseQuestionnaireAnswer(value: Fields): StageEventBody | null {
   const { itemId, answer } = value;
   if (!isQuestionnaireItemId(itemId) || !isValidAnswer(itemId, answer)) return null;
   return { type: 'questionnaire_answered', itemId, answer: answer as number | string };
 }
 
-function parseBody(fields: Fields): ResearchEventBody | null {
+function parseJourneyBody(fields: Fields): ResearchEventBody | null {
   switch (fields.type) {
     case 'consent_given':
       return typeof fields.termsVersion === 'string' && fields.termsVersion.length > 0 && fields.termsVersion.length <= MAXIMUM_TERMS_VERSION_LENGTH
@@ -70,6 +73,19 @@ function parseBody(fields: Fields): ResearchEventBody | null {
     case 'session_started':
     case 'session_ended':
       return isPositiveInteger(fields.attempt) ? { type: fields.type, attempt: fields.attempt } : null;
+    default:
+      return null;
+  }
+}
+
+function parseBody(fields: Fields): ResearchEventBody | null {
+  const stageBody = parseStageBody(fields);
+  if (!stageBody) return parseJourneyBody(fields);
+  return isPositiveInteger(fields.attempt) ? { ...stageBody, attempt: fields.attempt } : null;
+}
+
+function parseStageBody(fields: Fields): StageEventBody | null {
+  switch (fields.type) {
     case 'reception_answered':
       return isSlug(fields.slug) && isSlug(fields.chosenSlug) && isBoolean(fields.correct) && isResponseMs(fields.responseMs)
         ? { type: fields.type, slug: fields.slug, chosenSlug: fields.chosenSlug, correct: fields.correct, responseMs: fields.responseMs }

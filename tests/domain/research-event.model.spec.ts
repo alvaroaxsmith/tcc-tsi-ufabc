@@ -20,17 +20,23 @@ const VALID_BODIES: ResearchEventBody[] = [
   { type: 'consent_given', termsVersion: 'v2' },
   { type: 'session_started', attempt: 1 },
   { type: 'session_ended', attempt: 2 },
-  { type: 'reception_answered', slug: 'celula', chosenSlug: 'folha', correct: false, responseMs: 2300 },
-  { type: 'production_scored', slug: 'celula', stars: 2, handshape: true, location: true, movement: false },
-  { type: 'card_attempted', slug: 'coracao', stars: 3, cardNumber: 4 },
-  { type: 'questionnaire_answered', itemId: 'sus03', answer: 4 },
-  { type: 'questionnaire_answered', itemId: 'helped', answer: 'Os vídeos' },
-  { type: 'capture_performance', framesPerSecond: 14.5, averageInferenceMs: 21.2 },
+  { type: 'reception_answered', slug: 'celula', chosenSlug: 'folha', correct: false, responseMs: 2300, attempt: 1 },
+  { type: 'production_scored', slug: 'celula', stars: 2, handshape: true, location: true, movement: false, attempt: 1 },
+  { type: 'card_attempted', slug: 'coracao', stars: 3, cardNumber: 4, attempt: 1 },
+  { type: 'questionnaire_answered', itemId: 'sus03', answer: 4, attempt: 1 },
+  { type: 'questionnaire_answered', itemId: 'helped', answer: 'Os vídeos', attempt: 1 },
+  { type: 'capture_performance', framesPerSecond: 14.5, averageInferenceMs: 21.2, attempt: 1 },
 ];
 
 describe('parseResearchEvent', () => {
   it.each(VALID_BODIES)('accepts a valid $type event', (body) => {
     expect(parseResearchEvent(event(body))).toEqual(event(body));
+  });
+
+  it('rejects a stage event without its attempt', () => {
+    expect(
+      parseResearchEvent({ ...BASE, type: 'reception_answered', slug: 'calor', chosenSlug: 'calor', correct: true, responseMs: 900 }),
+    ).toBeNull();
   });
 
   it('drops fields it does not know', () => {

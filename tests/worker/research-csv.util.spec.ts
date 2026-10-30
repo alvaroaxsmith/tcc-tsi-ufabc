@@ -11,6 +11,7 @@ const answer = (text: string): StoredResearchEvent => ({
   type: 'questionnaire_answered',
   itemId: 'helped',
   answer: text,
+  attempt: 1,
 });
 
 const rowsOf = (csv: string) => csv.split('\r\n');
@@ -22,7 +23,7 @@ describe('toCsv', () => {
 
   it('puts the event fields in columns and the rest in a JSON payload', () => {
     expect(rowsOf(toCsv([answer('Os vídeos')]))[1]).toBe(
-      '0b6f4c1e-5d1a-4f7e-9a0c-1d2e3f4a5b6c,K7M2QXAB,posttest,questionnaire_answered,2026-10-22T12:00:00.000Z,2026-10-22T12:00:05.000Z,"{""itemId"":""helped"",""answer"":""Os vídeos""}"',
+      '0b6f4c1e-5d1a-4f7e-9a0c-1d2e3f4a5b6c,K7M2QXAB,posttest,questionnaire_answered,2026-10-22T12:00:00.000Z,2026-10-22T12:00:05.000Z,"{""itemId"":""helped"",""answer"":""Os vídeos"",""attempt"":1}"',
     );
   });
 

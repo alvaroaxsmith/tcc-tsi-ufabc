@@ -14,6 +14,7 @@ import {
   type EventStage,
   type ResearchEvent,
   type ResearchEventBody,
+  type StageEventBody,
 } from '../../domain/research/research-event.model';
 import {
   beginStage,
@@ -83,7 +84,7 @@ export class ResearchService {
     this.save(beginStage(this.journey, status.stage));
     this.run = { stage: status.stage, attempt: this.journey.attempts[status.stage]!, steps: STAGE_STEPS[status.stage] };
     this.cardsPlayed = 0;
-    this.recordInStage({ type: 'session_started', attempt: this.run.attempt });
+    this.record(this.run.stage, { type: 'session_started', attempt: this.run.attempt });
     return this.run;
   }
 
@@ -138,7 +139,7 @@ export class ResearchService {
 
   completeStage(): JourneyStatus {
     const run = this.currentRun;
-    this.recordInStage({ type: 'session_ended', attempt: run.attempt });
+    this.record(run.stage, { type: 'session_ended', attempt: run.attempt });
     this.save(completeStage(this.journey, run.stage, this.now()));
     this.run = null;
     return this.status();
@@ -163,8 +164,9 @@ export class ResearchService {
     this.recordInStage({ type: 'capture_performance', framesPerSecond, averageInferenceMs });
   }
 
-  private recordInStage(body: ResearchEventBody): void {
-    this.record(this.currentRun.stage, body);
+  private recordInStage(body: StageEventBody): void {
+    const { stage, attempt } = this.currentRun;
+    this.record(stage, { ...body, attempt });
   }
 
   private record(stage: EventStage, body: ResearchEventBody): void {

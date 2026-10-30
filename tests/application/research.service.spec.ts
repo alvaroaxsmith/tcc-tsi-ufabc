@@ -135,6 +135,16 @@ describe('ResearchService', () => {
     expect(service.completeStage()).toEqual({ kind: 'finished' });
   });
 
+  it('tags every stage event with its attempt', () => {
+    consentedService().beginStage();
+    const resumed = createService();
+    resumed.open(CODE);
+    resumed.beginStage();
+    const question = resumed.receptionTest()[0]!;
+    resumed.answerReception(question, question.slug, 900);
+    expect(log.ofType('reception_answered')).toMatchObject([{ attempt: 2 }]);
+  });
+
   it('scores production without revealing it', async () => {
     const service = consentedService();
     service.beginStage();
@@ -142,9 +152,9 @@ describe('ResearchService', () => {
     await expect(service.scoreProduction(solarSystem)).resolves.toBeUndefined();
     expect(capture.requests[0]).toMatchObject({ playerCount: 1, durationMs: RESEARCH_SIGNING_WINDOW_MS });
     expect(log.ofType('production_scored')).toMatchObject([
-      { stage: 'pretest', slug: 'sistema-solar', stars: 3, handshape: true, location: true, movement: true },
+      { stage: 'pretest', slug: 'sistema-solar', stars: 3, handshape: true, location: true, movement: true, attempt: 1 },
     ]);
-    expect(log.ofType('capture_performance')).toMatchObject([{ framesPerSecond: 15, averageInferenceMs: 20 }]);
+    expect(log.ofType('capture_performance')).toMatchObject([{ framesPerSecond: 15, averageInferenceMs: 20, attempt: 1 }]);
   });
 
   it('asks production terms covering the whole deck', () => {
