@@ -1,8 +1,17 @@
 {
-  "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "tcc-tsi-ufabc",
-  "compatibility_date": "2026-10-12",
-  "assets": {
-    "directory": "./dist"
-  }
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "tcc-tsi-ufabc",
+	"main": "worker/research-log.worker.ts",
+	"compatibility_date": "2026-10-12",
+	"assets": {
+		"directory": "./dist"
+	},
+	"d1_databases": [
+		{
+			"binding": "RESEARCH_DB",
+			"database_name": "science-signs-research",
+			"database_id": "a06a1e57-7ba9-4db9-8063-a6c216e6c61d",
+			"migrations_dir": "migrations"
+		}
+	]
 }

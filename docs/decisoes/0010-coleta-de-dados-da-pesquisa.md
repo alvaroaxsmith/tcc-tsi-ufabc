@@ -1,6 +1,6 @@
 # 10. Coleta de dados da pesquisa com um servidor próprio
 
-**Situação:** aceita, em 22/10/2026. Implementada em 22/10/2026. Falta criar o banco D1 na conta da Cloudflare, como descreve o [guia da pesquisa](../guia-da-pesquisa.md).
+**Situação:** aceita, em 22/10/2026. Implementada em 22/10/2026. Banco D1 `science-signs-research` criado, com a tabela e o token de exportação configurados, em 30/10/2026.
 
 ## Contexto
 
