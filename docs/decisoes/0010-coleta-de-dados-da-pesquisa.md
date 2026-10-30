@@ -12,18 +12,17 @@ O plano de validação da [decisão 9](0009-plano-de-validacao.md) é remoto. Os
 
 Assim que a tela da pesquisa abre, o código sai do endereço e fica guardado só naquela aba do navegador. O motivo é que o player do YouTube recebe o endereço da página, e o código não deve chegar a ele.
 
-**Jornada guiada.** O link abre a jornada em etapas: consentimento, pré-teste, sessões de jogo 1 a 3, pós-teste com o questionário e retenção. Cada etapa libera a seguinte segundo os prazos da decisão 9.
+**Jornada guiada.** O link abre a jornada numa única visita, sem esperas: consentimento (termo `v2`), teste inicial, uma partida e teste final com o questionário, como define a [decisão 11](0011-pesquisa-em-uma-visita.md).
 
 **Eventos.** Todo evento leva o código do participante, a etapa e o horário. Só são registrados eventos que respondem ao objetivo:
 
 | Evento | Dados |
 | --- | --- |
 | `consent_given` | Versão do termo |
-| `session_started` / `session_ended` | Etapa: pré, sessão 1 a 3, pós ou retenção |
+| `session_started` / `session_ended` | Etapa: `pretest`, `session` ou `posttest`, e o número da tentativa |
 | `reception_answered` | Termo, opção escolhida, acerto, tempo de resposta |
 | `production_scored` | Termo, estrelas do reconhecedor, nota de cada parâmetro |
-| `learn_video_played` | Termo. Cada toque para ver um vídeo em "Rever os sinais" é um evento. |
-| `card_attempted` | Termo, estrelas dadas pelo reconhecedor, posição da carta na sessão (1 a 10) |
+| `card_attempted` | Termo, estrelas dadas pelo reconhecedor, posição da carta na partida (1 a 10) |
 | `questionnaire_answered` | Item, resposta |
 | `capture_performance` | Quadros por segundo e milissegundos de inferência |
 

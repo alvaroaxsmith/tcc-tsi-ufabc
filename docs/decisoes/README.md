@@ -14,3 +14,4 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 | 8 | [Hospedagem na Cloudflare](0008-hospedagem-na-cloudflare.md) | 15/10/2026 |
 | 9 | [Plano de validação da aprendizagem e da usabilidade](0009-plano-de-validacao.md) | 22/10/2026 |
 | 10 | [Coleta de dados da pesquisa com um servidor próprio](0010-coleta-de-dados-da-pesquisa.md) | 22/10/2026 |
+| 11 | [Pesquisa em uma visita de 15 minutos](0011-pesquisa-em-uma-visita.md) | 30/10/2026 |

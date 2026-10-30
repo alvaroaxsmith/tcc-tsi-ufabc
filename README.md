@@ -28,7 +28,7 @@ Uma partida tem 6 cartas, sorteadas entre 10 termos de ciências do Glossário L
 - **Jogar aqui:** o Desafio de Sinais numa câmera só.
 - **Aprender os sinais:** os vídeos e as dicas de cada termo, com todas as formas do sinal.
 - **Laboratório:** faz um sinal e mostra o que a câmera detectou em cada parâmetro, além dos quadros por segundo. Serve para calibrar e medir o reconhecimento.
-- **Pesquisa:** aberta só pelo link pessoal de cada participante (`#/research?p=CÓDIGO`). Guia o participante pelo consentimento, pelos testes, pelas sessões de jogo e pelo questionário da [decisão 9](docs/decisoes/0009-plano-de-validacao.md). Como conduzir o estudo está no [guia da pesquisa](docs/guia-da-pesquisa.md).
+- **Pesquisa:** aberta só pelo link pessoal de cada participante (`#/research?p=CÓDIGO`). Guia o participante, numa visita de cerca de 15 minutos, pelo consentimento, pelos testes, por uma partida e pelo questionário ([decisões 9](docs/decisoes/0009-plano-de-validacao.md) e [11](docs/decisoes/0011-pesquisa-em-uma-visita.md)). Como conduzir o estudo está no [guia da pesquisa](docs/guia-da-pesquisa.md).
 
 ## Como o reconhecimento funciona
 

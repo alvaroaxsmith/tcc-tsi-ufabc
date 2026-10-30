@@ -63,9 +63,9 @@ O comando mostra um código e um link por linha. Guarde a lista numa planilha **
 
 - Envie a cada pessoa o link dela. O link abre o termo de consentimento, e depois o jogo guia a pessoa pelas etapas.
 - Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum dado é enviado.
-- As etapas liberam sozinhas: a sessão 2 abre 20 horas depois da sessão 1, a sessão 3 abre 20 horas depois da sessão 2, e o teste de memória abre 7 dias depois do teste final.
-- Mande os lembretes à mão, pelo WhatsApp ou outro meio, quando a próxima etapa abrir.
-- A jornada fica guardada no celular da pessoa. Ela precisa usar sempre o mesmo celular e o mesmo navegador.
+- A pesquisa é feita numa única visita de cerca de 15 minutos: teste inicial, uma partida de 10 cartas e teste final com o questionário ([decisão 11](decisoes/0011-pesquisa-em-uma-visita.md)). Não há lembretes nem esperas.
+- Se a pessoa sair no meio, ela volta pelo mesmo link, no mesmo celular e no mesmo navegador, e retoma da etapa em que parou.
+- **Antes do estudo, faça um piloto** com 2 ou 3 pessoas. Exporte os dados e calcule o tempo de cada etapa pela diferença entre o `occurred_at` do `session_started` e o do `session_ended`. Se a visita passar de 15 minutos, reduza as cartas da partida. Se sobrar tempo, aumente. Apague os dados do piloto depois (seção 6).
 - Se a pessoa disser que o link não funciona numa aba nova, peça para abrir o link original de novo.
 
 ## 5. Exportar os dados
@@ -94,8 +94,8 @@ npx wrangler d1 execute science-signs-research --remote --command "DELETE FROM r
 
 - Use só os códigos que estão na sua planilha. Qualquer pessoa pode enviar eventos com um código inventado.
 - Uma etapa interrompida recomeça como nova tentativa. Cada `session_started` e cada `session_ended` tem o número da tentativa (`attempt`). Use só a tentativa que tem `session_ended`, ou seja, a que foi concluída.
-- **Medida principal:** para cada participante, conte os `reception_answered` com `correct: true` no `pretest`, no `posttest` e no `retention` (de 0 a 10). Compare pré com pós e pré com retenção pelo teste de Wilcoxon pareado e informe o tamanho do efeito.
-- **Produção:** some as estrelas dos `production_scored` em cada etapa e veja qual parâmetro (`handshape`, `location`, `movement`) mais falha.
-- **Curva das sessões:** média das estrelas dos `card_attempted` em `session1`, `session2` e `session3`.
+- **Medida principal:** para cada participante, conte os `reception_answered` com `correct: true` no `pretest` e no `posttest` (de 0 a 10). Compare pré com pós pelo teste de Wilcoxon pareado e informe o tamanho do efeito.
+- **Produção:** some as estrelas dos `production_scored` no `pretest` e no `posttest`, compare pré com pós da mesma forma e veja qual parâmetro (`handshape`, `location`, `movement`) mais falha.
+- **Partida:** as estrelas dos `card_attempted` mostram como foi a produção durante o jogo.
 - **SUS:** para os itens ímpares (`sus01`, `sus03`, ...), subtraia 1 da resposta. Para os pares (`sus02`, `sus04`, ...), subtraia a resposta de 5. Some os 10 resultados e multiplique por 2,5. A nota vai de 0 a 100, e acima de 68 conta como boa usabilidade.
 - **Desempenho:** os `capture_performance` mostram quadros por segundo e tempo de inferência em celulares reais, o que atende à limitação de desempenho já registrada.

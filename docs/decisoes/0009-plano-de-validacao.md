@@ -1,6 +1,6 @@
 # 9. Plano de validação da aprendizagem e da usabilidade
 
-**Situação:** aceita, em 22/10/2026. A fase 1 foi implementada em 22/10/2026 no modo pesquisa do jogo ([decisão 10](0010-coleta-de-dados-da-pesquisa.md)).
+**Situação:** aceita, em 22/10/2026. A fase 1 foi implementada em 22/10/2026 no modo pesquisa do jogo ([decisão 10](0010-coleta-de-dados-da-pesquisa.md)). Em 30/10/2026, o desenho temporal da fase 1 foi substituído pela [decisão 11](0011-pesquisa-em-uma-visita.md): uma única visita de cerca de 15 minutos, sem sessões em dias diferentes e sem teste de retenção. As partes substituídas estão marcadas abaixo.
 
 ## Contexto
 
@@ -22,7 +22,7 @@ Verificar se adultos ouvintes que não sabem Libras **aprendem os 10 sinais cien
 - Alunos menores de idade não entram na coleta, mesmo vindos das mesmas turmas.
 - Se a amostra passar de cerca de 40 pessoas, é possível comparar subgrupos, como professores e não professores, sem mudar o desenho.
 
-**Desenho.** Um grupo só, sem grupo de controle, tudo remoto, no celular do próprio participante:
+**Desenho.** *Substituído pela [decisão 11](0011-pesquisa-em-uma-visita.md).* Desenho original: um grupo só, sem grupo de controle, tudo remoto, no celular do próprio participante:
 
 | Etapa | Quando |
 | --- | --- |
@@ -31,27 +31,26 @@ Verificar se adultos ouvintes que não sabem Libras **aprendem os 10 sinais cien
 | Pós-teste e questionário | Logo depois da sessão 3 |
 | Teste de retenção | 7 dias depois do pós-teste |
 
-Cada sessão de jogo tem duração fixa de 2 partidas de 5 cartas, que juntas passam pelos 10 termos do deck uma vez cada. Assim, todos treinam os mesmos termos na mesma quantidade. O autor envia os lembretes à mão, e o app não pede contato.
+*Substituído pela [decisão 11](0011-pesquisa-em-uma-visita.md), que tem uma partida de 10 cartas.* Cada sessão de jogo tinha duração fixa de 2 partidas de 5 cartas, que juntas passam pelos 10 termos do deck uma vez cada. Assim, todos treinam os mesmos termos na mesma quantidade. O autor envia os lembretes à mão, e o app não pede contato.
 
 No teste inicial, no final e no de memória, a produção vem antes da recepção. Se a recepção viesse primeiro, os vídeos ensinariam o sinal antes de a pessoa tentar fazê-lo.
 
-**Medida principal: teste de recepção.** O jogo mostra o vídeo do sinal e a pessoa escolhe a imagem certa entre 4. A nota vai de 0 a 10. O mesmo teste é aplicado no pré, no pós e na retenção.
+**Medida principal: teste de recepção.** O jogo mostra o vídeo do sinal e a pessoa escolhe a imagem certa entre 4. A nota vai de 0 a 10. O mesmo teste é aplicado no pré e no pós. A retenção saiu com a decisão 11.
 
 **Medidas secundárias.**
 - Teste de produção: o jogo mostra a imagem e a pessoa faz o sinal. A nota é dada pelo reconhecedor, de 0 a 3 estrelas, com a nota de cada parâmetro (mão, locação, movimento).
-- Estrelas por sessão de jogo, como curva de aprendizagem.
-- Quantas vezes cada vídeo foi repetido.
+- Estrelas de cada carta da partida.
 - Questionário depois do pós-teste: a SUS (System Usability Scale) na versão validada em português, 4 itens Likert (diversão, vontade de jogar de novo, aprendizagem percebida e se as estrelas pareceram justas) e 2 perguntas abertas (o que mais ajudou e o que atrapalhou). No jogo, os itens da SUS trocam "sistema" por "jogo". Antes do estudo, o autor confere o texto com a versão validada que vai citar no TCC e registra a citação aqui.
 
 **Análise.**
-- Teste de Wilcoxon pareado entre pré e pós e entre pré e retenção, com tamanho do efeito. Ele funciona com amostra pequena e não supõe distribuição normal.
-- Hipótese: as notas do pós e da retenção são maiores que a do pré.
+- Teste de Wilcoxon pareado entre pré e pós, com tamanho do efeito. Ele funciona com amostra pequena e não supõe distribuição normal.
+- Hipótese: a nota do pós é maior que a do pré.
 - SUS acima de 68 é considerada boa usabilidade.
 - A nota por parâmetro mostra qual parâmetro da Libras é mais difícil.
 
 **Cuidados para o teste não ficar viciado.**
 - Durante os testes, a tela "Aprender os sinais" e a revelação ficam bloqueadas, e o teste não mostra se a resposta está certa.
-- "Rever os sinais" só aparece entre as etapas e antes das sessões de jogo. Quando um teste está liberado (inicial, final ou de memória), a opção some, para a pessoa não rever os vídeos logo antes de ser testada.
+- O modo pesquisa não tem "Rever os sinais" ([decisão 11](0011-pesquisa-em-uma-visita.md)).
 - A ordem das perguntas e a posição das alternativas são sorteadas em cada teste.
 - As alternativas erradas são sorteadas entre os termos do próprio deck.
 
