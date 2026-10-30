@@ -34,7 +34,7 @@ export const RESEARCH_TEXT = {
     paragraphs: [
       'Esta pesquisa faz parte de um Trabalho de Conclusão de Curso da UFABC. Ela verifica se as pessoas aprendem sinais de ciências em Libras jogando o Sinais da Ciência.',
       'O que você vai fazer, numa única vez, em cerca de 15 minutos: um teste curto, uma partida do jogo, outro teste curto e um questionário.',
-      'O que é registrado: suas respostas nos testes, as estrelas que o jogo deu aos seus sinais, quais vídeos você assistiu e suas respostas ao questionário, ligados só ao código do seu link. Não registramos nome, e-mail, imagem da câmera nem o endereço do seu aparelho. A câmera é processada só no seu celular.',
+      'O que é registrado: suas respostas nos testes, as estrelas que o jogo deu aos seus sinais e suas respostas ao questionário, ligados só ao código do seu link. Não registramos nome, e-mail, imagem da câmera nem o endereço do seu aparelho. A câmera é processada só no seu celular.',
       'Sua participação é voluntária. Você pode parar a qualquer momento. Para desistir e apagar seus dados, ou para tirar dúvidas, fale com o pesquisador que enviou este link e informe o seu código. Os dados serão apagados depois da defesa do TCC.',
     ],
     yourCode: (code: string) => `Seu código: ${code}`,

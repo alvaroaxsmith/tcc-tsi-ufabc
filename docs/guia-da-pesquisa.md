@@ -65,7 +65,7 @@ O comando mostra um código e um link por linha. Guarde a lista numa planilha **
 - Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum dado é enviado.
 - A pesquisa é feita numa única visita de cerca de 15 minutos: teste inicial, uma partida de 10 cartas e teste final com o questionário ([decisão 11](decisoes/0011-pesquisa-em-uma-visita.md)). Não há lembretes nem esperas.
 - Se a pessoa sair no meio, ela volta pelo mesmo link, no mesmo celular e no mesmo navegador, e retoma da etapa em que parou.
-- **Antes do estudo, faça um piloto** com 2 ou 3 pessoas. Exporte os dados e calcule o tempo de cada etapa pela diferença entre o `occurred_at` do `session_started` e o do `session_ended`. Se a visita passar de 15 minutos, reduza as cartas da partida. Se sobrar tempo, aumente. Apague os dados do piloto depois (seção 6).
+- **Antes do estudo, faça um piloto** com 2 ou 3 pessoas. Exporte os dados e calcule o tempo de cada etapa pela diferença entre o `occurred_at` do `session_started` e o do `session_ended`. Se a visita passar de 15 minutos ou sobrar muito tempo, o número de cartas da partida precisa mudar. Hoje a partida mostra os 10 termos do deck uma vez cada (`dealSessionMatches` em `src/domain/research/research-journey.model.ts`). Mudar isso exige alterar o código e registrar uma nova decisão. Apague os dados do piloto depois (seção 6).
 - Se a pessoa disser que o link não funciona numa aba nova, peça para abrir o link original de novo.
 
 ## 5. Exportar os dados
