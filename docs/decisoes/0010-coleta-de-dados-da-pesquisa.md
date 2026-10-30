@@ -26,6 +26,8 @@ Assim que a tela da pesquisa abre, o código sai do endereço e fica guardado s�
 | `questionnaire_answered` | Item, resposta |
 | `capture_performance` | Quadros por segundo e milissegundos de inferência |
 
+Os eventos de etapa (`reception_answered`, `production_scored`, `card_attempted`, `questionnaire_answered` e `capture_performance`) também levam o número da tentativa (`attempt`).
+
 Não há registro de cliques genéricos, rolagem, imagem nem landmarks.
 
 **Quem não pode participar não envia nada.** Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum evento sai do aparelho, nem o de consentimento. Por isso o `consent_given` só leva a versão do termo.

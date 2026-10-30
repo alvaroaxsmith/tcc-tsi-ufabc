@@ -33,7 +33,7 @@ Verificar se adultos ouvintes que não sabem Libras **aprendem os 10 sinais cien
 
 *Substituído pela [decisão 11](0011-pesquisa-em-uma-visita.md), que tem uma partida de 10 cartas.* Cada sessão de jogo tinha duração fixa de 2 partidas de 5 cartas, que juntas passam pelos 10 termos do deck uma vez cada. Assim, todos treinam os mesmos termos na mesma quantidade. O autor envia os lembretes à mão, e o app não pede contato.
 
-No teste inicial, no final e no de memória, a produção vem antes da recepção. Se a recepção viesse primeiro, os vídeos ensinariam o sinal antes de a pessoa tentar fazê-lo.
+No teste inicial e no final, a produção vem antes da recepção. Se a recepção viesse primeiro, os vídeos ensinariam o sinal antes de a pessoa tentar fazê-lo.
 
 **Medida principal: teste de recepção.** O jogo mostra o vídeo do sinal e a pessoa escolhe a imagem certa entre 4. A nota vai de 0 a 10. O mesmo teste é aplicado no pré e no pós. A retenção saiu com a decisão 11.
 
@@ -92,7 +92,7 @@ Se a fase 2 não for aprovada, o TCC fica com a fase 1 e o teste de usabilidade 
 | --- | --- |
 | Medir só usabilidade e engajamento | Não responde se o jogo ensina. |
 | Objetivos diferentes para surdos e ouvintes | Exigiria dois instrumentos. O vocabulário científico é novo para os dois públicos. |
-| Pré e pós-teste numa sessão só | Mede a memória do momento, não a aprendizagem. A retenção de 7 dias faz essa diferença. |
+| Pré e pós-teste numa sessão só | Recusada aqui porque mede a memória do momento, não a retenção. *Adotada depois pela [decisão 11](0011-pesquisa-em-uma-visita.md)*, para a pesquisa caber em 15 minutos. |
 | Sessões presenciais | O autor preferiu remoto, para alcançar mais pessoas. |
 | Avaliador humano dando a nota da produção ao vivo | Exige o avaliador junto em cada teste, o que não funciona remoto. Gravar vídeo para avaliar depois guardaria rostos, que são dados sensíveis. |
 | Reconhecedor como única medida de aprendizagem | Ele ainda não foi calibrado com pessoas reais. Por isso a recepção é a medida principal e o reconhecedor é validado à parte. |
@@ -100,5 +100,5 @@ Se a fase 2 não for aprovada, o TCC fica com a fase 1 e o teste de usabilidade 
 ## Consequências
 
 - O TCC não pode afirmar, com dados, que crianças surdas aprendem com o jogo, a menos que a fase 2 seja aprovada e realizada.
-- O jogo ganha um modo pesquisa, com consentimento, testes, questionário e jornada em etapas. A coleta e o armazenamento estão na [decisão 10](0010-coleta-de-dados-da-pesquisa.md).
+- O jogo ganha um modo pesquisa, com consentimento, testes, questionário e uma jornada guiada, hoje numa visita só ([decisão 11](0011-pesquisa-em-uma-visita.md)). A coleta e o armazenamento estão na [decisão 10](0010-coleta-de-dados-da-pesquisa.md).
 - A validação do reconhecedor também atende às pendências de calibração das decisões [2](0002-reconhecimento-por-parametros.md) e [5](0005-precisao-do-reconhecimento.md).

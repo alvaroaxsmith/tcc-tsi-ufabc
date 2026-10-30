@@ -28,13 +28,27 @@ Nenhum participante tinha começado quando o desenho mudou. O banco de produçã
 
 **Sem "Rever os sinais".** O teste final vem logo depois do jogo. Rever os vídeos no meio tomaria tempo e mostraria os sinais logo antes do teste. A opção sai do modo pesquisa, e o evento `learn_video_played` deixa de existir. A tela "Aprender os sinais" continua no jogo normal.
 
-**Interrupções.** Quem sai no meio volta pelo mesmo link e retoma da etapa em que parou, como nova tentativa dessa etapa. As etapas concluídas ficam guardadas.
+**Interrupções.** Quem sai no meio volta pelo mesmo link e retoma da etapa em que parou, como nova tentativa dessa etapa. As etapas concluídas ficam guardadas. Todo evento de uma etapa leva o número da tentativa (`attempt`), para a análise separar as tentativas sem depender dos horários.
+
+**Teste inicial só na tentativa 1.** Quem recomeça o teste inicial já viu os vídeos da recepção na primeira tentativa, então o teste deixa de medir o que a pessoa sabia antes. A análise usa o teste inicial só na tentativa 1, e quem não a concluiu fica fora da medida principal.
+
+**Seta de voltar escondida durante as etapas.** Um toque sem querer na seta faria a pessoa perder a etapa e, no teste inicial, sair da análise. A seta some durante os testes e a partida e volta no consentimento e na tela final.
+
+**Conferência dos vídeos.** O servidor de desenvolvimento (`npm run dev`) tem a página `#/research-videos`, com os 10 vídeos da recepção começando no ponto configurado. Ela não existe no site publicado.
 
 **Termo de consentimento `v2`.** Ele diz que a pesquisa é feita uma única vez, em cerca de 15 minutos.
 
-**Piloto antes do estudo.** O autor aplica a pesquisa em 2 ou 3 pessoas antes do estudo. Cada evento registra o horário, então o tempo de cada etapa sai da exportação. O número de cartas do jogo é ajustado se sobrar ou faltar tempo.
+**Piloto antes do estudo.** O autor aplica a pesquisa em 2 ou 3 pessoas antes do estudo. Cada evento registra o horário, então o tempo de cada etapa sai da exportação. Se sobrar ou faltar tempo, mudar o número de cartas exige alterar o código e registrar uma nova decisão.
 
 **Análise.** A medida principal continua sendo a recepção, agora do teste inicial contra o final, pelo teste de Wilcoxon pareado com tamanho do efeito. A produção também é comparada do teste inicial para o final. A SUS e o questionário seguem a decisão 9.
+
+## Pendências com a orientadora
+
+Estas respostas estão em aberto. O projeto segue supondo que ela aprova:
+
+- Se a fase 1 com adultos precisa ir ao Comitê de Ética em Pesquisa.
+- A aprovação do texto do termo `v2`.
+- A versão validada da SUS em português que o TCC vai citar.
 
 ## Alternativas consideradas
 

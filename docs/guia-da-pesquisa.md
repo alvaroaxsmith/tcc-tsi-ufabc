@@ -49,7 +49,7 @@ Os comandos usam a conta da Cloudflare que já hospeda o jogo. Na primeira vez, 
 
 Os vídeos do glossário começam com uma vinheta que mostra o nome do termo. O teste começa cada vídeo 1,5 segundo depois do início para pular essa vinheta.
 
-Antes do estudo, abra cada vídeo da primeira forma de cada termo no YouTube e anote em que segundo a vinheta termina e o sinal começa. Corrija o valor do termo em `src/adapters/driving/web/research/reception-video-starts.data.ts`, se for diferente. Depois, faça o teste de recepção com um código de teste e confirme que nenhum vídeo mostra o nome do termo.
+Antes do estudo, rode `npm run dev` e abra `#/research-videos`. A página mostra os 10 vídeos do teste, cada um começando no ponto configurado e com a mesma cobertura que o participante vê. Se algum mostrar o nome do termo, aumente os segundos daquele termo em `src/adapters/driving/web/research/reception-video-starts.data.ts`. Se algum cortar o começo do sinal, diminua. A página só existe no servidor de desenvolvimento.
 
 ## 3. Gerar os códigos dos participantes
 
@@ -60,6 +60,8 @@ npm run participants -- 20 https://<endereço do jogo>
 O comando mostra um código e um link por linha. Guarde a lista numa planilha **só sua**, separada dos dados, com uma coluna para a pessoa a quem você enviou cada link. É essa planilha que torna os dados pseudonimizados, e não anônimos.
 
 ## 4. Conduzir o estudo
+
+- **Antes do piloto, limpe os aparelhos de teste.** Em cada celular e navegador onde você abriu um link de pesquisa, apague os dados do site do jogo nas configurações do navegador. Use códigos novos, gerados pelo `npm run participants`, para o piloto e para o estudo.
 
 - Envie a cada pessoa o link dela. O link abre o termo de consentimento, e depois o jogo guia a pessoa pelas etapas.
 - Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum dado é enviado.
@@ -93,7 +95,8 @@ npx wrangler d1 execute science-signs-research --remote --command "DELETE FROM r
 ## 7. Analisar
 
 - Use só os códigos que estão na sua planilha. Qualquer pessoa pode enviar eventos com um código inventado.
-- Uma etapa interrompida recomeça como nova tentativa. Cada `session_started` e cada `session_ended` tem o número da tentativa (`attempt`). Use só a tentativa que tem `session_ended`, ou seja, a que foi concluída.
+- Uma etapa interrompida recomeça como nova tentativa. Todo evento de etapa tem o número da tentativa (`attempt`). Na partida e no teste final, use a tentativa que tem `session_ended`, ou seja, a que foi concluída.
+- **Teste inicial só na tentativa 1.** Use o `pretest` só com `attempt` 1. Quem não concluiu a tentativa 1 do teste inicial fica fora da medida principal, porque na segunda tentativa já tinha visto os vídeos.
 - **Medida principal:** para cada participante, conte os `reception_answered` com `correct: true` no `pretest` e no `posttest` (de 0 a 10). Compare pré com pós pelo teste de Wilcoxon pareado e informe o tamanho do efeito.
 - **Produção:** some as estrelas dos `production_scored` no `pretest` e no `posttest`, compare pré com pós da mesma forma e veja qual parâmetro (`handshape`, `location`, `movement`) mais falha.
 - **Partida:** as estrelas dos `card_attempted` mostram como foi a produção durante o jogo.

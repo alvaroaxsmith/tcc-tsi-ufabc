@@ -49,7 +49,8 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Partidas sem câmera não contam.** Se a câmera falhar na partida, a carta é revelada sem estrelas e não gera o evento `card_attempted`.
 - **Um código em dois aparelhos.** Cada aparelho guarda a própria jornada. O mesmo código aberto em dois celulares gera duas jornadas separadas, com o mesmo código nos dados.
 - **Código preso à aba.** O código sai do endereço ao abrir a pesquisa e fica só naquela aba. Numa aba nova, é preciso abrir o link de novo.
-- **Saída no meio da partida.** A seta de voltar continua na tela do jogo. Quem sai no meio de uma etapa recomeça a etapa inteira como nova tentativa.
+- **Saída no meio de uma etapa.** A seta de voltar fica escondida durante as etapas, mas o botão de voltar do navegador ainda funciona. Quem sai no meio recomeça a etapa inteira como nova tentativa.
+- **Teste inicial interrompido.** Quem recomeça o teste inicial fica fora da medida principal, porque já viu os vídeos da recepção.
 
 ## Desempenho
 
