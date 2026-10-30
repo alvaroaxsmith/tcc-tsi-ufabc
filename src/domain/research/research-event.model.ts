@@ -4,13 +4,13 @@ import { normalizeParticipantCode } from './participant-code.model';
 import { isQuestionnaireItemId, isValidAnswer, type QuestionnaireItemId } from './questionnaire.model';
 import { RESEARCH_STAGES, type ResearchStage } from './research-journey.model';
 
-export const CONSENT_TERMS_VERSION = 'v1';
+export const CONSENT_TERMS_VERSION = 'v2';
 export const MAXIMUM_BATCH_SIZE = 50;
 export const MAXIMUM_RESPONSE_MS = 600_000;
 const MAXIMUM_TERMS_VERSION_LENGTH = 20;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export type EventStage = 'consent' | 'hub' | ResearchStage;
+export type EventStage = 'consent' | ResearchStage;
 
 export type ResearchEventBody =
   | { type: 'consent_given'; termsVersion: string }
@@ -18,7 +18,6 @@ export type ResearchEventBody =
   | { type: 'session_ended'; attempt: number }
   | { type: 'reception_answered'; slug: string; chosenSlug: string; correct: boolean; responseMs: number }
   | { type: 'production_scored'; slug: string; stars: number; handshape: boolean; location: boolean; movement: boolean }
-  | { type: 'learn_video_played'; slug: string }
   | { type: 'card_attempted'; slug: string; stars: number; cardNumber: number }
   | { type: 'questionnaire_answered'; itemId: QuestionnaireItemId; answer: number | string }
   | { type: 'capture_performance'; framesPerSecond: number; averageInferenceMs: number };
@@ -29,7 +28,7 @@ export type ResearchEvent = EventEnvelope & ResearchEventBody;
 
 type Fields = Record<string, unknown>;
 
-const EVENT_STAGES: readonly string[] = ['consent', 'hub', ...RESEARCH_STAGES];
+const EVENT_STAGES: readonly string[] = ['consent', ...RESEARCH_STAGES];
 const DECK_SLUGS: readonly string[] = SCIENCE_DECK.map((term) => term.slug);
 
 const isObject = (value: unknown): value is Fields => typeof value === 'object' && value !== null;
@@ -79,8 +78,6 @@ function parseBody(fields: Fields): ResearchEventBody | null {
       return isSlug(fields.slug) && isStars(fields.stars) && isBoolean(fields.handshape) && isBoolean(fields.location) && isBoolean(fields.movement)
         ? { type: fields.type, slug: fields.slug, stars: fields.stars, handshape: fields.handshape, location: fields.location, movement: fields.movement }
         : null;
-    case 'learn_video_played':
-      return isSlug(fields.slug) ? { type: fields.type, slug: fields.slug } : null;
     case 'card_attempted':
       return isSlug(fields.slug) && isStars(fields.stars) && isPositiveInteger(fields.cardNumber)
         ? { type: fields.type, slug: fields.slug, stars: fields.stars, cardNumber: fields.cardNumber }

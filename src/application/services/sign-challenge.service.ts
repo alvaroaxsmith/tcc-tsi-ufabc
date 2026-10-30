@@ -30,6 +30,7 @@ export class SignChallengeService {
     private readonly terms: readonly GlossaryTerm[],
     private readonly random: () => number,
     private readonly onRoundPlayed?: RoundObserver,
+    private readonly signingWindowMs = SIGNING_WINDOW_MS,
   ) {}
 
   get challenge(): SignChallenge {
@@ -56,7 +57,7 @@ export class SignChallengeService {
     const term = this.currentTerm();
     if (!term || this.challenge.phase !== 'signing') throw new Error('No card is waiting for signs');
     const captured = await this.capture.captureRound(
-      { playerCount: this.challenge.players.length, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: SIGNING_WINDOW_MS },
+      { playerCount: this.challenge.players.length, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: this.signingWindowMs },
       onProgress,
     );
     const evaluations = this.challenge.players.map((_, index) => evaluateSign(captured.players[index] ?? [], term));

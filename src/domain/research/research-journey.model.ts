@@ -1,33 +1,19 @@
 import { shuffle } from '../shared/shuffle.util';
 import { normalizeParticipantCode } from './participant-code.model';
 
-export type ResearchStage = 'pretest' | 'session1' | 'session2' | 'session3' | 'posttest' | 'retention';
+export type ResearchStage = 'pretest' | 'session' | 'posttest';
 
-export const RESEARCH_STAGES: readonly ResearchStage[] = ['pretest', 'session1', 'session2', 'session3', 'posttest', 'retention'];
+export const RESEARCH_STAGES: readonly ResearchStage[] = ['pretest', 'session', 'posttest'];
 
 export type StageStep = 'production' | 'reception' | 'play' | 'questionnaire';
 
 export const STAGE_STEPS: Readonly<Record<ResearchStage, readonly StageStep[]>> = {
   pretest: ['production', 'reception'],
-  session1: ['play'],
-  session2: ['play'],
-  session3: ['play'],
+  session: ['play'],
   posttest: ['production', 'reception', 'questionnaire'],
-  retention: ['production', 'reception'],
 };
 
-export const MINIMUM_GAP_BETWEEN_SESSIONS_MS = 20 * 60 * 60 * 1000;
-export const RETENTION_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
-export const SESSION_MATCH_COUNT = 2;
-
-const WAIT_AFTER_PREVIOUS_STAGE_MS: Readonly<Record<ResearchStage, number>> = {
-  pretest: 0,
-  session1: 0,
-  session2: MINIMUM_GAP_BETWEEN_SESSIONS_MS,
-  session3: MINIMUM_GAP_BETWEEN_SESSIONS_MS,
-  posttest: 0,
-  retention: RETENTION_DELAY_MS,
-};
+export const SESSION_MATCH_COUNT = 1;
 
 export type ConsentAnswers = { agreed: boolean; isAdult: boolean; knowsLibras: boolean };
 
@@ -44,7 +30,6 @@ export type JourneyStatus =
   | { kind: 'declined' }
   | { kind: 'ineligible' }
   | { kind: 'ready'; stage: ResearchStage }
-  | { kind: 'waiting'; stage: ResearchStage; availableAt: number }
   | { kind: 'finished' };
 
 export const startJourney = (participantCode: string): ResearchJourney => ({
@@ -70,26 +55,11 @@ function currentStage(journey: ResearchJourney): ResearchStage | null {
   return RESEARCH_STAGES.find((stage) => journey.completedAt[stage] === undefined) ?? null;
 }
 
-function availableAt(journey: ResearchJourney, stage: ResearchStage): number {
-  const previous = RESEARCH_STAGES[RESEARCH_STAGES.indexOf(stage) - 1];
-  const previousEnd = previous ? journey.completedAt[previous] : journey.consentedAt;
-  return (previousEnd ?? 0) + WAIT_AFTER_PREVIOUS_STAGE_MS[stage];
-}
-
-export function journeyStatus(journey: ResearchJourney, now: number): JourneyStatus {
+export function journeyStatus(journey: ResearchJourney): JourneyStatus {
   if (journey.refusal) return { kind: journey.refusal };
   if (journey.consentedAt === null) return { kind: 'needsConsent' };
   const stage = currentStage(journey);
-  if (!stage) return { kind: 'finished' };
-  const opensAt = availableAt(journey, stage);
-  return now >= opensAt ? { kind: 'ready', stage } : { kind: 'waiting', stage, availableAt: opensAt };
-}
-
-const TEST_STAGES: readonly ResearchStage[] = ['pretest', 'posttest', 'retention'];
-
-export function canReviewSigns(status: JourneyStatus): boolean {
-  if (status.kind === 'waiting') return true;
-  return status.kind === 'ready' && !TEST_STAGES.includes(status.stage);
+  return stage ? { kind: 'ready', stage } : { kind: 'finished' };
 }
 
 export function beginStage(journey: ResearchJourney, stage: ResearchStage): ResearchJourney {

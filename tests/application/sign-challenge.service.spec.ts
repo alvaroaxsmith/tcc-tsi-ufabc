@@ -86,4 +86,20 @@ describe('SignChallengeService', () => {
     const challenge = fullDeckService.start(['Ana'], 2, ['calor', 'folha']);
     expect([...challenge.deck].sort()).toEqual(['calor', 'folha']);
   });
+
+  it('captures with the window it was given', async () => {
+    const solarSystemOnly = SCIENCE_DECK.filter((term) => term.slug === 'sistema-solar');
+    const shortWindowService = new SignChallengeService(capture, haptics, solarSystemOnly, seededRandom(2), undefined, 5000);
+    shortWindowService.start(['Ana'], 1);
+    shortWindowService.revealCard();
+    capture.willCapture([[]]);
+    await shortWindowService.playRound();
+    expect(capture.requests[0]).toMatchObject({ durationMs: 5000 });
+  });
+
+  it('deals every glossary term when the research asks for the whole deck', () => {
+    const fullDeckService = new SignChallengeService(capture, haptics, SCIENCE_DECK, seededRandom(2));
+    const allSlugs = SCIENCE_DECK.map((term) => term.slug);
+    expect(fullDeckService.start(['Ana'], allSlugs.length, allSlugs).deck).toHaveLength(SCIENCE_DECK.length);
+  });
 });

@@ -17,12 +17,11 @@ const BASE = {
 const event = (body: ResearchEventBody): ResearchEvent => ({ ...BASE, ...body });
 
 const VALID_BODIES: ResearchEventBody[] = [
-  { type: 'consent_given', termsVersion: 'v1' },
+  { type: 'consent_given', termsVersion: 'v2' },
   { type: 'session_started', attempt: 1 },
   { type: 'session_ended', attempt: 2 },
   { type: 'reception_answered', slug: 'celula', chosenSlug: 'folha', correct: false, responseMs: 2300 },
   { type: 'production_scored', slug: 'celula', stars: 2, handshape: true, location: true, movement: false },
-  { type: 'learn_video_played', slug: 'calor' },
   { type: 'card_attempted', slug: 'coracao', stars: 3, cardNumber: 4 },
   { type: 'questionnaire_answered', itemId: 'sus03', answer: 4 },
   { type: 'questionnaire_answered', itemId: 'helped', answer: 'Os vídeos' },
@@ -35,13 +34,14 @@ describe('parseResearchEvent', () => {
   });
 
   it('drops fields it does not know', () => {
-    const valid = event({ type: 'learn_video_played', slug: 'calor' });
+    const valid = event({ type: 'session_started', attempt: 1 });
     expect(parseResearchEvent({ ...valid, extra: 'x' })).toEqual(valid);
   });
 
   it.each([
     ['an unknown type', { type: 'clicked' }],
-    ['an unknown slug', { type: 'learn_video_played', slug: 'agua' }],
+    ['an unknown slug', { type: 'card_attempted', slug: 'agua', stars: 1, cardNumber: 1 }],
+    ['a learning video event', { type: 'learn_video_played', slug: 'calor' }],
     ['too many stars', { type: 'card_attempted', slug: 'calor', stars: 4, cardNumber: 1 }],
     ['a negative response time', { type: 'reception_answered', slug: 'calor', chosenSlug: 'calor', correct: true, responseMs: -1 }],
     ['an answer invalid for its item', { type: 'questionnaire_answered', itemId: 'sus01', answer: 9 }],
@@ -55,6 +55,8 @@ describe('parseResearchEvent', () => {
     ['an id that is not a UUID', { id: '42' }],
     ['an unparseable date', { occurredAt: 'yesterday' }],
     ['an unknown stage', { stage: 'session4' }],
+    ['an old session stage', { stage: 'session1' }],
+    ['the old hub stage', { stage: 'hub' }],
   ])('rejects %s', (_, override) => {
     expect(parseResearchEvent({ ...event({ type: 'session_started', attempt: 1 }), ...override })).toBeNull();
   });

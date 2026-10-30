@@ -19,6 +19,7 @@ import { AppRouter } from './adapters/driving/web/shared/app.router';
 import { SignChallengeController } from './adapters/driving/web/sign-challenge/sign-challenge.controller';
 import { OnlineRoomService } from './application/services/online-room.service';
 import { RecognitionLabService } from './application/services/recognition-lab.service';
+import { RESEARCH_SIGNING_WINDOW_MS } from './application/services/capture-requests.data';
 import { ResearchService } from './application/services/research.service';
 import { SignChallengeService } from './application/services/sign-challenge.service';
 import { GLOSSARY_SOURCE_URL, SCIENCE_DECK } from './domain/glossary/science-deck.data';
@@ -50,7 +51,7 @@ new AppRouter(document.getElementById('app')!, {
       new ResearchService(journeyStore, researchLog, signCapture, SCIENCE_DECK, Math.random, Date.now, () => crypto.randomUUID()),
       signCapture,
       SCIENCE_DECK,
-      GLOSSARY_SOURCE_URL,
-      (onRoundPlayed) => new SignChallengeService(signCapture, haptics, SCIENCE_DECK, Math.random, onRoundPlayed),
+      (onRoundPlayed) =>
+        new SignChallengeService(signCapture, haptics, SCIENCE_DECK, Math.random, onRoundPlayed, RESEARCH_SIGNING_WINDOW_MS),
     ),
 }).start();

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { RESEARCH_SIGNING_WINDOW_MS } from '../../src/application/services/capture-requests.data';
 import { ResearchService } from '../../src/application/services/research.service';
 import type { PlayedRound } from '../../src/application/services/sign-challenge.service';
 import { startChallenge } from '../../src/domain/challenge/sign-challenge.model';
@@ -96,7 +97,7 @@ describe('ResearchService', () => {
         stage: 'consent',
         occurredAt: new Date(T0).toISOString(),
         type: 'consent_given',
-        termsVersion: 'v1',
+        termsVersion: 'v2',
       },
     ]);
   });
@@ -114,13 +115,24 @@ describe('ResearchService', () => {
     expect(resumed.beginStage().attempt).toBe(2);
   });
 
-  it('refuses to begin a stage that is still waiting', () => {
+  it('restarts an interrupted match as a new attempt', () => {
     const service = consentedService();
     service.beginStage();
     service.completeStage();
     service.beginStage();
-    service.completeStage();
-    expect(() => service.beginStage()).toThrow();
+    const resumed = createService();
+    resumed.open(CODE);
+    expect(resumed.beginStage()).toMatchObject({ stage: 'session', attempt: 2 });
+  });
+
+  it('finishes after the post-test', () => {
+    const service = consentedService();
+    for (let stage = 0; stage < 2; stage++) {
+      service.beginStage();
+      service.completeStage();
+    }
+    service.beginStage();
+    expect(service.completeStage()).toEqual({ kind: 'finished' });
   });
 
   it('scores production without revealing it', async () => {
@@ -128,7 +140,7 @@ describe('ResearchService', () => {
     service.beginStage();
     capture.willCapture([solarSystemSign()]);
     await expect(service.scoreProduction(solarSystem)).resolves.toBeUndefined();
-    expect(capture.requests[0]).toMatchObject({ playerCount: 1 });
+    expect(capture.requests[0]).toMatchObject({ playerCount: 1, durationMs: RESEARCH_SIGNING_WINDOW_MS });
     expect(log.ofType('production_scored')).toMatchObject([
       { stage: 'pretest', slug: 'sistema-solar', stars: 3, handshape: true, location: true, movement: true },
     ]);
@@ -160,9 +172,9 @@ describe('ResearchService', () => {
     expect(answer!.responseMs).toBe(MAXIMUM_RESPONSE_MS);
   });
 
-  it('deals two matches covering the whole deck', () => {
+  it('deals one match covering the whole deck', () => {
     const decks = consentedService().sessionDecks();
-    expect(decks).toHaveLength(2);
+    expect(decks).toHaveLength(1);
     expect(decks.flat().sort()).toEqual(SCIENCE_DECK.map((term) => term.slug).sort());
   });
 
@@ -192,13 +204,7 @@ describe('ResearchService', () => {
   it('completes the stage and opens the next one', () => {
     const service = consentedService();
     service.beginStage();
-    expect(service.completeStage()).toEqual({ kind: 'ready', stage: 'session1' });
+    expect(service.completeStage()).toEqual({ kind: 'ready', stage: 'session' });
     expect(log.ofType('session_ended')).toMatchObject([{ stage: 'pretest', attempt: 1 }]);
-  });
-
-  it('tags learning videos with the hub stage', () => {
-    const service = consentedService();
-    service.recordVideoPlayed('calor');
-    expect(log.ofType('learn_video_played')).toMatchObject([{ stage: 'hub', slug: 'calor' }]);
   });
 });

@@ -18,7 +18,7 @@ export type SignChallenge = {
 };
 
 export const DEFAULT_DECK_SIZE = 6;
-export const MAXIMUM_DECK_SIZE = 8;
+export const MAXIMUM_DECK_SIZE = 10;
 export const MAXIMUM_PLAYERS = 4;
 const STREAK_BONUS_PER_CARD = 1;
 export const REFEREE_ACCEPTED_MINIMUM_STARS = 2;

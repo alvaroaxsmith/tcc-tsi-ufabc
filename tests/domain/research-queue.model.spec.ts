@@ -11,10 +11,10 @@ import {
 const eventNumber = (n: number): ResearchEvent => ({
   id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
   participantCode: 'K7M2QXAB',
-  stage: 'hub',
+  stage: 'pretest',
   occurredAt: '2026-10-22T12:00:00.000Z',
-  type: 'learn_video_played',
-  slug: 'calor',
+  type: 'session_started',
+  attempt: 1,
 });
 
 const events = (count: number, from = 0) => Array.from({ length: count }, (_, i) => eventNumber(from + i));

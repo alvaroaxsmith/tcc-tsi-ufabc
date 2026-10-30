@@ -24,10 +24,10 @@ class RecordingD1 implements D1Database {
 const eventWithId = (n: number): ResearchEvent => ({
   id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
   participantCode: 'K7M2QXAB',
-  stage: 'hub',
+  stage: 'pretest',
   occurredAt: '2026-10-22T12:00:00.000Z',
-  type: 'learn_video_played',
-  slug: 'calor',
+  type: 'session_started',
+  attempt: 1,
 });
 
 describe('D1ResearchStore', () => {

@@ -33,7 +33,7 @@ import { evaluateSign } from '../../domain/recognition/sign-evaluator.service';
 import type { JourneyStore } from '../ports/journey-store.port';
 import type { ResearchLog } from '../ports/research-log.port';
 import type { CaptureProgressListener, CapturePerformance, SignCapture } from '../ports/sign-capture.port';
-import { SIGNING_COUNTDOWN_SECONDS, SIGNING_WINDOW_MS } from './capture-requests.data';
+import { RESEARCH_SIGNING_WINDOW_MS, SIGNING_COUNTDOWN_SECONDS } from './capture-requests.data';
 import type { PlayedRound } from './sign-challenge.service';
 
 export type StageRun = { stage: ResearchStage; attempt: number; steps: readonly StageStep[] };
@@ -67,7 +67,7 @@ export class ResearchService {
   }
 
   status(): JourneyStatus {
-    return journeyStatus(this.journey, this.now());
+    return journeyStatus(this.journey);
   }
 
   consent(answers: ConsentAnswers): JourneyStatus {
@@ -93,7 +93,7 @@ export class ResearchService {
 
   async scoreProduction(term: GlossaryTerm, onProgress?: CaptureProgressListener): Promise<void> {
     const captured = await this.capture.captureRound(
-      { playerCount: PRODUCTION_PLAYER_COUNT, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: SIGNING_WINDOW_MS },
+      { playerCount: PRODUCTION_PLAYER_COUNT, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: RESEARCH_SIGNING_WINDOW_MS },
       onProgress,
     );
     const { stars, handshape, location, movement } = evaluateSign(captured.players[0] ?? [], term);
@@ -142,10 +142,6 @@ export class ResearchService {
     this.save(completeStage(this.journey, run.stage, this.now()));
     this.run = null;
     return this.status();
-  }
-
-  recordVideoPlayed(slug: string): void {
-    this.record('hub', { type: 'learn_video_played', slug });
   }
 
   private get journey(): ResearchJourney {

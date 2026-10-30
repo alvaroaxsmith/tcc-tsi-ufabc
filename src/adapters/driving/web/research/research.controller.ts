@@ -2,8 +2,7 @@ import type { CameraPreview } from '../../../../application/ports/camera-preview
 import type { ResearchService } from '../../../../application/services/research.service';
 import type { RoundObserver, SignChallengeService } from '../../../../application/services/sign-challenge.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
-import { canReviewSigns, type ConsentAnswers, type JourneyStatus, type StageStep } from '../../../../domain/research/research-journey.model';
-import { LearnView } from '../learn/learn.view';
+import type { ConsentAnswers, JourneyStatus, StageStep } from '../../../../domain/research/research-journey.model';
 import { currentQuery, hrefTo } from '../shared/app.router';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { SignChallengeController } from '../sign-challenge/sign-challenge.controller';
@@ -54,7 +53,6 @@ export class ResearchController implements Screen {
     private readonly research: ResearchService,
     private readonly preview: CameraPreview,
     private readonly terms: readonly GlossaryTerm[],
-    private readonly glossaryUrl: string,
     private readonly createSessionGame: SessionGameFactory,
   ) {
     this.camera = new CameraPanelController(preview);
@@ -62,7 +60,6 @@ export class ResearchController implements Screen {
       submit: (answers) => this.consent(answers),
       decline: () => this.consent({ agreed: false, isAdult: false, knowsLibras: false }),
       startStage: () => void this.runStage(),
-      reviewSigns: () => this.reviewSigns(),
     });
   }
 
@@ -83,16 +80,11 @@ export class ResearchController implements Screen {
   }
 
   private showStatus(status: JourneyStatus): void {
-    this.view.showStatus(status, this.participantCode, canReviewSigns(status));
+    this.view.showStatus(status, this.participantCode);
   }
 
   private consent(answers: ConsentAnswers): void {
     this.showStatus(this.research.consent(answers));
-  }
-
-  private reviewSigns(): void {
-    const learn = new LearnView(this.terms, this.glossaryUrl, (slug) => this.research.recordVideoPlayed(slug));
-    this.view.showLearn(learn.root, () => this.showStatus(this.research.status()));
   }
 
   private async runStage(): Promise<void> {

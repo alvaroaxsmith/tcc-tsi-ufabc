@@ -6,7 +6,6 @@ import { RESEARCH_TEXT } from './research-text.data';
 
 export type ResearchHubHandlers = ConsentViewHandlers & {
   startStage(): void;
-  reviewSigns(): void;
 };
 
 export class ResearchHubView {
@@ -22,7 +21,7 @@ export class ResearchHubView {
     this.showNote(RESEARCH_TEXT.invalidLink);
   }
 
-  showStatus(status: JourneyStatus, participantCode: string, canReviewSigns: boolean): void {
+  showStatus(status: JourneyStatus, participantCode: string): void {
     this.message.hide();
     switch (status.kind) {
       case 'needsConsent':
@@ -32,9 +31,7 @@ export class ResearchHubView {
       case 'ineligible':
         return this.showNote(RESEARCH_TEXT.ineligible);
       case 'ready':
-        return this.showPanel([button(RESEARCH_TEXT.start(status.stage), 'button is-primary is-large', () => this.handlers.startStage())], canReviewSigns);
-      case 'waiting':
-        return this.showPanel([element('p', {}, [RESEARCH_TEXT.waiting(status.stage, status.availableAt)])], canReviewSigns);
+        return this.showPanel([button(RESEARCH_TEXT.start(status.stage), 'button is-primary is-large', () => this.handlers.startStage())]);
       case 'finished':
         return this.showNote(RESEARCH_TEXT.finished);
     }
@@ -45,17 +42,8 @@ export class ResearchHubView {
     this.show([step]);
   }
 
-  showLearn(learn: HTMLElement, onBack: () => void): void {
-    this.show([button(RESEARCH_TEXT.backToResearch, 'button is-secondary', onBack), learn]);
-  }
-
-  private showPanel(children: HTMLElement[], canReviewSigns: boolean): void {
-    this.show([
-      element('section', { class: 'card-panel' }, [
-        ...children,
-        canReviewSigns && button(RESEARCH_TEXT.reviewSigns, 'button is-secondary is-large', () => this.handlers.reviewSigns()),
-      ]),
-    ]);
+  private showPanel(children: HTMLElement[]): void {
+    this.show([element('section', { class: 'card-panel' }, children)]);
   }
 
   private showNote(text: string): void {
