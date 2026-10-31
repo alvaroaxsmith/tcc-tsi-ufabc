@@ -1,7 +1,15 @@
 import { element } from './dom.util';
 
-type YouTubePlayer = { mute(): void; playVideo(): void; seekTo(seconds: number, allowSeekAhead: boolean): void; destroy(): void };
-type PlayerStateEvent = { data: number };
+type YouTubePlayer = {
+  mute(): void;
+  playVideo(): void;
+  seekTo(seconds: number, allowSeekAhead: boolean): void;
+  getCurrentTime(): number;
+  getPlayerState(): number;
+  destroy(): void;
+};
+
+export type ClipWindow = { startSeconds: number; endSeconds: number };
 type YouTubeNamespace = {
   Player: new (
     host: HTMLElement,
@@ -9,7 +17,7 @@ type YouTubeNamespace = {
       host: string;
       videoId: string;
       playerVars: Record<string, string | number>;
-      events: { onReady(): void; onStateChange(event: PlayerStateEvent): void };
+      events: { onReady(): void };
     },
   ) => YouTubePlayer;
 };
@@ -17,8 +25,10 @@ type YouTubeWindow = Window & { YT?: YouTubeNamespace; onYouTubeIframeAPIReady?:
 
 const API_URL = 'https://www.youtube.com/iframe_api';
 const NO_COOKIE_HOST = 'https://www.youtube-nocookie.com';
-const ENDED = 0;
 const PLAYING = 1;
+const ENDED = 0;
+const CLIP_CHECK_INTERVAL_MS = 100;
+const SEEK_TOLERANCE_SECONDS = 0.3;
 
 let apiReady: Promise<YouTubeNamespace> | null = null;
 
@@ -32,32 +42,48 @@ function loadApi(): Promise<YouTubeNamespace> {
   return apiReady;
 }
 
-export function youTubeClip(videoId: string, startSeconds: number): HTMLElement {
+const isOutside = (time: number, { startSeconds, endSeconds }: ClipWindow): boolean =>
+  time >= endSeconds || time < startSeconds - SEEK_TOLERANCE_SECONDS;
+
+function restart(player: YouTubePlayer, { startSeconds }: ClipWindow): void {
+  player.seekTo(startSeconds, true);
+  player.playVideo();
+}
+
+function keepInsideWindow(player: YouTubePlayer, span: ClipWindow, clip: HTMLElement, cover: HTMLElement): void {
+  const timer = setInterval(() => {
+    if (!clip.isConnected) {
+      clearInterval(timer);
+      return player.destroy();
+    }
+    const state = player.getPlayerState();
+    if (state === ENDED) return restart(player, span);
+    if (state !== PLAYING) return;
+    if (isOutside(player.getCurrentTime(), span)) restart(player, span);
+    else cover.hidden = true;
+  }, CLIP_CHECK_INTERVAL_MS);
+}
+
+export function youTubeClip(videoId: string, span: ClipWindow): HTMLElement {
   const host = element('div', { class: 'youtube-clip-host' });
   const cover = element('div', { class: 'youtube-clip-cover', 'aria-hidden': 'true' });
   const clip = element('div', { class: 'youtube-masked' }, [
     host,
     element('div', { class: 'youtube-caption-mask', 'aria-hidden': 'true' }),
+    element('div', { class: 'youtube-controls-mask', 'aria-hidden': 'true' }),
     cover,
     element('div', { class: 'youtube-click-shield', 'aria-hidden': 'true' }),
   ]);
   void loadApi().then((YT) => {
-    const player = new YT.Player(host, {
+    const player: YouTubePlayer = new YT.Player(host, {
       host: NO_COOKIE_HOST,
       videoId,
-      playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, start: Math.floor(startSeconds) },
+      playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, start: Math.floor(span.startSeconds) },
       events: {
         onReady: () => {
           player.mute();
-          player.seekTo(startSeconds, true);
-          player.playVideo();
-        },
-        onStateChange: ({ data }) => {
-          if (data === PLAYING) cover.hidden = true;
-          if (data === ENDED) {
-            player.seekTo(startSeconds, true);
-            player.playVideo();
-          }
+          restart(player, span);
+          keepInsideWindow(player, span, clip, cover);
         },
       },
     });

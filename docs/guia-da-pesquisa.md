@@ -47,9 +47,9 @@ Os comandos usam a conta da Cloudflare que já hospeda o jogo. Na primeira vez, 
 
 ## 2. Conferir os vídeos do teste de recepção
 
-Os vídeos do glossário começam com uma vinheta que mostra o nome do termo. O teste começa cada vídeo 1,5 segundo depois do início para pular essa vinheta.
+Sete dos vídeos do glossário têm uma vinheta com o nome do termo no começo e créditos no fim. O teste toca, em repetição, só o trecho do sinal de cada vídeo.
 
-Antes do estudo, rode `npm run dev` e abra `#/research-videos`. A página mostra os 10 vídeos do teste, cada um começando no ponto configurado e com a mesma cobertura que o participante vê. Se algum mostrar o nome do termo, aumente os segundos daquele termo em `src/adapters/driving/web/research/reception-video-starts.data.ts`. Se algum cortar o começo do sinal, diminua. A página só existe no servidor de desenvolvimento.
+Antes do estudo, rode `npm run dev` e abra `#/research-videos` no celular. A página mostra os 10 vídeos do teste, cada um repetindo só o trecho do sinal, com a mesma cobertura que o participante vê. Os trechos já foram medidos em 31/10/2026. Deixe a página aberta por alguns ciclos de cada vídeo. Se algum mostrar o nome do termo ou os créditos, ajuste o início ou o fim do trecho daquele termo em `src/adapters/driving/web/research/reception-sign-clips.data.ts`. A página só existe no servidor de desenvolvimento.
 
 ## 3. Gerar os códigos dos participantes
 

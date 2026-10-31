@@ -1035,14 +1035,27 @@ h3 {
 .youtube-masked {
   position: relative;
   width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.youtube-caption-mask,
+.youtube-controls-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: var(--ink);
 }
 
 .youtube-caption-mask {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 22%;
-  background: var(--ink);
+  top: 0;
   border-radius: 12px 12px 0 0;
+}
+
+.youtube-controls-mask {
+  bottom: 0;
+  border-radius: 0 0 12px 12px;
 }
 
 .youtube-click-shield {
@@ -1096,7 +1109,8 @@ h3 {
 .youtube-masked iframe {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border: 0;
   border-radius: 12px;
 }

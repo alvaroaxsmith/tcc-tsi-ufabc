@@ -2,16 +2,15 @@ import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.mod
 import { element } from '../shared/dom.util';
 import type { Screen } from '../shared/screen.model';
 import { screenHeader } from '../shared/screen-header.view';
-import { youTubeClip } from '../shared/youtube-clip.view';
 import { VIDEO_CHECK_TEXT } from './reception-video-check-text.data';
-import { DEFAULT_SIGN_START_SECONDS, SIGN_START_SECONDS } from './reception-video-starts.data';
+import { receptionClip, signClipOf } from './reception-clip.view';
 
 function videoCard(term: GlossaryTerm): HTMLElement {
-  const startSeconds = SIGN_START_SECONDS[term.slug] ?? DEFAULT_SIGN_START_SECONDS;
+  const { startSeconds, endSeconds } = signClipOf(term);
   return element('li', { class: 'card-panel' }, [
     element('h2', {}, [term.word]),
-    element('p', { class: 'field-hint' }, [VIDEO_CHECK_TEXT.startsAt(startSeconds)]),
-    youTubeClip(term.variations[0]!.youTubeId, startSeconds),
+    element('p', { class: 'field-hint' }, [VIDEO_CHECK_TEXT.window(startSeconds, endSeconds)]),
+    receptionClip(term),
   ]);
 }
 

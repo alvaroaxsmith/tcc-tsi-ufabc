@@ -43,7 +43,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Produção avaliada pelo reconhecedor.** A nota de produção depende do reconhecedor, que só será validado no estudo com avaliadores surdos. Por isso a medida principal é a recepção.
 - **Participação remota sem supervisão.** Não há como garantir que o participante não consultou outras fontes durante a visita.
 - **Endereço de coleta público.** Qualquer pessoa pode enviar eventos falsos ao Worker. A análise considera só os códigos distribuídos pelo autor.
-- **Início dos vídeos da recepção.** O teste começa cada vídeo 1,5 segundo depois do início, para pular a vinheta que mostra o nome do termo. Se a vinheta de algum vídeo for mais longa, a resposta aparece. Se for mais curta, o começo do sinal fica de fora. O autor precisa conferir os 10 vídeos antes do estudo.
+- **Trechos dos vídeos da recepção.** O teste toca só o trecho do sinal de cada vídeo, medido quadro a quadro em 31/10/2026, com precisão de cerca de 0,3 segundo. Se o canal trocar um vídeo, o trecho precisa ser medido de novo. O começo e o fim de alguns sinais podem ficar alguns décimos de segundo de fora.
 - **Tempo de resposta inclui o carregamento.** O tempo da recepção conta desde que a pergunta aparece, incluindo o tempo de o vídeo carregar.
 - **Produção sem câmera.** Se a câmera não funcionar, o participante pode pular o teste de produção, e essa parte fica sem dados.
 - **Partidas sem câmera não contam.** Se a câmera falhar na partida, a carta é revelada sem estrelas e não gera o evento `card_attempted`.

@@ -32,7 +32,11 @@ Não há registro de cliques genéricos, rolagem, imagem nem landmarks.
 
 **Quem não pode participar não envia nada.** Quem recusa o termo, tem menos de 18 anos ou já sabe Libras vê uma mensagem de agradecimento, e nenhum evento sai do aparelho, nem o de consentimento. Por isso o `consent_given` só leva a versão do termo.
 
-**Vídeos do teste de recepção.** Todo vídeo do Glossário Librateca começa com uma vinheta que mostra o nome do termo, e o player do YouTube mostra o título do vídeo, como "Célula - Sinal". No teste de recepção, isso entregaria a resposta. Por isso, o teste usa a API de iframe do YouTube para começar cada vídeo depois da vinheta e voltar a esse ponto a cada repetição. O vídeo fica coberto até começar a tocar, uma faixa cobre o título e uma camada impede cliques que abririam o YouTube. O ponto de início de cada termo está em `src/adapters/driving/web/research/reception-video-starts.data.ts`, com 1,5 segundo para todos. O autor precisa conferir cada vídeo antes do estudo.
+**Vídeos do teste de recepção.** Todo vídeo do Glossário Librateca começa com uma vinheta que mostra o nome do termo, e o player do YouTube mostra o título do vídeo, como "Célula - Sinal". No teste de recepção, isso entregaria a resposta. Por isso, o teste usa a API de iframe do YouTube para tocar, em repetição, só o trecho do sinal de cada vídeo. O trecho de cada termo está em `src/adapters/driving/web/research/reception-sign-clips.data.ts`.
+
+Os vídeos têm dois formatos. Sete deles (Célula, Coração, Calor, Folha, Corpo Humano, Floresta Tropical e Molécula) têm de 11 a 14 segundos, com uma vinheta de cerca de 3 segundos com o nome do termo no começo e cartões de crédito no fim. Os outros três (Sistema Solar, Fotossíntese e Vertebrado) têm de 3 a 5 segundos e mostram só o sinal. Os trechos foram medidos em 31/10/2026, quadro a quadro, e o player volta ao início do trecho antes de chegar aos créditos ou ao fim do vídeo. Assim, a tela final do YouTube, com miniaturas de outros vídeos, nunca aparece.
+
+O player é quadrado, com o vídeo no centro e uma faixa preta em cima e outra embaixo. O YouTube mostra o título do vídeo e os botões "Mais vídeos" nessas faixas, e as duas ficam cobertas. O vídeo fica coberto até começar a tocar, e uma camada impede cliques que abririam o YouTube.
 
 **Armazenamento.** Um Cloudflare Worker com banco D1 (SQLite), no plano gratuito e na mesma conta que já hospeda o jogo.
 - O endereço de escrita só aceita lotes de eventos. Cada evento é validado contra o formato esperado, e o que não confere é descartado.
