@@ -90,4 +90,14 @@ describe('RecognitionLabService', () => {
       expect(count).toBeGreaterThan(1);
     });
   });
+
+  it('reports when the hands cannot be tracked', () => {
+    const capture = new SignCaptureFake();
+    const updates: unknown[] = [];
+    const errors: unknown[] = [];
+    service(capture).practice(term('vertebrado'), NORMAL_PROFILE, (update) => updates.push(update), (error) => errors.push(error));
+    capture.failWatching(new Error('model failed'));
+    expect(errors).toHaveLength(1);
+    expect(updates).toEqual([]);
+  });
 });

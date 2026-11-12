@@ -11,15 +11,24 @@ export class SignCaptureFake implements SignCapture {
   readonly requests: RoundCaptureRequest[] = [];
   private readonly queue: PlayerFrame[][][] = [];
   private readonly watchers = new Set<PlayerFrameListener>();
+  private readonly errorListeners = new Set<(error: unknown) => void>();
 
   willCapture(...rounds: PlayerFrame[][][]): this {
     this.queue.push(...rounds);
     return this;
   }
 
-  watchPlayer(listener: PlayerFrameListener): () => void {
+  watchPlayer(listener: PlayerFrameListener, onError: (error: unknown) => void): () => void {
     this.watchers.add(listener);
-    return () => this.watchers.delete(listener);
+    this.errorListeners.add(onError);
+    return () => {
+      this.watchers.delete(listener);
+      this.errorListeners.delete(onError);
+    };
+  }
+
+  failWatching(error: unknown): void {
+    this.errorListeners.forEach((onError) => onError(error));
   }
 
   emit(frame: PlayerFrame): void {

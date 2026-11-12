@@ -26,5 +26,5 @@ export type PlayerFrameListener = (frame: PlayerFrame) => void;
 
 export interface SignCapture {
   captureRound(request: RoundCaptureRequest, onProgress?: CaptureProgressListener): Promise<CapturedRound>;
-  watchPlayer(listener: PlayerFrameListener): () => void;
+  watchPlayer(listener: PlayerFrameListener, onError: (error: unknown) => void): () => void;
 }

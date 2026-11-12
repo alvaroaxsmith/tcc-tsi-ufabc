@@ -35,7 +35,12 @@ export class RecognitionLabService {
     };
   }
 
-  practice(term: GlossaryTerm, profile: RecognitionProfile, onUpdate: (practice: LivePractice) => void): () => void {
+  practice(
+    term: GlossaryTerm,
+    profile: RecognitionProfile,
+    onUpdate: (practice: LivePractice) => void,
+    onError: (error: unknown) => void = () => {},
+  ): () => void {
     let frames: PlayerFrame[] = [];
     let lastUpdateAt = -Infinity;
     return this.capture.watchPlayer((frame) => {
@@ -44,6 +49,6 @@ export class RecognitionLabService {
       lastUpdateAt = this.now();
       const evaluation = evaluateSign(frames, term, profile);
       onUpdate({ evaluation, feedback: explainSign(evaluation, term), isCorrect: isFullyCorrect(evaluation) });
-    });
+    }, onError);
   }
 }

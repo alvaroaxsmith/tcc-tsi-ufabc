@@ -68,9 +68,12 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
     return () => this.framingListeners.delete(listener);
   }
 
-  watchPlayer(listener: PlayerFrameListener): () => void {
+  watchPlayer(listener: PlayerFrameListener, onError: (error: unknown) => void): () => void {
     this.playerWatchers.add(listener);
-    this.ensureRunning().catch((error: unknown) => console.error(error));
+    this.ensureRunning().catch((error: unknown) => {
+      console.error(error);
+      if (this.playerWatchers.has(listener)) onError(error);
+    });
     return () => this.playerWatchers.delete(listener);
   }
 
