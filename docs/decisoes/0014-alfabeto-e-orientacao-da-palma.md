@@ -35,6 +35,8 @@ Assim, as 3 estrelas e a regra de acerto continuam as mesmas dos outros baralhos
 - O maior componente dessa direção decide a orientação: para a câmera é "para a frente", para quem sinaliza é "para você", para cima, para baixo ou para o lado.
 - Uma regra de configuração de mão pode exigir uma orientação. Com a orientação errada, a mão não é aceita, mesmo com todos os dedos certos, e o retorno diz "Palma deveria estar para a frente", por exemplo.
 
+**Para a frente e para você dependem do rótulo da mão.** Na imagem, uma mão direita com a palma para a câmera e uma mão esquerda mostrando o dorso ficam com o mesmo desenho: polegar de um lado, mínimo do outro. Só o rótulo de direita ou esquerda do MediaPipe separa os dois casos, e a profundidade não ajuda. Se o rótulo trocar por um quadro, a palma passa de "para a frente" a "para você". Antes de o alfabeto usar a palma, vale exigir que a orientação se mantenha por alguns quadros seguidos. Para cima, para baixo e para o lado não dependem do rótulo da mesma forma.
+
 **Suposição a conferir no celular.** O MediaPipe identifica a mão como direita ou esquerda supondo uma imagem espelhada, como a de uma câmera de selfie. O jogo envia a imagem sem espelhar, então o rótulo vem trocado em relação à mão real. O cálculo da palma depende desse lado e está isolado na função `palmSideSign`. Se a palma aparecer invertida num teste real ("para você" quando está para a frente), basta inverter essa função.
 
 **Cartas e aprendizado.** A carta mostra a letra grande, por exemplo "A", no lugar da figura. A revelação e a aba do alfabeto em "Aprender os sinais" mostram o trecho do vídeo daquela letra.

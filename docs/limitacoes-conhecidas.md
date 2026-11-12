@@ -9,6 +9,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Catálogo restrito ao deck.** Só as 17 configurações de mão usadas pelos 10 termos têm regras. Um termo novo pode exigir novas regras.
 - **Mais rígido que antes.** Desde a decisão 5, o jogo exige 450 ms de mão mantida, duas mãos nos sinais de duas mãos e rosto visível para o local. Crianças podem ter sinais certos recusados até a calibração com pessoas reais. O juiz corrige esses casos.
 - **Orientação da palma só nas regras que a pedem.** Os termos de ciências não conferem a palma, porque o glossário não informa a orientação. A palma já é calculada ([decisão 14](decisoes/0014-alfabeto-e-orientacao-da-palma.md)) e vai ser usada pelas letras do alfabeto.
+- **Frente e verso da palma dependem do rótulo da mão.** O MediaPipe às vezes erra se a mão é direita ou esquerda, principalmente vendo o dorso. Quando erra, "para a frente" e "para você" se invertem naquele quadro.
 - **Palma não conferida com mãos reais.** A classificação foi verificada só com mãos sintéticas e depende de uma suposição sobre o lado da mão informado pelo MediaPipe. Precisa ser conferida num celular antes de valer para o alfabeto.
 - **Espaço neutro e tronco se confundem.** Uma câmera comum não mede profundidade, então uma mão na frente do peito e uma mão encostada no peito parecem iguais. Ambas valem como as duas locações.
 - **Local sem rosto.** Se o rosto não aparece, o local não vale estrela, exceto "mãos" com as duas mãos juntas.

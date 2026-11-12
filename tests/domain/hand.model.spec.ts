@@ -98,6 +98,11 @@ describe('palm orientation', () => {
     expect(palmOf(leftLabeled({ yawRadians: 90 * DEGREE }))).toBe('side');
   });
 
+  it('decides with the world points when the detector provides them', () => {
+    const hand = { ...leftLabeled(), worldPoints: leftLabeled({ pitchRadians: -90 * DEGREE }).points };
+    expect(palmOf(hand)).toBe('up');
+  });
+
   it('uses the image points when there are no world points', () => {
     const hand = leftLabeled();
     expect(hand.worldPoints).toBeUndefined();
