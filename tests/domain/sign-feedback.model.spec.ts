@@ -5,13 +5,13 @@ import { findHandshape } from '../../src/domain/recognition/handshape-catalog.da
 import { NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
 import { explainSign } from '../../src/domain/recognition/sign-feedback.model';
 import { evaluateSign } from '../../src/domain/recognition/sign-evaluator.service';
-import { handFor } from '../support/synthetic-hand.fixture';
-import { HAND_SIZE, backAndForthPath, briefVertebrateHold, recordFrames, solarSystemSign } from '../support/synthetic-sign.fixture';
+import { fist, handFor } from '../support/synthetic-hand.fixture';
+import { HAND_SIZE, backAndForthPath, briefVertebrateHold, circlePath, recordFrames, solarSystemSign } from '../support/synthetic-sign.fixture';
 import type { PlayerFrame } from '../../src/domain/recognition/player-frame.model';
 import type { SyntheticHandOptions } from '../support/synthetic-hand.fixture';
 
 const term = (slug: string) => findTerm(SCIENCE_DECK, slug)!;
-const explain = (frames: PlayerFrame[], slug: string) => explainSign(evaluateSign(frames, term(slug)), term(slug), NORMAL_PROFILE);
+const explain = (frames: PlayerFrame[], slug: string) => explainSign(evaluateSign(frames, term(slug), NORMAL_PROFILE), term(slug));
 
 const heartWith = (overrides: Partial<SyntheticHandOptions>) =>
   recordFrames((progress) => [
@@ -52,5 +52,31 @@ describe('explainSign', () => {
   it('explains a wrong movement', () => {
     const frames = recordFrames(() => [handFor(findHandshape(43)!, { wrist: { x: 0.5, y: 0.65 }, size: HAND_SIZE })]);
     expect(explain(frames, 'vertebrado')).toContainEqual({ kind: 'movement', expected: ['linear', 'oscillation'], seen: ['still'] });
+  });
+
+  it('blames the other hand when the dominant hand is right in a two-handed sign', () => {
+    const frames = recordFrames((progress) => [
+      handFor(findHandshape(73)!, { wrist: circlePath(0.45, 0.62, 0.1)(progress), size: HAND_SIZE }),
+      handFor(findHandshape(5)!, { wrist: { x: 0.62, y: 0.68 }, size: HAND_SIZE, side: 'Left' }),
+    ]);
+    const feedback = explain(frames, 'sistema-solar');
+    expect(feedback).toContainEqual({ kind: 'otherHand' });
+    expect(feedback).not.toContainEqual({ kind: 'holdLonger' });
+  });
+
+  it('does not report the movement as wrong when the expected movement was seen', () => {
+    const frames = recordFrames((progress) => [
+      handFor(findHandshape(5)!, { wrist: circlePath(0.45, 0.62, 0.1)(progress), size: HAND_SIZE }),
+      handFor(findHandshape(5)!, { wrist: { x: 0.62, y: 0.68 }, size: HAND_SIZE, side: 'Left' }),
+    ]);
+    expect(explain(frames, 'sistema-solar').some((item) => item.kind === 'movement')).toBe(false);
+  });
+
+  it('describes the pose closest to the sign, not the hand entering the frame', () => {
+    const ringClosed = heartWith({ fingers: { index: 'extended', middle: 'extended', ring: 'closed', pinky: 'extended' } });
+    const frames = [{ ...ringClosed[0]!, hands: [fist({ wrist: { x: 0.5, y: 0.7 }, size: HAND_SIZE })] }, ...ringClosed.slice(1)];
+    const feedback = explain(frames, 'coracao');
+    expect(feedback).toContainEqual({ kind: 'finger', finger: 'ring', expected: 'extended', seen: 'closed' });
+    expect(feedback.filter((item) => item.kind === 'finger').map((item) => item.kind === 'finger' && item.finger)).toEqual(['ring']);
   });
 });

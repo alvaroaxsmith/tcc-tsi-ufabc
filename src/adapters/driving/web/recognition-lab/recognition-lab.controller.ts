@@ -13,6 +13,7 @@ export class RecognitionLabController implements Screen {
   private term: GlossaryTerm;
   private stopPractice: (() => void) | null = null;
   private isCameraReady = false;
+  private isMounted = false;
 
   constructor(
     private readonly lab: RecognitionLabService,
@@ -30,13 +31,15 @@ export class RecognitionLabController implements Screen {
   }
 
   async mount(container: HTMLElement): Promise<void> {
+    this.isMounted = true;
     container.append(this.view.root);
     this.view.showExpected(this.term);
     this.isCameraReady = await this.camera.connect();
-    if (this.isCameraReady) this.startPractice();
+    if (this.isCameraReady && this.isMounted) this.startPractice();
   }
 
   unmount(): void {
+    this.isMounted = false;
     this.endPractice();
     this.camera.release();
     this.view.root.remove();

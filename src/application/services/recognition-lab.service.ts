@@ -43,7 +43,7 @@ export class RecognitionLabService {
       if (this.now() - lastUpdateAt < PRACTICE_UPDATE_INTERVAL_MS) return;
       lastUpdateAt = this.now();
       const evaluation = evaluateSign(frames, term, profile);
-      onUpdate({ evaluation, feedback: explainSign(evaluation, term, profile), isCorrect: isFullyCorrect(evaluation) });
+      onUpdate({ evaluation, feedback: explainSign(evaluation, term), isCorrect: isFullyCorrect(evaluation) });
     });
   }
 }

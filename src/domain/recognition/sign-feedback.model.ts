@@ -2,15 +2,15 @@ import { usesBothHands, type GlossaryTerm, type SignVariation } from '../glossar
 import type { BodyRegion } from './body-region.model';
 import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
 import { findHandshape } from './handshape-catalog.data';
-import { fingerScore, handshapeScore, isSpreadApart, type FingerTarget, type HandshapeDescriptor } from './handshape.model';
+import { fingerScore, handshapeSimilarity, isSpreadApart, type FingerTarget, type HandshapeDescriptor } from './handshape.model';
 import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
 import type { MovementFamily } from './movement.model';
-import type { RecognitionProfile } from './recognition-profile.model';
 import type { SignEvaluation } from './sign-evaluator.service';
 
 export type SignFeedback =
   | { kind: 'noHands' }
   | { kind: 'bothHands' }
+  | { kind: 'otherHand' }
   | { kind: 'finger'; finger: Finger; expected: FingerTarget; seen: FingerTarget }
   | { kind: 'thumb'; expected: ThumbPosition; seen: ThumbPosition }
   | { kind: 'spread'; expected: 'together' | 'apart' }
@@ -29,7 +29,7 @@ const seenState = (extension: number): FingerTarget =>
 
 function closestDescriptor(pose: HandPose, variation: SignVariation): HandshapeDescriptor | undefined {
   const descriptors = variation.dominantHandshapes.flatMap((id) => findHandshape(id) ?? []);
-  return [...descriptors].sort((a, b) => handshapeScore(pose, b) - handshapeScore(pose, a))[0];
+  return [...descriptors].sort((a, b) => handshapeSimilarity(pose, b) - handshapeSimilarity(pose, a))[0];
 }
 
 function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFeedback[] {
@@ -45,12 +45,13 @@ function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFee
   return [...fingers, ...thumb, ...spread];
 }
 
-function handFeedback(evaluation: SignEvaluation, variation: SignVariation, profile: RecognitionProfile): SignFeedback[] {
+function handFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
   if (evaluation.handshape) return [];
   if (usesBothHands(variation) && evaluation.closestHandCount < 2) return [{ kind: 'bothHands' }];
-  if (evaluation.bestHandshapeScore >= profile.handshapeMatchThreshold) return [{ kind: 'holdLonger' }];
+  if (evaluation.postureHeldMs > 0) return [{ kind: 'holdLonger' }];
   const descriptor = evaluation.closestPose && closestDescriptor(evaluation.closestPose, variation);
-  return evaluation.closestPose && descriptor ? shapeFeedback(evaluation.closestPose, descriptor) : [];
+  const shape = evaluation.closestPose && descriptor ? shapeFeedback(evaluation.closestPose, descriptor) : [];
+  return shape.length === 0 && usesBothHands(variation) ? [{ kind: 'otherHand' }] : shape;
 }
 
 function locationFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
@@ -62,12 +63,13 @@ function locationFeedback(evaluation: SignEvaluation, variation: SignVariation):
 function movementFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
   if (evaluation.movement) return [];
   const expected = unique(variation.movementIds.flatMap((id) => FAMILY_BY_MOVEMENT_ID[id] ?? []));
-  return [{ kind: 'movement', expected, seen: evaluation.detectedMovements }];
+  const wasSeen = expected.some((family) => evaluation.detectedMovements.includes(family));
+  return wasSeen ? [] : [{ kind: 'movement', expected, seen: evaluation.detectedMovements }];
 }
 
-export function explainSign(evaluation: SignEvaluation, term: GlossaryTerm, profile: RecognitionProfile): SignFeedback[] {
+export function explainSign(evaluation: SignEvaluation, term: GlossaryTerm): SignFeedback[] {
   if (evaluation.framesWithHands === 0) return [{ kind: 'noHands' }];
   const variation = term.variations[evaluation.variationIndex] ?? term.variations[0];
   if (!variation) return [];
-  return [...handFeedback(evaluation, variation, profile), ...locationFeedback(evaluation, variation), ...movementFeedback(evaluation, variation)];
+  return [...handFeedback(evaluation, variation), ...locationFeedback(evaluation, variation), ...movementFeedback(evaluation, variation)];
 }

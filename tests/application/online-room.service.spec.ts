@@ -126,6 +126,19 @@ describe('OnlineRoomService', () => {
       expect(evaluation?.handshape).toBe(true);
     });
 
+    it('forgets the previous card\'s evaluation when a new card is revealed', async () => {
+      const { host, guest } = hostAndGuest();
+      host.service.startGame(2, ['sistema-solar', 'vertebrado'], 'normal');
+      host.service.revealNextCard();
+      host.capture.willCapture([solarSystemSign()]);
+      guest.capture.willCapture([[]]);
+      await host.service.signCurrentCard();
+      await guest.service.signCurrentCard();
+      host.service.nextCard();
+      host.service.revealNextCard();
+      expect(host.service.snapshot.lastEvaluation).toBeNull();
+    });
+
     it('reveals the same card on every phone', () => {
       const { host, guest } = hostAndGuest();
       startRound(host);

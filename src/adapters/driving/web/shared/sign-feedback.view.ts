@@ -10,6 +10,8 @@ function feedbackLine(item: SignFeedback): string {
       return TEXT.feedback.noHands;
     case 'bothHands':
       return TEXT.feedback.bothHands;
+    case 'otherHand':
+      return TEXT.feedback.otherHand;
     case 'finger':
       return TEXT.feedback.finger(FINGER_NAMES[item.finger], FINGER_STATES[item.expected]);
     case 'thumb':

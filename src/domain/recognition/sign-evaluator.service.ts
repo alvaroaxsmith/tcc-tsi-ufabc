@@ -3,7 +3,7 @@ import { regionsOf, type BodyRegion } from './body-region.model';
 import { planarDistance } from './geometry.util';
 import { describeHandPose, wristOf, type DetectedHand, type HandPose, type HandSide } from './hand.model';
 import { findHandshape } from './handshape-catalog.data';
-import { handshapeScore } from './handshape.model';
+import { handshapeScore, handshapeSimilarity } from './handshape.model';
 import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
 import { detectMovements, type MovementFamily, type MovementSample } from './movement.model';
 import type { PlayerFrame } from './player-frame.model';
@@ -141,6 +141,16 @@ function timeInRegions(samples: Sample[], regions: BodyRegion[]): number {
     .reduce((sum, sample) => sum + sample.durationMs, 0);
 }
 
+function similarityTo(pose: HandPose, handshapeIds: number[]): number {
+  const descriptors = handshapeIds.flatMap((id) => findHandshape(id) ?? []);
+  return Math.max(0, ...descriptors.map((descriptor) => handshapeSimilarity(pose, descriptor)));
+}
+
+function closestSample(samples: Sample[], variation: SignVariation): Sample | undefined {
+  const similarities = samples.map((sample) => similarityTo(sample.dominantPose, variation.dominantHandshapes));
+  return samples[similarities.indexOf(Math.max(...similarities))];
+}
+
 function checkVariation(variation: SignVariation, samples: Sample[], profile: RecognitionProfile) {
   const holds = samples.map((sample) => postureMatches(sample, variation, profile.handshapeMatchThreshold));
   const timeline = postureTimeline(samples, holds);
@@ -158,7 +168,7 @@ function checkVariation(variation: SignVariation, samples: Sample[], profile: Re
   const stars = [handshape, location, movement].filter(Boolean).length;
   const scores = samples.map((sample) => bestScore(sample.dominantPose, variation.dominantHandshapes));
   const bestHandshapeScore = Math.max(0, ...scores);
-  const closest = samples[scores.indexOf(bestHandshapeScore)] ?? samples[0];
+  const closest = closestSample(samples, variation);
   const closestPose = closest?.dominantPose ?? null;
   const closestHandCount = closest ? (closest.base ? 2 : 1) : 0;
   return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements, closestPose, closestHandCount };

@@ -59,6 +59,7 @@ export class OnlineRoomService {
   private refusal: JoinRefusal | null = null;
   private signedRound = 0;
   private lastEvaluation: SignEvaluation | null = null;
+  private lastEvaluationRound = -1;
   private nickname = FALLBACK_NICKNAME;
   private cancelTimer: CancelScheduled | null = null;
   private readonly listeners = new Set<OnlineRoomListener>();
@@ -81,7 +82,7 @@ export class OnlineRoomService {
       match: this.match,
       refusal: this.refusal,
       hasSignedThisRound: this.match !== null && this.signedRound === this.match.round,
-      lastEvaluation: this.lastEvaluation,
+      lastEvaluation: this.match && this.lastEvaluationRound === this.match.round ? this.lastEvaluation : null,
     };
   }
 
@@ -144,6 +145,7 @@ export class OnlineRoomService {
     );
     const evaluation = evaluateSign(captured.players[0] ?? [], term, profileFor(match.difficulty));
     this.lastEvaluation = evaluation;
+    this.lastEvaluationRound = match.round;
     if (evaluation.correct) this.haptics.celebrate();
     else this.haptics.warn();
     this.submitOwnScore(match.round, { stars: evaluation.stars, correct: evaluation.correct });

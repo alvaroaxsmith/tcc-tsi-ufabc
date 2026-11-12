@@ -49,14 +49,20 @@ function spreadScore(spreadRadians: number, target: SpreadTarget): number {
   return (target === 'apart') === isApart ? 1 : 0;
 }
 
-export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
-  const fingerScores = FINGERS.map((finger) => fingerScore(pose.extension[finger], descriptor.fingers[finger]));
-  if (fingerScores.some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
-  const fingersTotal = fingerScores.reduce((sum, score) => sum + FINGER_WEIGHT * score, 0);
+const fingerScoresOf = (pose: HandPose, descriptor: HandshapeDescriptor): number[] =>
+  FINGERS.map((finger) => fingerScore(pose.extension[finger], descriptor.fingers[finger]));
+
+export function handshapeSimilarity(pose: HandPose, descriptor: HandshapeDescriptor): number {
+  const fingersTotal = fingerScoresOf(pose, descriptor).reduce((sum, score) => sum + FINGER_WEIGHT * score, 0);
   const thumbTotal = THUMB_WEIGHT * thumbScore(pose.thumb, descriptor.thumb);
   const spreadTotal = SPREAD_WEIGHT * spreadScore(pose.spreadRadians, descriptor.spread);
   const maximum = FINGERS.length * FINGER_WEIGHT + THUMB_WEIGHT + SPREAD_WEIGHT;
   return (fingersTotal + thumbTotal + spreadTotal) / maximum;
+}
+
+export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
+  if (fingerScoresOf(pose, descriptor).some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
+  return handshapeSimilarity(pose, descriptor);
 }
 
 export const matchesHandshape = (

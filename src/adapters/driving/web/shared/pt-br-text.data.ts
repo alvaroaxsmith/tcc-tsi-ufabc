@@ -167,6 +167,7 @@ export const TEXT = {
   feedback: {
     noHands: 'A câmera não viu suas mãos',
     bothHands: 'Use as duas mãos',
+    otherHand: 'A outra mão está na forma errada',
     finger: (finger: string, state: string) => `${finger} deveria estar ${state}`,
     thumb: (position: string) => `Polegar deveria estar ${position}`,
     spreadApart: 'Separe mais os dedos',
