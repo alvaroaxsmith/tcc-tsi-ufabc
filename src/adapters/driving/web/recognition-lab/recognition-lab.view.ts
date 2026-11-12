@@ -1,4 +1,5 @@
-import type { LabAnalysis } from '../../../../application/services/recognition-lab.service';
+import type { CapturePerformance } from '../../../../application/ports/sign-capture.port';
+import type { SignEvaluation } from '../../../../domain/recognition/sign-evaluator.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import type { RecognitionProfile } from '../../../../domain/recognition/recognition-profile.model';
 import { button, element, replaceChildren } from '../shared/dom.util';
@@ -54,7 +55,7 @@ export class RecognitionLabView {
     this.root.querySelectorAll('button, select').forEach((node) => ((node as HTMLButtonElement).disabled = busy));
   }
 
-  showAnalysis({ evaluation, performance }: LabAnalysis, profile: RecognitionProfile): void {
+  showAnalysis({ evaluation, performance }: { evaluation: SignEvaluation; performance: CapturePerformance }, profile: RecognitionProfile): void {
     const verdict = (ok: boolean) => element('span', { class: ok ? 'verdict is-ok' : 'verdict is-missing' }, [ok ? TEXT.lab.yes : TEXT.lab.no]);
     replaceChildren(this.result, [
       element('p', { class: 'lab-stars' }, [TEXT.challenge.starsLabel(evaluation.stars), ' · ', evaluation.correct ? TEXT.challenge.correct : TEXT.challenge.wrong]),

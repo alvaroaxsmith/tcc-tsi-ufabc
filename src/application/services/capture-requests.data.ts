@@ -2,3 +2,4 @@ export const SIGNING_WINDOW_MS = 8000;
 export const RESEARCH_SIGNING_WINDOW_MS = 5000;
 export const SIGNING_COUNTDOWN_SECONDS = 0;
 export const LAB_COUNTDOWN_SECONDS = 3;
+export const LAB_ATTEMPT_MS = 5000;

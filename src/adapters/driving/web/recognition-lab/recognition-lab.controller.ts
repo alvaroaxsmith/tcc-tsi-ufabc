@@ -47,7 +47,8 @@ export class RecognitionLabController implements Screen {
     this.view.message.hide();
     try {
       const profile = this.settings.profile();
-      this.view.showAnalysis(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, profile, onProgress)), profile);
+      const analysis = await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, onProgress));
+      this.view.showAnalysis({ evaluation: analysis[this.settings.settings.difficulty], performance: analysis.performance }, profile);
     } catch (error) {
       console.error(error);
       this.view.message.show(TEXT.camera.unavailable, 'error');
