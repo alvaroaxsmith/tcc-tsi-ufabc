@@ -1,6 +1,6 @@
 # 13. Enquadramento da câmera, Laboratório ao vivo e retorno específico
 
-**Situação:** aceita, em 11/11/2026. Ainda não implementada.
+**Situação:** aceita, em 11/11/2026. O enquadramento foi implementado em 12/11/2026. O Laboratório ao vivo e o retorno específico ainda não.
 
 ## Contexto
 
@@ -18,7 +18,18 @@ Ele também sugeriu pedir ao usuário uma distância e um enquadramento na câme
 
 - Uma silhueta tracejada de cabeça e ombros sobre a imagem mostra a posição ideal, com a área onde as mãos devem ficar. No "Jogar aqui", há uma silhueta para cada jogador.
 - Na primeira vez que a câmera abre, o jogo mostra dicas: fundo liso e neutro, luz de frente, roupa lisa de cor diferente da pele, celular apoiado na altura do peito, a cerca de 1 metro.
-- Avisos ao vivo, calculados pelo tamanho e pela posição do rosto e das mãos: "chegue mais perto", "afaste-se", "centralize o rosto" e "mostre as duas mãos".
+- Avisos ao vivo, calculados pelo tamanho e pela posição do rosto e das mãos: "Fique de frente para a câmera", "Chegue mais perto", "Afaste-se um pouco", "Centralize o rosto no contorno" e "Mostre as mãos para a câmera".
+
+**Como os avisos são calculados**, em `src/domain/recognition/framing.model.ts`:
+
+| Aviso | Regra |
+| --- | --- |
+| Chegue mais perto | O rosto ocupa menos de 9% da altura da imagem |
+| Afaste-se um pouco | O rosto ocupa mais de 32% da altura da imagem |
+| Centralize o rosto | O centro do rosto fica a mais de 18% da largura da imagem do lugar do jogador, ou fora da faixa de 12% a 50% da altura |
+| Mostre as mãos | Nenhuma mão aparece, só durante a gravação |
+
+O aviso só muda depois de se repetir 3 vezes seguidas, cerca de 0,75 s, para o texto não piscar. O aviso das mãos aparece só durante a gravação, porque a prévia da câmera detecta só rostos para economizar bateria ([decisão 4](0004-economia-de-processamento.md)). Ele pede "as mãos", e não "as duas mãos", porque há sinais feitos com uma mão só.
 
 **Laboratório em dois modos:**
 
