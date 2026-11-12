@@ -33,7 +33,7 @@ export class AppRouter {
 
   private currentRoute(): Route {
     const path = location.hash.slice(ROUTE_PREFIX.length).split(QUERY_SEPARATOR)[0] ?? '';
-    return this.screens[path as Route] ? (path as Route) : DEFAULT_ROUTE;
+    return Object.hasOwn(this.screens, path) ? (path as Route) : DEFAULT_ROUTE;
   }
 
   private render(): void {
