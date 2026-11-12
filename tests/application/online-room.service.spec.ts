@@ -109,6 +109,14 @@ describe('OnlineRoomService', () => {
   });
 
   describe('rounds', () => {
+    it('shows guests the host\'s difficulty while they wait in the lobby', () => {
+      const host = device('host');
+      const guest = device('guest');
+      const code = host.service.createRoom('Ana', 'easy');
+      guest.service.joinRoom(code, 'Bia');
+      expect(guest.service.snapshot.match?.difficulty).toBe('easy');
+    });
+
     it('lets a guest score with the host\'s difficulty', async () => {
       const { host, guest } = hostAndGuest();
       host.service.startGame(1, ['vertebrado'], 'easy');

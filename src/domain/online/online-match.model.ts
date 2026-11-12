@@ -30,14 +30,14 @@ const NICKNAME_MAXIMUM_LENGTH = 20;
 export const sanitizeNickname = (nickname: string, fallback: string): string =>
   nickname.replace(/\s+/g, ' ').trim().slice(0, NICKNAME_MAXIMUM_LENGTH) || fallback;
 
-export function createMatch(hostId: string, hostNickname: string): OnlineMatch {
+export function createMatch(hostId: string, hostNickname: string, difficulty: Difficulty = 'normal'): OnlineMatch {
   return {
     hostId,
     players: [{ id: hostId, nickname: hostNickname, connected: true }],
     challenge: null,
     round: 0,
     submitted: {},
-    difficulty: 'normal',
+    difficulty,
   };
 }
 

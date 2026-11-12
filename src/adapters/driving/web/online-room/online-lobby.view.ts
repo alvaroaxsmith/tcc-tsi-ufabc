@@ -25,7 +25,7 @@ export class OnlineLobbyView {
     this.root = element('main', { class: 'screen online-screen' }, [screenHeader(TEXT.online.title, TEXT.online.intro), this.message.root, this.content]);
   }
 
-  showEntry(nickname: string, prefilledCode: string): void {
+  showEntry(nickname: string, prefilledCode: string, hostSettings: HTMLElement): void {
     const nicknameInput = element('input', { class: 'text-input', value: nickname, maxlength: 20, autocomplete: 'off', id: 'online-nickname' });
     const codeInput = element('input', {
       class: 'text-input code-input',
@@ -51,6 +51,7 @@ export class OnlineLobbyView {
       ]),
       element('section', { class: 'card-panel' }, [
         element('h2', {}, [TEXT.online.createTitle]),
+        hostSettings,
         button(TEXT.online.create, `button ${prefilledCode ? 'is-secondary' : 'is-primary'} is-large`, () =>
           this.handlers.createRoom(nicknameInput.value),
         ),
@@ -68,7 +69,7 @@ export class OnlineLobbyView {
     ]);
   }
 
-  showLobby(match: OnlineMatch, code: string, selfId: string, isHost: boolean, hostSettings: HTMLElement): void {
+  showLobby(match: OnlineMatch, code: string, selfId: string, isHost: boolean, matchSettings: HTMLElement): void {
     this.message.hide();
     replaceChildren(this.content, [
       element('section', { class: 'card-panel room-card' }, [
@@ -89,7 +90,7 @@ export class OnlineLobbyView {
             ]),
           ),
         ),
-        isHost && hostSettings,
+        matchSettings,
         isHost
           ? button(TEXT.online.start, 'button is-primary is-large', () => this.handlers.startGame())
           : element('p', { class: 'waiting-note', role: 'status' }, [TEXT.online.waitingHostStart]),

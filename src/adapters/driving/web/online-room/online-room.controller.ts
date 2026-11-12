@@ -4,7 +4,7 @@ import type { OnlineRoomService, OnlineRoomSnapshot } from '../../../../applicat
 import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
 import type { OnlineMatch } from '../../../../domain/online/online-match.model';
 import { absoluteUrlTo, currentQuery } from '../shared/app.router';
-import { settingsSummary } from '../decks/settings-summary.view';
+import { matchLevel, settingsSummary } from '../decks/settings-summary.view';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { randomNickname } from '../shared/nicknames.data';
 import { TEXT } from '../shared/pt-br-text.data';
@@ -59,7 +59,7 @@ export class OnlineRoomController implements Screen {
   mount(container: HTMLElement): void {
     this.container = container;
     this.show(this.lobby.root);
-    this.lobby.showEntry(this.nickname, currentQuery().get(ROOM_QUERY_PARAMETER) ?? '');
+    this.lobby.showEntry(this.nickname, currentQuery().get(ROOM_QUERY_PARAMETER) ?? '', settingsSummary(this.settings.settings));
   }
 
   unmount(): void {
@@ -72,7 +72,7 @@ export class OnlineRoomController implements Screen {
 
   private createRoom(nickname: string): void {
     this.nickname = nickname;
-    this.room.createRoom(nickname);
+    this.room.createRoom(nickname, this.settings.settings.difficulty);
     this.listen();
   }
 
@@ -91,7 +91,7 @@ export class OnlineRoomController implements Screen {
     this.room.leave();
     this.camera.disconnect();
     this.show(this.lobby.root);
-    this.lobby.showEntry(this.nickname, '');
+    this.lobby.showEntry(this.nickname, '', settingsSummary(this.settings.settings));
   }
 
   private listen(): void {
@@ -110,7 +110,7 @@ export class OnlineRoomController implements Screen {
     }
     if (status === 'hostLeft') return this.showLobby(() => this.lobby.showProblem(TEXT.online.hostLeft));
     if (!match || !roomCode || !selfId) return;
-    if (!match.challenge) return this.showLobby(() => this.lobby.showLobby(match, roomCode, selfId, snapshot.role === 'host', settingsSummary(this.settings.settings)));
+    if (!match.challenge) return this.showLobby(() => this.lobby.showLobby(match, roomCode, selfId, snapshot.role === 'host', this.matchSettings(match, snapshot.role === 'host')));
     this.renderGame(snapshot, match, match.challenge);
   }
 
@@ -147,6 +147,10 @@ export class OnlineRoomController implements Screen {
       this.isCapturing = false;
       this.render(this.room.snapshot);
     }
+  }
+
+  private matchSettings(match: OnlineMatch, isHost: boolean): HTMLElement {
+    return isHost ? settingsSummary(this.settings.settings, false) : matchLevel(match.difficulty);
   }
 
   private showLobby(render: () => void): void {

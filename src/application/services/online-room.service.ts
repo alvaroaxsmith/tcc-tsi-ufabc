@@ -91,13 +91,13 @@ export class OnlineRoomService {
     return () => this.listeners.delete(listener);
   }
 
-  createRoom(nickname: string): string {
+  createRoom(nickname: string, difficulty: Difficulty = 'normal'): string {
     this.leave();
     this.role = 'host';
     this.nickname = sanitizeNickname(nickname, FALLBACK_NICKNAME);
     this.roomCode = generateRoomCode(this.random);
     this.connection = this.transport.join(this.roomCode, this.roomEvents());
-    this.match = createMatch(this.connection.selfId, this.nickname);
+    this.match = createMatch(this.connection.selfId, this.nickname, difficulty);
     this.status = 'connected';
     this.notify();
     return this.roomCode;
