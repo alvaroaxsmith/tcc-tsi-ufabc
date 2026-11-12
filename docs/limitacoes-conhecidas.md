@@ -18,6 +18,9 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 
 ## Jogo
 
+- **Nível Fácil sem calibração.** Os valores do Fácil, 75% de semelhança e 250 ms de mão mantida, são uma primeira proposta. Eles foram verificados só com mãos sintéticas e precisam ser ajustados com pessoas reais no Laboratório.
+- **Um só baralho por enquanto.** Até o baralho do alfabeto existir, a tela "Baralhos e nível" tem só Ciências.
+
 - **Enquadramento de vários jogadores.** Com 3 ou 4 jogadores, todos precisam caber na câmera frontal. Se um rosto sumir, as mãos daquela pessoa podem ficar sem dono naquele quadro.
 - **Ordem dos jogadores.** Os jogadores são numerados da esquerda para a direita na tela. Se trocarem de lugar no meio da partida, os pontos vão para a posição, não para a pessoa.
 - **Conexão do modo online.** Sem servidor de retransmissão, redes de escola e algumas operadoras de celular podem bloquear a conexão direta entre aparelhos. O jogo avisa depois de 20 segundos sem resposta. Os retransmissores públicos da rede Nostr não têm garantia de funcionamento.
