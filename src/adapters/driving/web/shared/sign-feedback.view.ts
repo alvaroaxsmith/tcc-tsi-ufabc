@@ -1,6 +1,6 @@
 import type { SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
 import { element } from './dom.util';
-import { FINGER_NAMES, FINGER_STATES, MOVEMENT_NAMES, REGION_NAMES, TEXT, THUMB_POSITIONS } from './pt-br-text.data';
+import { FINGER_NAMES, FINGER_STATES, MOVEMENT_NAMES, PALM_ORIENTATIONS, REGION_NAMES, TEXT, THUMB_POSITIONS } from './pt-br-text.data';
 
 const listOrNothing = (items: string[]): string => (items.length === 0 ? TEXT.feedback.nothing : items.join(', '));
 
@@ -18,6 +18,8 @@ function feedbackLine(item: SignFeedback): string {
       return TEXT.feedback.thumb(THUMB_POSITIONS[item.expected]);
     case 'spread':
       return item.expected === 'apart' ? TEXT.feedback.spreadApart : TEXT.feedback.spreadTogether;
+    case 'palm':
+      return TEXT.feedback.palm(PALM_ORIENTATIONS[item.expected]);
     case 'holdLonger':
       return TEXT.feedback.holdLonger;
     case 'location':

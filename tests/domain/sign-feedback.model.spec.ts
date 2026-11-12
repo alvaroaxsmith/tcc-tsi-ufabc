@@ -3,7 +3,8 @@ import { findTerm } from '../../src/domain/glossary/glossary-term.model';
 import { SCIENCE_DECK } from '../../src/domain/glossary/science-deck.data';
 import { findHandshape } from '../../src/domain/recognition/handshape-catalog.data';
 import { NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
-import { explainSign } from '../../src/domain/recognition/sign-feedback.model';
+import { explainSign, shapeFeedback } from '../../src/domain/recognition/sign-feedback.model';
+import { describeHandPose } from '../../src/domain/recognition/hand.model';
 import { evaluateSign } from '../../src/domain/recognition/sign-evaluator.service';
 import { fist, handFor } from '../support/synthetic-hand.fixture';
 import { HAND_SIZE, backAndForthPath, briefVertebrateHold, circlePath, recordFrames, solarSystemSign } from '../support/synthetic-sign.fixture';
@@ -78,5 +79,20 @@ describe('explainSign', () => {
     const feedback = explain(frames, 'coracao');
     expect(feedback).toContainEqual({ kind: 'finger', finger: 'ring', expected: 'extended', seen: 'closed' });
     expect(feedback.filter((item) => item.kind === 'finger').map((item) => item.kind === 'finger' && item.finger)).toEqual(['ring']);
+  });
+});
+
+describe('shapeFeedback with a palm rule', () => {
+  const DEGREE = Math.PI / 180;
+  const facingCamera = { ...findHandshape(5)!, palm: 'front' as const };
+
+  it('names the palm when it faces the wrong way', () => {
+    const pose = describeHandPose(handFor(facingCamera, { side: 'Left', yawRadians: 180 * DEGREE }));
+    expect(shapeFeedback(pose, facingCamera)).toEqual([{ kind: 'palm', expected: 'front', seen: 'back' }]);
+  });
+
+  it('says nothing about the palm when the rule does not name one', () => {
+    const pose = describeHandPose(handFor(findHandshape(5)!, { side: 'Left', yawRadians: 180 * DEGREE }));
+    expect(shapeFeedback(pose, findHandshape(5)!)).toEqual([]);
   });
 });

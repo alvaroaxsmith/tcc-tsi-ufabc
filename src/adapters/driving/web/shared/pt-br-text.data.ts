@@ -1,6 +1,6 @@
 import type { BodyRegion } from '../../../../domain/recognition/body-region.model';
 import type { MovementFamily } from '../../../../domain/recognition/movement.model';
-import type { Finger, ThumbPosition } from '../../../../domain/recognition/hand.model';
+import type { Finger, PalmOrientation, ThumbPosition } from '../../../../domain/recognition/hand.model';
 import type { FingerTarget } from '../../../../domain/recognition/handshape.model';
 
 const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
@@ -48,6 +48,14 @@ export const THUMB_POSITIONS: Record<ThumbPosition, string> = {
   alongside: 'ao lado da mão',
   across: 'dobrado na palma',
   touching: 'tocando a ponta dos dedos',
+};
+
+export const PALM_ORIENTATIONS: Record<PalmOrientation, string> = {
+  front: 'para a frente',
+  back: 'para você',
+  side: 'para o lado',
+  up: 'para cima',
+  down: 'para baixo',
 };
 
 export const TEXT = {
@@ -172,6 +180,7 @@ export const TEXT = {
     thumb: (position: string) => `Polegar deveria estar ${position}`,
     spreadApart: 'Separe mais os dedos',
     spreadTogether: 'Junte os dedos',
+    palm: (orientation: string) => `Palma deveria estar ${orientation}`,
     holdLonger: 'A mão está certa. Segure a forma um pouco mais',
     location: (expected: string, seen: string) => `Local esperado: ${expected}. Detectado: ${seen}`,
     movement: (expected: string, seen: string) => `Movimento esperado: ${expected}. Detectado: ${seen}`,

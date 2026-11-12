@@ -1,6 +1,6 @@
 import { usesBothHands, type GlossaryTerm, type SignVariation } from '../glossary/glossary-term.model';
 import type { BodyRegion } from './body-region.model';
-import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
+import { FINGERS, type Finger, type HandPose, type PalmOrientation, type ThumbPosition } from './hand.model';
 import { findHandshape } from './handshape-catalog.data';
 import { fingerScore, handshapeSimilarity, isSpreadApart, type FingerTarget, type HandshapeDescriptor } from './handshape.model';
 import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
@@ -14,6 +14,7 @@ export type SignFeedback =
   | { kind: 'finger'; finger: Finger; expected: FingerTarget; seen: FingerTarget }
   | { kind: 'thumb'; expected: ThumbPosition; seen: ThumbPosition }
   | { kind: 'spread'; expected: 'together' | 'apart' }
+  | { kind: 'palm'; expected: PalmOrientation; seen: PalmOrientation }
   | { kind: 'holdLonger' }
   | { kind: 'location'; expected: BodyRegion[]; seen: BodyRegion[] }
   | { kind: 'movement'; expected: MovementFamily[]; seen: MovementFamily[] };
@@ -32,7 +33,9 @@ function closestDescriptor(pose: HandPose, variation: SignVariation): HandshapeD
   return [...descriptors].sort((a, b) => handshapeSimilarity(pose, b) - handshapeSimilarity(pose, a))[0];
 }
 
-function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFeedback[] {
+export function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFeedback[] {
+  const palm: SignFeedback[] =
+    descriptor.palm !== undefined && descriptor.palm !== pose.palm ? [{ kind: 'palm', expected: descriptor.palm, seen: pose.palm }] : [];
   const fingers: SignFeedback[] = FINGERS.filter(
     (finger) => descriptor.fingers[finger] !== 'any' && fingerScore(pose.extension[finger], descriptor.fingers[finger]) < PERFECT_FINGER,
   ).map((finger) => ({ kind: 'finger', finger, expected: descriptor.fingers[finger], seen: seenState(pose.extension[finger]) }));
@@ -42,7 +45,7 @@ function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFee
     descriptor.spread !== 'any' && (descriptor.spread === 'apart') !== isSpreadApart(pose.spreadRadians)
       ? [{ kind: 'spread', expected: descriptor.spread }]
       : [];
-  return [...fingers, ...thumb, ...spread];
+  return [...palm, ...fingers, ...thumb, ...spread];
 }
 
 function handFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
