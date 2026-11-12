@@ -5,6 +5,7 @@ import { findHandshape } from '../../src/domain/recognition/handshape-catalog.da
 import { evaluateSign, handUseOf, MAXIMUM_STARS } from '../../src/domain/recognition/sign-evaluator.service';
 import { EASY_PROFILE, NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
 import { halfBentHand, handFor, openHand } from '../support/synthetic-hand.fixture';
+import { letterSign, letterTerm } from '../support/letter-sign.fixture';
 import { HAND_SIZE, backAndForthPath, briefVertebrateHold, circlePath, durationFrames, recordFrames } from '../support/synthetic-sign.fixture';
 
 const term = (slug: string) => findTerm(SCIENCE_DECK, slug)!;
@@ -195,5 +196,18 @@ describe('evaluateSign with a required thumb', () => {
       durationFrames(900),
     );
     expect(evaluateSign(frames, letterA as never, NORMAL_PROFILE).handshape).toBe(true);
+  });
+});
+
+describe('evaluateSign hand similarity', () => {
+  it('reports the hand similarity even when only the palm is wrong', () => {
+    const evaluation = evaluateSign(letterSign('W', { yawRadians: Math.PI }), letterTerm('W'), NORMAL_PROFILE);
+    expect(evaluation.handshape).toBe(false);
+    expect(evaluation.bestHandshapeScore).toBe(0);
+    expect(evaluation.closestSimilarity).toBeGreaterThan(0.9);
+  });
+
+  it('reports no similarity without hands', () => {
+    expect(evaluateSign([], letterTerm('W')).closestSimilarity).toBe(0);
   });
 });

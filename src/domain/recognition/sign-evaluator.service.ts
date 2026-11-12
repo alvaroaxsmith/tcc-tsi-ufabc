@@ -23,6 +23,7 @@ export type SignEvaluation = ParameterCheck & {
   detectedMovements: MovementFamily[];
   framesWithHands: number;
   closestPose: HandPose | null;
+  closestSimilarity: number;
   closestHandCount: number;
 };
 
@@ -51,6 +52,7 @@ const EMPTY_EVALUATION: SignEvaluation = {
   detectedMovements: [],
   framesWithHands: 0,
   closestPose: null,
+  closestSimilarity: 0,
   closestHandCount: 0,
 };
 
@@ -170,8 +172,9 @@ function checkVariation(variation: SignVariation, samples: Sample[], profile: Re
   const bestHandshapeScore = Math.max(0, ...scores);
   const closest = closestSample(samples, variation);
   const closestPose = closest?.dominantPose ?? null;
+  const closestSimilarity = closestPose ? similarityTo(closestPose, variation.dominantHandshapes) : 0;
   const closestHandCount = closest ? (closest.base ? 2 : 1) : 0;
-  return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements, closestPose, closestHandCount };
+  return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements, closestPose, closestSimilarity, closestHandCount };
 }
 
 export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm, profile: RecognitionProfile = NORMAL_PROFILE): SignEvaluation {
@@ -197,6 +200,7 @@ export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm,
     detectedMovements: [...best.movements],
     framesWithHands: framesWithHands.length,
     closestPose: best.closestPose,
+    closestSimilarity: best.closestSimilarity,
     closestHandCount: best.closestHandCount,
   };
 }

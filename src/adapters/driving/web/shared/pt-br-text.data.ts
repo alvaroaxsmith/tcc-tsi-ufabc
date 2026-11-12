@@ -201,7 +201,7 @@ export const TEXT = {
     levelResult: (level: string) => `Nível ${level}`,
     expected: 'Esperado',
     detected: 'Detectado',
-    handshapeScore: (percent: number) => `Melhor semelhança da mão: ${percent}%`,
+    handshapeScore: (percent: number) => `Semelhança da mão: ${percent}%`,
     postureHeld: (heldMs: number, requiredMs: number) => `Mão mantida por ${Math.round(heldMs)} ms, de ${requiredMs} ms exigidos`,
     framesWithHands: (count: number) => plural(count, 'quadro com mãos', 'quadros com mãos'),
     performance: (fps: number, inferenceMs: number) =>

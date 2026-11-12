@@ -113,7 +113,7 @@ export class RecognitionLabView {
         element('dd', {}, [
           verdict(evaluation.handshape),
           ' ',
-          TEXT.lab.handshapeScore(Math.round(evaluation.bestHandshapeScore * PERCENT)),
+          TEXT.lab.handshapeScore(Math.round(evaluation.closestSimilarity * PERCENT)),
           element('br'),
           TEXT.lab.postureHeld(evaluation.postureHeldMs, profile.handshapeHoldMs),
         ]),
