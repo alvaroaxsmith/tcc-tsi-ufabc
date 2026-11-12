@@ -1,4 +1,4 @@
-import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
+import { CameraUnavailableError, type CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { CaptureProgressListener } from '../../../../application/ports/sign-capture.port';
 import { framingAdvice, INITIAL_STABILITY, stabilize, type AdviceStability } from '../../../../domain/recognition/framing.model';
 import { CameraPanelView } from './camera-panel.view';
@@ -48,7 +48,7 @@ export class CameraPanelController {
       return true;
     } catch (error) {
       console.error(error);
-      this.view.showError(TEXT.camera.unavailable);
+      this.view.showError(error instanceof CameraUnavailableError ? TEXT.camera.unavailable : TEXT.camera.trackingUnavailable);
       return false;
     }
   }

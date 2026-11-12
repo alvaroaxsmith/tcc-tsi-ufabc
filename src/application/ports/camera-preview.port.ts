@@ -4,6 +4,13 @@ export type PeopleInViewListener = (peopleInView: number) => void;
 
 export type FramingListener = (observation: FramingObservation) => void;
 
+export class CameraUnavailableError extends Error {
+  constructor(cause: unknown) {
+    super('Camera unavailable', { cause });
+    this.name = 'CameraUnavailableError';
+  }
+}
+
 export interface CameraPreview {
   attach(container: HTMLElement): Promise<void>;
   detach(): void;

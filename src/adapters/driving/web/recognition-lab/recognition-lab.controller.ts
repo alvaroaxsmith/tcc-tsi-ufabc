@@ -54,12 +54,13 @@ export class RecognitionLabController implements Screen {
 
   private startPractice(): void {
     this.endPractice();
+    this.view.message.hide();
     this.view.showLive(null);
     this.stopPractice = this.lab.practice(
       this.term,
       this.settings.profile(),
       (practice) => this.view.showLive(practice),
-      () => this.view.message.show(TEXT.lab.trackingFailed, 'error'),
+      () => this.view.message.show(TEXT.camera.trackingUnavailable, 'error'),
     );
   }
 

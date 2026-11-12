@@ -78,6 +78,7 @@ export const TEXT = {
   camera: {
     loading: 'Ligando a câmera…',
     unavailable: 'Não foi possível usar a câmera. Confira a permissão do navegador.',
+    trackingUnavailable: 'Não foi possível acompanhar as mãos. Recarregue a página e tente de novo.',
     peopleInView: (count: number) => (count === 0 ? 'Ninguém na câmera' : plural(count, 'pessoa na câmera', 'pessoas na câmera')),
     getReady: 'Prepare-se',
     signNow: 'Faça o sinal!',
@@ -202,7 +203,6 @@ export const TEXT = {
     levelResult: (level: string) => `Nível ${level}`,
     expected: 'Esperado',
     detected: 'Detectado',
-    trackingFailed: 'Não foi possível acompanhar as mãos. Recarregue a página e tente de novo.',
     handshapeScore: (percent: number) => `Semelhança da mão: ${percent}%`,
     postureHeld: (heldMs: number, requiredMs: number) => `Mão mantida por ${Math.round(heldMs)} ms, de ${requiredMs} ms exigidos`,
     framesWithHands: (count: number) => plural(count, 'quadro com mãos', 'quadros com mãos'),

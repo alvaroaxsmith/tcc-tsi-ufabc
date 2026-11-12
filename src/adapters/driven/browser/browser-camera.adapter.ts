@@ -1,12 +1,7 @@
+import { CameraUnavailableError } from '../../../application/ports/camera-preview.port';
+
 const PREFERRED_WIDTH = 640;
 const PREFERRED_HEIGHT = 480;
-
-export class CameraUnavailableError extends Error {
-  constructor(cause: unknown) {
-    super('Camera unavailable', { cause });
-    this.name = 'CameraUnavailableError';
-  }
-}
 
 export class BrowserCameraAdapter {
   readonly video: HTMLVideoElement;

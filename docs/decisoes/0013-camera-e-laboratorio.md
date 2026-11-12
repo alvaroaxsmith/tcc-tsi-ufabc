@@ -61,6 +61,8 @@ Os dados já existem nas regras de reconhecimento. O retorno aparece no Laborat�
 
 O Laboratório mostra até 3 itens, e a revelação do Desafio até 2 por jogador. No modo online, cada jogador vê só o próprio retorno.
 
+Desde 12/11/2026, a revelação mostra o retorno a todo jogador que ficou abaixo de 3 estrelas, mesmo quando acertou com 2, para dizer o que faltou. No Laboratório, a "Semelhança da mão" compara os dedos, o polegar e a abertura com a regra, sem contar a palma nem as partes exatas das letras. O ✓ ou ✗ ao lado diz se a mão passou. Assim, uma mão certa com a palma errada aparece com semelhança alta, um ✗ e a dica da palma.
+
 **Prática ao vivo.** O Laboratório guarda os quadros dos últimos 3 segundos e reavalia no máximo a cada 250 ms, no nível escolhido em "Baralhos e nível". A tentativa registrada dura 5 segundos, depois de uma contagem de 3.
 
 ## Alternativas consideradas
