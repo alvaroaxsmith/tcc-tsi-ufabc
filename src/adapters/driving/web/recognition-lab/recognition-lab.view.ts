@@ -1,6 +1,6 @@
 import type { LabAnalysis } from '../../../../application/services/recognition-lab.service';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
-import { NORMAL_PROFILE } from '../../../../domain/recognition/recognition-profile.model';
+import type { RecognitionProfile } from '../../../../domain/recognition/recognition-profile.model';
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { MOVEMENT_NAMES, REGION_NAMES, TEXT } from '../shared/pt-br-text.data';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
@@ -54,7 +54,7 @@ export class RecognitionLabView {
     this.root.querySelectorAll('button, select').forEach((node) => ((node as HTMLButtonElement).disabled = busy));
   }
 
-  showAnalysis({ evaluation, performance }: LabAnalysis): void {
+  showAnalysis({ evaluation, performance }: LabAnalysis, profile: RecognitionProfile): void {
     const verdict = (ok: boolean) => element('span', { class: ok ? 'verdict is-ok' : 'verdict is-missing' }, [ok ? TEXT.lab.yes : TEXT.lab.no]);
     replaceChildren(this.result, [
       element('p', { class: 'lab-stars' }, [TEXT.challenge.starsLabel(evaluation.stars), ' · ', evaluation.correct ? TEXT.challenge.correct : TEXT.challenge.wrong]),
@@ -65,7 +65,7 @@ export class RecognitionLabView {
           ' ',
           TEXT.lab.handshapeScore(Math.round(evaluation.bestHandshapeScore * PERCENT)),
           element('br'),
-          TEXT.lab.postureHeld(evaluation.postureHeldMs, NORMAL_PROFILE.handshapeHoldMs),
+          TEXT.lab.postureHeld(evaluation.postureHeldMs, profile.handshapeHoldMs),
         ]),
         element('dt', {}, [TEXT.hints.place]),
         element('dd', {}, [verdict(evaluation.location), ' ', listOrNothing(evaluation.detectedRegions.map((region) => REGION_NAMES[region]))]),

@@ -1,4 +1,6 @@
+import type { Deck } from '../../../../domain/decks/deck.model';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
+import { DECK_NAMES } from '../decks/deck-text.data';
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { openMojiImage } from '../shared/openmoji.view';
 import { TEXT } from '../shared/pt-br-text.data';
@@ -9,15 +11,34 @@ import { youTubeOnDemand } from '../shared/youtube-player.view';
 export class LearnView {
   readonly root: HTMLElement;
 
-  constructor(terms: readonly GlossaryTerm[], glossaryUrl: string) {
+  private readonly termList = element('ul', { class: 'term-list' });
+
+  constructor(decks: readonly Deck[], glossaryUrl: string) {
     this.root = element('main', { class: 'screen learn-screen' }, [
       screenHeader(TEXT.learn.title, TEXT.learn.intro),
-      element('ul', { class: 'term-list' }, terms.map((term) => this.termCard(term))),
+      decks.length > 1 && this.deckTabs(decks),
+      this.termList,
       element('footer', { class: 'credits' }, [
         element('p', {}, [TEXT.learn.credits]),
         element('a', { href: glossaryUrl, target: '_blank', rel: 'noopener' }, [TEXT.learn.glossaryLink]),
       ]),
     ]);
+    if (decks.length === 1) this.showTerms(decks[0]!);
+  }
+
+  private showTerms(deck: Deck): void {
+    replaceChildren(this.termList, deck.terms.map((term) => this.termCard(term)));
+  }
+
+  private deckTabs(decks: readonly Deck[]): HTMLElement {
+    const tabs = element('div', { class: 'variation-tabs', role: 'tablist' });
+    const show = (index: number) => {
+      this.showTerms(decks[index]!);
+      tabs.querySelectorAll('button').forEach((tab, tabIndex) => tab.setAttribute('aria-selected', String(tabIndex === index)));
+    };
+    decks.forEach((deck, index) => tabs.append(button(DECK_NAMES[deck.id] ?? deck.id, 'variation-tab', () => show(index), { role: 'tab' })));
+    show(0);
+    return tabs;
   }
 
   private termCard(term: GlossaryTerm): HTMLLIElement {

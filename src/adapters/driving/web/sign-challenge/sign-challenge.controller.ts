@@ -1,7 +1,9 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
+import type { GameSettingsService } from '../../../../application/services/game-settings.service';
 import type { PlayedRound, SignChallengeService } from '../../../../application/services/sign-challenge.service';
 import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
 import type { SignEvaluation } from '../../../../domain/recognition/sign-evaluator.service';
+import { settingsSummary } from '../decks/settings-summary.view';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { Screen } from '../shared/screen.model';
@@ -35,6 +37,7 @@ export class SignChallengeController implements Screen {
     private readonly game: SignChallengeService,
     preview: CameraPreview,
     private readonly series?: MatchSeries,
+    private readonly settings?: GameSettingsService,
   ) {
     this.camera = new CameraPanelController(preview);
     this.view = new SignChallengeView(this.camera.view.root, {
@@ -60,13 +63,17 @@ export class SignChallengeController implements Screen {
   }
 
   private async showSetup(): Promise<void> {
-    this.view.showSetup(this.playerCount, !this.series);
+    this.view.showSetup(this.playerCount, !this.series, this.summary());
     await this.camera.connect();
   }
 
   private choosePlayerCount(count: number): void {
     this.playerCount = count;
-    this.view.showSetup(count, !this.series);
+    this.view.showSetup(count, !this.series, this.summary());
+  }
+
+  private summary(): HTMLElement | undefined {
+    return this.settings && settingsSummary(this.settings.settings);
   }
 
   private start(): void {
@@ -77,7 +84,9 @@ export class SignChallengeController implements Screen {
 
   private startFreeMatch(): SignChallenge {
     const names = Array.from({ length: this.playerCount }, (_, i) => TEXT.challenge.playerName(i + 1));
-    return this.game.start(names, DEFAULT_DECK_SIZE);
+    if (!this.settings) return this.game.start(names, DEFAULT_DECK_SIZE);
+    const slugs = this.settings.activeTerms().map((term) => term.slug);
+    return this.game.start(names, Math.min(DEFAULT_DECK_SIZE, slugs.length), slugs, this.settings.profile());
   }
 
   private startSeriesMatch(series: MatchSeries): SignChallenge {

@@ -1,6 +1,6 @@
 import type { Screen, ScreenFactory } from './screen.model';
 
-export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab' | 'research' | 'research-videos';
+export type Route = 'home' | 'learn' | 'play' | 'online' | 'lab' | 'research' | 'research-videos' | 'decks';
 
 export type ScreenFactories = Partial<Record<Route, ScreenFactory>>;
 

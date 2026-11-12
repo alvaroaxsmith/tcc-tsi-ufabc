@@ -22,6 +22,7 @@ export class HomeView {
       menuLink('play', '1F0CF', TEXT.home.play, TEXT.home.playHint),
       menuLink('learn', '1F393', TEXT.home.learn, TEXT.home.learnHint),
       menuLink('lab', '1F52C', TEXT.home.lab, TEXT.home.labHint),
+      menuLink('decks', '2699', TEXT.home.decks, TEXT.home.decksHint),
     ]),
   ]);
 }

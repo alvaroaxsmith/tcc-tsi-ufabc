@@ -39,6 +39,8 @@ export const TEXT = {
     learnHint: 'Vídeos do Glossário Librateca',
     lab: 'Laboratório',
     labHint: 'Testar o reconhecimento',
+    decks: 'Baralhos e nível',
+    decksHint: 'Escolher baralhos e dificuldade',
   },
   camera: {
     loading: 'Ligando a câmera…',

@@ -1,0 +1,27 @@
+import type { DeckLevel } from '../../../../domain/decks/deck.model';
+import type { Difficulty } from '../../../../domain/recognition/recognition-profile.model';
+
+export const DECK_NAMES: Readonly<Record<string, string>> = {
+  science: 'Ciências',
+};
+
+export const LEVEL_NAMES: Record<DeckLevel, string> = {
+  beginner: 'Iniciante',
+  intermediate: 'Intermediário',
+};
+
+export const DIFFICULTY_TEXT: Record<Difficulty, { name: string; hint: string }> = {
+  easy: { name: 'Fácil', hint: 'Indicado para iniciantes' },
+  normal: { name: 'Normal', hint: 'Exige o sinal mais preciso' },
+};
+
+export const DECKS_TEXT = {
+  title: 'Baralhos e nível',
+  intro: 'Escolha quais baralhos entram na partida e o nível de exigência.',
+  decksTitle: 'Baralhos',
+  difficultyTitle: 'Nível',
+  cards: (count: number) => (count === 1 ? '1 carta' : `${count} cartas`),
+  lastDeckNote: 'Pelo menos um baralho precisa ficar ligado.',
+  summary: (decks: string, level: string) => `${decks} · ${level}`,
+  change: 'Mudar',
+} as const;

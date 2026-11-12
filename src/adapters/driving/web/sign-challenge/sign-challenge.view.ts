@@ -39,7 +39,7 @@ export class SignChallengeView {
     this.root = element('main', { class: 'screen challenge-screen' }, [screenHeader(TEXT.challenge.title), this.message.root, this.content]);
   }
 
-  showSetup(selectedPlayerCount: number, canChoosePlayers = true): void {
+  showSetup(selectedPlayerCount: number, canChoosePlayers = true, summary?: HTMLElement): void {
     const options = PLAYER_COUNT_OPTIONS.map((count) =>
       button(String(count), `player-count player-${count - 1} ${count === selectedPlayerCount ? 'is-selected' : ''}`, () => this.handlers.choosePlayerCount(count), {
         'aria-pressed': String(count === selectedPlayerCount),
@@ -49,6 +49,7 @@ export class SignChallengeView {
       element('section', { class: 'card-panel setup' }, [
         canChoosePlayers && element('h2', {}, [TEXT.challenge.howManyPlayers]),
         canChoosePlayers && element('div', { class: 'player-count-options' }, options),
+        summary,
         element('p', { class: 'setup-hint' }, [TEXT.challenge.positioning]),
         this.cameraPanel,
         button(TEXT.challenge.start, 'button is-primary is-large', () => this.handlers.start()),

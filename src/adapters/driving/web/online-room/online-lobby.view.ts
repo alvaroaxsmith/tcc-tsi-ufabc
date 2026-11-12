@@ -68,7 +68,7 @@ export class OnlineLobbyView {
     ]);
   }
 
-  showLobby(match: OnlineMatch, code: string, selfId: string, isHost: boolean): void {
+  showLobby(match: OnlineMatch, code: string, selfId: string, isHost: boolean, hostSettings: HTMLElement): void {
     this.message.hide();
     replaceChildren(this.content, [
       element('section', { class: 'card-panel room-card' }, [
@@ -89,6 +89,7 @@ export class OnlineLobbyView {
             ]),
           ),
         ),
+        isHost && hostSettings,
         isHost
           ? button(TEXT.online.start, 'button is-primary is-large', () => this.handlers.startGame())
           : element('p', { class: 'waiting-note', role: 'status' }, [TEXT.online.waitingHostStart]),

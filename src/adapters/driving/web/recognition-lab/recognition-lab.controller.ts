@@ -1,7 +1,7 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
+import type { GameSettingsService } from '../../../../application/services/game-settings.service';
 import type { RecognitionLabService } from '../../../../application/services/recognition-lab.service';
 import { findTerm, type GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
-import { NORMAL_PROFILE } from '../../../../domain/recognition/recognition-profile.model';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { Screen } from '../shared/screen.model';
@@ -16,6 +16,7 @@ export class RecognitionLabController implements Screen {
     private readonly lab: RecognitionLabService,
     private readonly terms: readonly GlossaryTerm[],
     preview: CameraPreview,
+    private readonly settings: GameSettingsService,
   ) {
     this.term = terms[0]!;
     this.camera = new CameraPanelController(preview);
@@ -45,7 +46,8 @@ export class RecognitionLabController implements Screen {
     this.view.setBusy(true);
     this.view.message.hide();
     try {
-      this.view.showAnalysis(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, NORMAL_PROFILE, onProgress)));
+      const profile = this.settings.profile();
+      this.view.showAnalysis(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, profile, onProgress)), profile);
     } catch (error) {
       console.error(error);
       this.view.message.show(TEXT.camera.unavailable, 'error');

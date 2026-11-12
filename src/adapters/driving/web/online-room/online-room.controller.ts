@@ -1,9 +1,10 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
+import type { GameSettingsService } from '../../../../application/services/game-settings.service';
 import type { OnlineRoomService, OnlineRoomSnapshot } from '../../../../application/services/online-room.service';
 import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
-import { ALL_TERMS } from '../../../../domain/decks/deck-catalog.data';
 import type { OnlineMatch } from '../../../../domain/online/online-match.model';
 import { absoluteUrlTo, currentQuery } from '../shared/app.router';
+import { settingsSummary } from '../decks/settings-summary.view';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { randomNickname } from '../shared/nicknames.data';
 import { TEXT } from '../shared/pt-br-text.data';
@@ -29,6 +30,7 @@ export class OnlineRoomController implements Screen {
     private readonly room: OnlineRoomService,
     preview: CameraPreview,
     random: () => number,
+    private readonly settings: GameSettingsService,
   ) {
     this.nickname = randomNickname(random);
     this.camera = new CameraPanelController(preview);
@@ -36,7 +38,7 @@ export class OnlineRoomController implements Screen {
       createRoom: (nickname) => this.createRoom(nickname),
       joinRoom: (code, nickname) => this.joinRoom(code, nickname),
       share: () => void this.share(),
-      startGame: () => this.room.startGame(DEFAULT_DECK_SIZE, ALL_TERMS.map((term) => term.slug), 'normal'),
+      startGame: () => this.startGame(),
       backToEntry: () => this.backToEntry(),
     });
     this.game = new SignChallengeView(this.camera.view.root, {
@@ -47,6 +49,11 @@ export class OnlineRoomController implements Screen {
       nextCard: () => this.room.nextCard(),
       playAgain: () => this.room.playAgain(),
     });
+  }
+
+  private startGame(): void {
+    const slugs = this.settings.activeTerms().map((term) => term.slug);
+    this.room.startGame(Math.min(DEFAULT_DECK_SIZE, slugs.length), slugs, this.settings.settings.difficulty);
   }
 
   mount(container: HTMLElement): void {
@@ -103,7 +110,7 @@ export class OnlineRoomController implements Screen {
     }
     if (status === 'hostLeft') return this.showLobby(() => this.lobby.showProblem(TEXT.online.hostLeft));
     if (!match || !roomCode || !selfId) return;
-    if (!match.challenge) return this.showLobby(() => this.lobby.showLobby(match, roomCode, selfId, snapshot.role === 'host'));
+    if (!match.challenge) return this.showLobby(() => this.lobby.showLobby(match, roomCode, selfId, snapshot.role === 'host', settingsSummary(this.settings.settings)));
     this.renderGame(snapshot, match, match.challenge);
   }
 
