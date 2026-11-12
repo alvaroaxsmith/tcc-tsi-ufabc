@@ -1,6 +1,6 @@
 # 14. Baralho do alfabeto e orientação da palma
 
-**Situação:** aceita, em 11/11/2026. A orientação da palma foi implementada em 12/11/2026. O baralho do alfabeto ainda não.
+**Situação:** aceita, em 11/11/2026. A orientação da palma e o baralho do alfabeto foram implementados em 12/11/2026. A fonte do alfabeto mudou na implementação, como explica a seção "Troca da fonte".
 
 ## Contexto
 
@@ -45,12 +45,41 @@ Assim, as 3 estrelas e a regra de acerto continuam as mesmas dos outros baralhos
 
 **Autorização.** O autor do TCC informou em 11/11/2026 que tem a autorização da autora para usar o material.
 
+## Troca da fonte
+
+Na implementação, os dois vídeos foram vistos quadro a quadro. O vídeo do e-book (`wlHuUHSsYkE`) não mostra as letras uma a uma: é uma pessoa explicando o alfabeto manual em Libras, em sinalização contínua, sem trecho que dê para recortar como uma letra. Só o vídeo "Alfabeto em Libras" (`mejVfgdIN0M`) mostra de A a Z em sequência, com fundo liso e a mão bem visível.
+
+Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a velocidade, de cerca de 0,8 s por letra, o trecho de cada letra toca em câmera lenta, na metade da velocidade, pelo próprio player do YouTube. O vídeo não tem a letra Ç, então o baralho tem 26 letras. A autorização da autora precisa cobrir também esse vídeo.
+
+## Como ficou o alfabeto
+
+**Regras das letras.** Cada letra tem uma configuração de mão própria, em `src/domain/recognition/alphabet-handshapes.data.ts`, com os números 1001 (A) a 1026 (Z). Os trechos do vídeo e os movimentos ficam em `src/domain/glossary/alphabet-deck.data.ts`. Todas as letras ficam no espaço neutro. H e X têm giro do pulso, J e K têm movimento reto, e Z tem movimento de ida e volta. As outras letras são paradas.
+
+**Regras exatas para as letras.** Nos sinais de ciências, um polegar ou uma abertura dos dedos diferentes só baixam a nota, para não frustrar as crianças. Nas letras, isso faria A aceitar S e U aceitar V. Por isso as regras das letras são exatas: quando a regra fala do polegar ou da abertura dos dedos, eles precisam estar certos. As regras de ciências não mudaram.
+
+**Polegar dobrado sobre os dedos.** Com a mão fechada, a ponta do polegar dobrado fica perto das pontas dos dedos, e a câmera não separa "dobrado na palma" de "tocando a ponta dos dedos". As letras E, I, J, S e Z aceitam as duas posições, chamadas juntas de "dobrado sobre os dedos".
+
+**Abertura dos dedos.** A abertura era medida entre o indicador e o mínimo, o que não serve quando o mínimo está fechado, como em U e V. Agora ela é medida entre o indicador e o último dedo que a regra não fecha: o médio (separados a partir de 10°), o anelar (16°) ou o mínimo (22°, como antes). Nos sinais de ciências esse dedo é sempre o mínimo, então nada mudou para eles.
+
+**Palma mantida por vários quadros.** A recomendação de exigir a mesma orientação por alguns quadros seguidos já é cumprida: a palma faz parte da configuração de mão, e a mão precisa ficar certa por 250 ms no Fácil e 450 ms no Normal. Um quadro com a palma trocada desconta tempo, mas não zera a contagem.
+
+**Letras que o jogo não separa.** Um teste confere todas as letras contra todas as outras com mãos sintéticas. Estes pares são aceitos um pelo outro:
+
+| Letras | Por quê |
+| --- | --- |
+| G e L | Mesmos dedos e polegar. G não tem regra de palma. |
+| H, K, R e U | Indicador e médio estendidos e juntos. A câmera não vê os dedos cruzados do R, e H e K diferem de U pelo movimento. |
+| I e J | Diferem só pelo movimento. Um I feito para J ganha 2 estrelas, mão e local, e conta como certo. A terceira estrela exige o movimento. |
+| N e P aceitos como H | H não tem regra de palma, porque a palma gira durante o sinal. |
+
+**Revisão pendente.** As regras foram escritas a partir do vídeo e não foram revisadas por uma pessoa fluente em Libras. A tela "Baralhos e nível" e a aba do alfabeto em "Aprender os sinais" avisam isso.
+
 ## Alternativas consideradas
 
 | Alternativa | Por que não foi escolhida |
 | --- | --- |
 | Só as letras sem movimento e sem orientação da palma | O autor quer o alfabeto completo nesta versão. |
-| Vídeo "Alfabeto em Libras", de 26 s | É rápido demais para iniciantes, cerca de 1 s por letra. |
+| Vídeo "Alfabeto em Libras", de 26 s | Descartado na decisão original por ser rápido demais. Acabou escolhido na implementação, tocado em câmera lenta, porque o vídeo do e-book não mostra as letras separadas. |
 | Imagens com licença aberta de outras fontes | O material da própria Librateca existe, está autorizado e é o usado na disciplina de Libras da UFABC. |
 | Ilustrações próprias | Exigiriam revisão de alguém fluente para cada mão desenhada. |
 

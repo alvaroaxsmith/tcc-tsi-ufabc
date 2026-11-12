@@ -1,6 +1,6 @@
 # Science Signs
 
-Prototype for a UFABC undergraduate thesis: a card game where children answer science cards with Libras signs through the phone camera. Signs come from a snapshot of the Glossário Librateca, and recognition checks the handshape, location and movement parameters of each sign.
+Prototype for a UFABC undergraduate thesis: a card game where children answer cards with Libras signs through the phone camera. Two decks: the manual alphabet (default, rules in `src/domain/recognition/alphabet-handshapes.data.ts`, clips from Kate Kumada's "Alfabeto em Libras" video) and science terms from a snapshot of the Glossário Librateca. Recognition checks the handshape (with palm orientation where a rule asks), location and movement parameters of each sign.
 
 Follow every rule in [docs/specs/engineering-rules.md](docs/specs/engineering-rules.md). In short:
 

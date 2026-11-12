@@ -1,6 +1,6 @@
 # 12. Baralhos e níveis de dificuldade
 
-**Situação:** aceita, em 11/11/2026. Implementada em 11/11/2026 para o baralho de Ciências. O baralho do alfabeto depende da [decisão 14](0014-alfabeto-e-orientacao-da-palma.md), e até lá o padrão é Ciências.
+**Situação:** aceita, em 11/11/2026. Implementada em 11/11/2026 para o baralho de Ciências e em 12/11/2026 para o baralho do alfabeto ([decisão 14](0014-alfabeto-e-orientacao-da-palma.md)), que passou a ser o padrão. Quem já tinha escolhido os baralhos no aparelho mantém a escolha.
 
 ## Contexto
 

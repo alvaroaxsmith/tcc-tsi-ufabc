@@ -14,19 +14,19 @@ O jogo tem dois jeitos de jogar:
 Nos dois casos, a partida funciona assim:
 
 1. Os jogadores se preparam na frente da câmera.
-2. Uma carta do deck é virada e mostra uma imagem e uma palavra, como "Célula".
+2. Uma carta do baralho é virada e mostra uma letra, como "A", ou uma imagem e uma palavra, como "Célula".
 3. Todos têm 8 segundos para fazer o sinal ao mesmo tempo.
 4. O jogo mostra o vídeo do sinal correto e quem acertou.
 5. Cada parâmetro certo do sinal vale uma estrela: mão, local e movimento. Acertos seguidos dão bônus.
 6. Qualquer resultado pode ser corrigido por um juiz com um toque.
 
-Uma partida tem 6 cartas, sorteadas entre 10 termos de ciências do Glossário Librateca.
+Uma partida tem 6 cartas, sorteadas entre os baralhos ligados: o alfabeto, com as 26 letras, para iniciantes e ligado de início, e Ciências, com 10 termos do Glossário Librateca, intermediário.
 
 ## Telas
 
 - **Jogar online:** cria ou entra numa sala pelo código ou pelo link de convite.
 - **Jogar aqui:** o Desafio de Sinais numa câmera só.
-- **Aprender os sinais:** os vídeos e as dicas de cada termo, com todas as formas do sinal.
+- **Aprender os sinais:** uma aba por baralho, com o vídeo e as dicas de cada letra ou termo. As letras mostram só o seu trecho do vídeo "Alfabeto em Libras", em câmera lenta.
 - **Laboratório:** no modo praticar, a câmera mostra ao vivo quais parâmetros do sinal já estão certos e o que corrigir. O botão "Registrar tentativa" grava 5 segundos e mostra o resultado nos níveis Fácil e Normal, lado a lado, além dos quadros por segundo. Serve para praticar, calibrar e medir o reconhecimento.
 - **Baralhos e nível:** liga e desliga os baralhos e escolhe o nível Fácil ou Normal ([decisão 12](docs/decisoes/0012-baralhos-e-niveis.md)). A escolha fica salva no aparelho e vale para o jogo, o modo online e o Laboratório, mas não para a pesquisa.
 - **Pesquisa:** aberta só pelo link pessoal de cada participante (`#/research?p=CÓDIGO`). Guia o participante, numa visita de cerca de 15 minutos, pelo consentimento, pelos testes, por uma partida e pelo questionário ([decisões 9](docs/decisoes/0009-plano-de-validacao.md) e [11](docs/decisoes/0011-pesquisa-em-uma-visita.md)). Como conduzir o estudo está no [guia da pesquisa](docs/guia-da-pesquisa.md).
