@@ -1,3 +1,4 @@
+import type { VideoClip } from '../../../../domain/glossary/glossary-term.model';
 import { button, element } from './dom.util';
 
 type YouTubePlayer = {
@@ -7,12 +8,13 @@ type YouTubePlayer = {
   getCurrentTime(): number;
   getPlayerState(): number;
   setPlaybackRate(rate: number): void;
+  getPlaybackRate(): number;
   destroy(): void;
 };
 
-export type ClipWindow = { startSeconds: number; endSeconds: number; playbackRate?: number };
+export type ClipWindow = VideoClip & { playbackRate?: number };
 
-export const LETTER_CLIP_PLAYBACK_RATE = 0.5;
+export const SLOW_CLIP_PLAYBACK_RATE = 0.5;
 type YouTubeNamespace = {
   Player: new (
     host: HTMLElement,
@@ -54,6 +56,10 @@ function restart(player: YouTubePlayer, { startSeconds, playbackRate }: ClipWind
   player.playVideo();
 }
 
+function keepRate(player: YouTubePlayer, { playbackRate }: ClipWindow): void {
+  if (playbackRate !== undefined && player.getPlaybackRate() !== playbackRate) player.setPlaybackRate(playbackRate);
+}
+
 function keepInsideWindow(player: YouTubePlayer, span: ClipWindow, clip: HTMLElement, cover: HTMLElement): void {
   const timer = setInterval(() => {
     if (!clip.isConnected) {
@@ -63,8 +69,9 @@ function keepInsideWindow(player: YouTubePlayer, span: ClipWindow, clip: HTMLEle
     const state = player.getPlayerState();
     if (state === ENDED) return restart(player, span);
     if (state !== PLAYING) return;
-    if (isOutside(player.getCurrentTime(), span)) restart(player, span);
-    else cover.hidden = true;
+    if (isOutside(player.getCurrentTime(), span)) return restart(player, span);
+    keepRate(player, span);
+    cover.hidden = true;
   }, CLIP_CHECK_INTERVAL_MS);
 }
 
@@ -97,6 +104,7 @@ export function youTubeClip(videoId: string, span: ClipWindow): HTMLElement {
 
 export function youTubeClipOnDemand(videoId: string, span: ClipWindow, label: string): HTMLElement {
   const container = element('div', { class: 'youtube-clip-on-demand' });
-  container.append(button(label, 'button', () => container.replaceChildren(youTubeClip(videoId, span))));
+  const play = button([element('span', { 'aria-hidden': 'true' }, ['▶ ']), label], 'button', () => container.replaceChildren(youTubeClip(videoId, span)));
+  container.append(play);
   return container;
 }

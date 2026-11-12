@@ -108,6 +108,7 @@ export const TEXT = {
     unknownSource: 'Fonte não informada',
     variation: (position: number, total: number) => `Forma ${position} de ${total}`,
     playVideo: (word: string) => `Ver o sinal de ${word}`,
+    playLetter: (letter: string) => `Ver o sinal da letra ${letter}`,
   },
   learn: {
     title: 'Aprender os sinais',
