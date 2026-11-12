@@ -4,7 +4,9 @@ import { MAXIMUM_STARS } from '../../../../domain/recognition/sign-evaluator.ser
 import { button, element, replaceChildren } from '../shared/dom.util';
 import { openMojiImage } from '../shared/openmoji.view';
 import { TEXT } from '../shared/pt-br-text.data';
+import type { SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
 import { scienceCard } from '../shared/science-card.view';
+import { feedbackList } from '../shared/sign-feedback.view';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
 import { signHints, sourceCredit } from '../shared/sign-hints.view';
 import { youTubeFrame } from '../shared/youtube-player.view';
@@ -19,6 +21,8 @@ export type SignChallengeViewHandlers = {
 };
 
 export type FinishedAction = { label: string; run(): void };
+
+const REVEAL_FEEDBACK_LIMIT = 2;
 
 const PLAYER_COUNT_OPTIONS = Array.from({ length: MAXIMUM_PLAYERS }, (_, i) => i + 1);
 
@@ -91,7 +95,13 @@ export class SignChallengeView {
     ]);
   }
 
-  showReveal(challenge: SignChallenge, term: GlossaryTerm, variationIndex: number, canControl = true): void {
+  showReveal(
+    challenge: SignChallenge,
+    term: GlossaryTerm,
+    variationIndex: number,
+    canControl = true,
+    feedback: readonly (readonly SignFeedback[])[] = [],
+  ): void {
     const variation = term.variations[variationIndex] ?? term.variations[0]!;
     const isLastCard = challenge.cardIndex + 1 >= challenge.deck.length;
     replaceChildren(this.content, [
@@ -101,7 +111,7 @@ export class SignChallengeView {
         element('div', { class: 'reveal-sign' }, [scienceCard(term), youTubeFrame(variation.youTubeId, TEXT.hints.playVideo(term.word))]),
         signHints(variation),
         sourceCredit(variation),
-        element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index, canControl))),
+        element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index, canControl, feedback[index] ?? []))),
         canControl
           ? button(isLastCard ? TEXT.challenge.seeResults : TEXT.challenge.nextCard, 'button is-primary is-large', () => this.handlers.nextCard())
           : this.waitingNote(TEXT.online.waitingHostNext),
@@ -155,7 +165,13 @@ export class SignChallengeView {
     );
   }
 
-  private resultRow(challenge: SignChallenge, player: ChallengePlayer, index: number, canControl: boolean): HTMLLIElement {
+  private resultRow(
+    challenge: SignChallenge,
+    player: ChallengePlayer,
+    index: number,
+    canControl: boolean,
+    feedback: readonly SignFeedback[],
+  ): HTMLLIElement {
     const outcome = challenge.outcomes[index]!;
     return element('li', { class: `result-row player-${index} ${outcome.correct ? 'is-correct' : 'is-wrong'}` }, [
       element('span', { class: 'result-name' }, [player.name]),
@@ -167,6 +183,7 @@ export class SignChallengeView {
         button(TEXT.challenge.fixResult, 'button is-quiet result-fix', () => this.handlers.toggleCorrect(index), {
           'aria-pressed': String(outcome.refereeAdjusted),
         }),
+      !outcome.correct && feedback.length > 0 && element('div', { class: 'result-feedback' }, [feedbackList(feedback, REVEAL_FEEDBACK_LIMIT)]),
     ]);
   }
 }

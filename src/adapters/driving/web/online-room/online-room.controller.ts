@@ -2,7 +2,10 @@ import type { CameraPreview } from '../../../../application/ports/camera-preview
 import type { GameSettingsService } from '../../../../application/services/game-settings.service';
 import type { OnlineRoomService, OnlineRoomSnapshot } from '../../../../application/services/online-room.service';
 import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
+import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import type { OnlineMatch } from '../../../../domain/online/online-match.model';
+import { profileFor } from '../../../../domain/recognition/recognition-profile.model';
+import { explainSign, type SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
 import { absoluteUrlTo, currentQuery } from '../shared/app.router';
 import { matchLevel, settingsSummary } from '../decks/settings-summary.view';
 import { CameraPanelController } from '../shared/camera-panel.controller';
@@ -114,6 +117,14 @@ export class OnlineRoomController implements Screen {
     this.renderGame(snapshot, match, match.challenge);
   }
 
+  private ownFeedback(snapshot: OnlineRoomSnapshot, match: OnlineMatch, term: GlossaryTerm): SignFeedback[][] {
+    const ownIndex = match.players.findIndex((player) => player.id === snapshot.selfId);
+    if (ownIndex < 0 || !snapshot.lastEvaluation) return [];
+    const feedback: SignFeedback[][] = match.players.map(() => []);
+    feedback[ownIndex] = explainSign(snapshot.lastEvaluation, term, profileFor(match.difficulty));
+    return feedback;
+  }
+
   private renderGame(snapshot: OnlineRoomSnapshot, match: OnlineMatch, challenge: SignChallenge): void {
     const isHost = snapshot.role === 'host';
     const term = this.room.currentTerm();
@@ -121,7 +132,9 @@ export class OnlineRoomController implements Screen {
     if (challenge.phase === 'waitingCard') return this.game.showWaiting(challenge, isHost);
     if (challenge.phase === 'finished') return this.game.showFinished(challenge, winners(challenge), isHost);
     if (!term) return;
-    if (challenge.phase === 'revealing') return this.game.showReveal(challenge, term, snapshot.lastEvaluation?.variationIndex ?? 0, isHost);
+    if (challenge.phase === 'revealing') {
+      return this.game.showReveal(challenge, term, snapshot.lastEvaluation?.variationIndex ?? 0, isHost, this.ownFeedback(snapshot, match, term));
+    }
     if (snapshot.hasSignedThisRound) return this.game.showWaitingForOthers(challenge, term);
     void this.signRound(match.round, challenge);
   }

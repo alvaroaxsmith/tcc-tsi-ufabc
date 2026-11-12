@@ -4,6 +4,8 @@ import type { PlayedRound, SignChallengeService } from '../../../../application/
 import { DEFAULT_DECK_SIZE, winners, type SignChallenge } from '../../../../domain/challenge/sign-challenge.model';
 import type { SignEvaluation } from '../../../../domain/recognition/sign-evaluator.service';
 import { settingsSummary } from '../decks/settings-summary.view';
+import { NORMAL_PROFILE, type RecognitionProfile } from '../../../../domain/recognition/recognition-profile.model';
+import { explainSign, type SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { Screen } from '../shared/screen.model';
@@ -30,6 +32,7 @@ export class SignChallengeController implements Screen {
   private readonly view: SignChallengeView;
   private playerCount = DEFAULT_PLAYER_COUNT;
   private variationIndex = 0;
+  private roundFeedback: SignFeedback[][] = [];
   private matchIndex = 0;
   private isMounted = false;
 
@@ -72,6 +75,10 @@ export class SignChallengeController implements Screen {
     this.playerCount = count;
     this.camera.setPlayerCount(count);
     this.view.showSetup(count, !this.series, this.summary());
+  }
+
+  private profile(): RecognitionProfile {
+    return this.settings?.profile() ?? NORMAL_PROFILE;
   }
 
   private summary(): HTMLElement | undefined {
@@ -122,6 +129,7 @@ export class SignChallengeController implements Screen {
     this.camera.disconnect();
     if (!round) this.view.message.show(TEXT.camera.unavailable, 'error');
     this.variationIndex = round ? revealedVariation(round.evaluations) : 0;
+    this.roundFeedback = round && !this.series ? round.evaluations.map((evaluation) => explainSign(evaluation, term, this.profile())) : [];
     this.showReveal(round?.challenge ?? this.game.scoreWithoutCamera());
   }
 
@@ -136,7 +144,7 @@ export class SignChallengeController implements Screen {
 
   private showReveal(challenge = this.game.challenge): void {
     const term = this.game.currentTerm();
-    if (term) this.view.showReveal(challenge, term, this.variationIndex);
+    if (term) this.view.showReveal(challenge, term, this.variationIndex, true, this.roundFeedback);
   }
 
   private toggleCorrect(playerIndex: number): void {
