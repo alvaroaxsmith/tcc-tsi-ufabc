@@ -1,0 +1,51 @@
+# 13. Enquadramento da câmera, Laboratório ao vivo e retorno específico
+
+**Situação:** aceita, em 11/11/2026. Ainda não implementada.
+
+## Contexto
+
+O pesquisador da UFABC usou a tela "Laboratório" e apontou três dificuldades:
+
+- O resultado aparece embaixo da câmera, e a pessoa precisa rolar a página a todo momento.
+- A avaliação só acontece depois de uma gravação de tempo fixo, quando seria melhor ajustar o sinal vendo o resultado ao mesmo tempo.
+- O retorno não diz em que ponto o sinal está errado. Essa foi a principal dificuldade dele.
+
+Ele também sugeriu pedir ao usuário uma distância e um enquadramento na câmera.
+
+## Decisão
+
+**Enquadramento**, em todas as telas com câmera, inclusive a pesquisa:
+
+- Uma silhueta tracejada de cabeça e ombros sobre a imagem mostra a posição ideal, com a área onde as mãos devem ficar. No "Jogar aqui", há uma silhueta para cada jogador.
+- Na primeira vez que a câmera abre, o jogo mostra dicas: fundo liso e neutro, luz de frente, roupa lisa de cor diferente da pele, celular apoiado na altura do peito, a cerca de 1 metro.
+- Avisos ao vivo, calculados pelo tamanho e pela posição do rosto e das mãos: "chegue mais perto", "afaste-se", "centralize o rosto" e "mostre as duas mãos".
+
+**Laboratório em dois modos:**
+
+| Modo | Como funciona |
+| --- | --- |
+| Praticar (padrão) | A pessoa escolhe o sinal, e a câmera analisa continuamente os últimos 3 segundos. Configuração de mão, local e movimento acendem quando aparecem, com o retorno específico mudando ao vivo. Quando os três acendem, aparece "Acertou!". O resultado fica ao lado da câmera, sem rolar a página. |
+| Registrar tentativa | Um botão grava 5 segundos e mostra o resultado nos níveis Fácil e Normal ([decisão 12](0012-baralhos-e-niveis.md)), lado a lado. É o que serve para medir a acurácia com avaliadores. |
+
+No modo praticar, a detecção de mãos fica ligada o tempo todo, mas só enquanto o Laboratório está aberto e visível. Isso gasta mais bateria do que hoje.
+
+**Retorno específico.** O jogo diz o que errou em cada parâmetro, por exemplo:
+
+- "Anelar deveria estar fechado" ou "polegar deveria tocar os dedos";
+- "Mão abaixo do queixo. Esperado: cabeça";
+- "Movimento detectado: reto. Esperado: circular".
+
+Os dados já existem nas regras de reconhecimento. O retorno aparece no Laboratório e na revelação do Desafio, mas **nunca no modo pesquisa**, para não mudar a intervenção do estudo.
+
+## Alternativas consideradas
+
+| Alternativa | Por que não foi escolhida |
+| --- | --- |
+| Laboratório só ao vivo | Perde a tentativa registrada, necessária para medir a acurácia. |
+| Avaliação ao vivo também no Desafio | O Desafio é um jogo por rodadas, e a janela de tempo faz parte dele. |
+| Retorno específico também na pesquisa | Mudaria o que o participante recebe no meio da coleta. |
+
+## Consequências
+
+- O Laboratório vira a ferramenta de prática e de medição da acurácia.
+- O retorno específico depende de regras explicáveis, o que reforça a escolha da [decisão 2](0002-reconhecimento-por-parametros.md) por regras em vez de um classificador.

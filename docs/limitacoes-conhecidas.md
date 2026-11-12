@@ -8,7 +8,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Configurações de mão parecidas.** As configurações 1, 2, 3 e 11 diferem só pelo polegar. A 45 e a 49 são iguais para a câmera, assim como a 17 e a 54 e a 9 e a 73. O jogo as trata como equivalentes.
 - **Catálogo restrito ao deck.** Só as 17 configurações de mão usadas pelos 10 termos têm regras. Um termo novo pode exigir novas regras.
 - **Mais rígido que antes.** Desde a decisão 5, o jogo exige 450 ms de mão mantida, duas mãos nos sinais de duas mãos e rosto visível para o local. Crianças podem ter sinais certos recusados até a calibração com pessoas reais. O juiz corrige esses casos.
-- **Orientação da palma não conferida.** Sinais que diferem só pela direção da palma contam como iguais. Resolver exige anotar a orientação de cada variação.
+- **Orientação da palma não conferida.** Sinais que diferem só pela direção da palma contam como iguais. Resolver exige anotar a orientação de cada variação. A [decisão 14](decisoes/0014-alfabeto-e-orientacao-da-palma.md) passa a conferir a orientação nas letras do alfabeto, mas não nos termos de ciências, porque o glossário não a informa.
 - **Espaço neutro e tronco se confundem.** Uma câmera comum não mede profundidade, então uma mão na frente do peito e uma mão encostada no peito parecem iguais. Ambas valem como as duas locações.
 - **Local sem rosto.** Se o rosto não aparece, o local não vale estrela, exceto "mãos" com as duas mãos juntas.
 - **Locações "braços" e "pernas".** "Braços" é aceita quando as duas mãos ficam próximas. "Pernas" fica fora do enquadramento e não é conferida.
@@ -28,7 +28,7 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 ## Conteúdo e dados
 
 - **Vocabulário técnico.** O glossário não tem termos básicos como água, sol e chuva. O deck usa termos de biologia e física.
-- **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". A autorização da autora para usar os vídeos e os dados foi pedida em 30/10/2026 e ainda não foi respondida. O projeto segue supondo que ela aceita.
+- **Direitos dos vídeos.** O glossário declara "Todos os direitos reservados". O autor do TCC informou em 11/11/2026 que tem a autorização da autora para usar os vídeos e os dados.
 - **Site público.** O jogo publicado na Cloudflare fica acessível a quem tiver o endereço, com os dados do glossário dentro dele, mesmo com o repositório privado.
 - **Dependência do YouTube.** A revelação precisa de internet e de que os vídeos continuem públicos e com incorporação permitida.
 - **Sem API oficial.** O glossário não oferece uma API pública. O retrato do deck foi copiado em 15/10/2026 dos endereços internos do site, que podem mudar sem aviso. Se o glossário mudar, é preciso rodar `npm run glossary` de novo, ajustar o script se os endereços tiverem mudado e revisar o catálogo de mãos.

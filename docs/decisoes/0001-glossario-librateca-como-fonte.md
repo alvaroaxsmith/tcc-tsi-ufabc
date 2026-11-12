@@ -45,5 +45,5 @@ Na prática, os dados foram **coletados do site de forma automatizada**, e não 
 ## Consequências
 
 - O vocabulário básico de ciências para crianças, como água, sol e chuva, não existe no glossário. O deck usa termos um pouco mais técnicos.
-- O site declara "Todos os direitos reservados". O uso atual se limita a exibir os vídeos pelo YouTube e a copiar dados descritivos dos sinais, com crédito. **A autorização formal da autora do glossário foi pedida em 30/10/2026**, inclusive para a coleta automatizada dos dados e o uso no estudo da [decisão 11](0011-pesquisa-em-uma-visita.md). Enquanto a resposta não chega, o projeto segue supondo que ela aceita. Se ela recusar algum uso, esse conteúdo sai do jogo.
+- O site declara "Todos os direitos reservados". O uso atual se limita a exibir os vídeos pelo YouTube e a copiar dados descritivos dos sinais, com crédito. **A autorização da autora do glossário foi pedida em 30/10/2026**, inclusive para a coleta automatizada dos dados e o uso no estudo da [decisão 11](0011-pesquisa-em-uma-visita.md). Em 11/11/2026, o autor do TCC informou que a autorização foi concedida.
 - Alguns termos devolvem erro nos endereços internos do site, como "Ciclo da Água", "Oxigênio" e "Clima". Eles ficaram fora do deck.

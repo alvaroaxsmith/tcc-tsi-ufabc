@@ -15,3 +15,6 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 | 9 | [Plano de validação da aprendizagem e da usabilidade](0009-plano-de-validacao.md) | 22/10/2026 |
 | 10 | [Coleta de dados da pesquisa com um servidor próprio](0010-coleta-de-dados-da-pesquisa.md) | 22/10/2026 |
 | 11 | [Pesquisa em uma visita de 15 minutos](0011-pesquisa-em-uma-visita.md) | 30/10/2026 |
+| 12 | [Baralhos e níveis de dificuldade](0012-baralhos-e-niveis.md) | 11/11/2026 |
+| 13 | [Enquadramento da câmera, Laboratório ao vivo e retorno específico](0013-camera-e-laboratorio.md) | 11/11/2026 |
+| 14 | [Baralho do alfabeto e orientação da palma](0014-alfabeto-e-orientacao-da-palma.md) | 11/11/2026 |
