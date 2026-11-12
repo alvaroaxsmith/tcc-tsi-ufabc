@@ -54,7 +54,7 @@ const screens: ScreenFactories = {
       Math.random,
       gameSettings,
     ),
-  lab: () => new RecognitionLabController(new RecognitionLabService(signCapture), ALL_TERMS, signCapture, gameSettings),
+  lab: () => new RecognitionLabController(new RecognitionLabService(signCapture, () => performance.now()), ALL_TERMS, signCapture, gameSettings),
   research: () =>
     new ResearchController(
       new ResearchService(journeyStore, researchLog, signCapture, SCIENCE_DECK, Math.random, Date.now, () => crypto.randomUUID()),

@@ -4,6 +4,7 @@ import type { FaceBox } from '../../../domain/recognition/player-frame.model';
 import type {
   CaptureProgressListener,
   CapturedRound,
+  PlayerFrameListener,
   RoundCaptureRequest,
   SignCapture,
 } from '../../../application/ports/sign-capture.port';
@@ -25,6 +26,7 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
   private readonly stage = document.createElement('div');
   private readonly peopleListeners = new Set<PeopleInViewListener>();
   private readonly framingListeners = new Set<FramingListener>();
+  private readonly playerWatchers = new Set<PlayerFrameListener>();
   private recording: ActiveRecording | null = null;
   private peopleInView = 0;
   private lastProcessedAt = -Infinity;
@@ -64,6 +66,12 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
   onFraming(listener: FramingListener): () => void {
     this.framingListeners.add(listener);
     return () => this.framingListeners.delete(listener);
+  }
+
+  watchPlayer(listener: PlayerFrameListener): () => void {
+    this.playerWatchers.add(listener);
+    this.ensureRunning().catch((error: unknown) => console.error(error));
+    return () => this.playerWatchers.delete(listener);
   }
 
   async captureRound(request: RoundCaptureRequest, onProgress?: CaptureProgressListener): Promise<CapturedRound> {
@@ -117,11 +125,13 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
   private async processContinuously(): Promise<void> {
     while (this.isLooping) {
       const timestamp = await nextAnimationFrame();
-      const interval = this.recording ? CAPTURE_INTERVAL_MS : PREVIEW_INTERVAL_MS;
+      const isTracking = this.recording !== null || this.playerWatchers.size > 0;
+      const interval = isTracking ? CAPTURE_INTERVAL_MS : PREVIEW_INTERVAL_MS;
       const isWatched = this.stage.isConnected || this.recording !== null;
       if (!isWatched || !this.camera.isReady || timestamp - this.lastProcessedAt < interval) continue;
       this.lastProcessedAt = timestamp;
       if (this.recording) this.captureFrame(this.recording, timestamp);
+      else if (this.playerWatchers.size > 0) this.watchFrame(timestamp);
       else this.previewFrame(timestamp);
     }
   }
@@ -143,6 +153,17 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
     this.overlay.drawPlayers(frames, this.camera.video);
     this.updatePeopleInView(faces.length);
     this.reportFraming(faces, hands.length);
+  }
+
+  private watchFrame(timestamp: number): void {
+    const faces = this.vision.detectFaces(this.camera.video, timestamp);
+    const hands = this.vision.detectHands(this.camera.video, timestamp);
+    const frames = assignToPlayers(faces, hands, 1, this.camera.aspectRatio, timestamp);
+    this.overlay.drawPlayers(frames, this.camera.video);
+    this.updatePeopleInView(faces.length);
+    this.reportFraming(faces, hands.length);
+    const frame = frames[0];
+    if (frame) this.playerWatchers.forEach((listener) => listener(frame));
   }
 
   private reportFraming(faces: FaceBox[], handsInView: number | null): void {
