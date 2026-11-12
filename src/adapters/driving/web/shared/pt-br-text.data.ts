@@ -48,6 +48,24 @@ export const TEXT = {
     peopleInView: (count: number) => (count === 0 ? 'Ninguém na câmera' : plural(count, 'pessoa na câmera', 'pessoas na câmera')),
     getReady: 'Prepare-se',
     signNow: 'Faça o sinal!',
+    advice: {
+      noFace: 'Fique de frente para a câmera',
+      moveCloser: 'Chegue mais perto',
+      moveBack: 'Afaste-se um pouco',
+      centerFace: 'Centralize o rosto no contorno',
+      showHands: 'Mostre as mãos para a câmera',
+      good: '',
+    },
+    tips: {
+      title: 'Antes de começar',
+      items: [
+        'Fundo liso e sem enfeites',
+        'Luz de frente, sem janela atrás de você',
+        'Roupa lisa, de cor diferente da pele',
+        'Celular apoiado na altura do peito, a cerca de 1 metro',
+      ],
+      dismiss: 'Entendi',
+    },
   },
   hints: {
     hand: 'Mão',

@@ -1,8 +1,13 @@
+import type { FramingObservation } from '../../domain/recognition/framing.model';
+
 export type PeopleInViewListener = (peopleInView: number) => void;
+
+export type FramingListener = (observation: FramingObservation) => void;
 
 export interface CameraPreview {
   attach(container: HTMLElement): Promise<void>;
   detach(): void;
   shutdown(): void;
   onPeopleInView(listener: PeopleInViewListener): () => void;
+  onFraming(listener: FramingListener): () => void;
 }

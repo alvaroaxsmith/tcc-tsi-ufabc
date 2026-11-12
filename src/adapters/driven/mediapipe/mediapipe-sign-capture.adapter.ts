@@ -1,5 +1,6 @@
 import { assignToPlayers, type PlayerFrame } from '../../../domain/recognition/player-frame.model';
-import type { CameraPreview, PeopleInViewListener } from '../../../application/ports/camera-preview.port';
+import type { CameraPreview, FramingListener, PeopleInViewListener } from '../../../application/ports/camera-preview.port';
+import type { FaceBox } from '../../../domain/recognition/player-frame.model';
 import type {
   CaptureProgressListener,
   CapturedRound,
@@ -23,6 +24,7 @@ type ActiveRecording = { playerCount: number; players: PlayerFrame[][]; inferenc
 export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
   private readonly stage = document.createElement('div');
   private readonly peopleListeners = new Set<PeopleInViewListener>();
+  private readonly framingListeners = new Set<FramingListener>();
   private recording: ActiveRecording | null = null;
   private peopleInView = 0;
   private lastProcessedAt = -Infinity;
@@ -57,6 +59,11 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
     this.peopleListeners.add(listener);
     listener(this.peopleInView);
     return () => this.peopleListeners.delete(listener);
+  }
+
+  onFraming(listener: FramingListener): () => void {
+    this.framingListeners.add(listener);
+    return () => this.framingListeners.delete(listener);
   }
 
   async captureRound(request: RoundCaptureRequest, onProgress?: CaptureProgressListener): Promise<CapturedRound> {
@@ -123,6 +130,7 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
     const faces = this.vision.detectFaces(this.camera.video, timestamp);
     this.overlay.drawFaces(faces, this.camera.video);
     this.updatePeopleInView(faces.length);
+    this.reportFraming(faces, null);
   }
 
   private captureFrame(recording: ActiveRecording, timestamp: number): void {
@@ -134,6 +142,12 @@ export class MediaPipeSignCaptureAdapter implements SignCapture, CameraPreview {
     frames.forEach((frame, index) => recording.players[index]!.push(frame));
     this.overlay.drawPlayers(frames, this.camera.video);
     this.updatePeopleInView(faces.length);
+    this.reportFraming(faces, hands.length);
+  }
+
+  private reportFraming(faces: FaceBox[], handsInView: number | null): void {
+    const observation = { faces, aspectRatio: this.camera.aspectRatio, handsInView };
+    this.framingListeners.forEach((listener) => listener(observation));
   }
 
   private updatePeopleInView(count: number): void {

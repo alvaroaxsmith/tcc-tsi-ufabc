@@ -1,5 +1,7 @@
 import type { CaptureProgress } from '../../../../application/ports/sign-capture.port';
-import { element } from './dom.util';
+import type { FramingAdvice } from '../../../../domain/recognition/framing.model';
+import { button, element } from './dom.util';
+import { framingGuide } from './framing-guide.view';
 import { TEXT } from './pt-br-text.data';
 
 export class CameraPanelView {
@@ -10,9 +12,44 @@ export class CameraPanelView {
   private readonly countdown = element('div', { class: 'camera-countdown', 'aria-live': 'assertive', hidden: true });
   private readonly progressBar = element('div', { class: 'camera-progress-bar' });
   private readonly progress = element('div', { class: 'camera-progress', hidden: true }, [this.progressBar]);
+  private readonly guide = element('div', { class: 'framing-guide-layer', hidden: true });
+  private readonly advice = element('p', { class: 'framing-advice', role: 'status', hidden: true });
+  private readonly tips = element('div', { class: 'camera-tips', hidden: true });
 
   constructor() {
-    this.root = element('section', { class: 'camera-panel' }, [this.slot, this.status, this.peopleChip, this.countdown, this.progress]);
+    this.root = element('section', { class: 'camera-panel' }, [
+      this.slot,
+      this.guide,
+      this.status,
+      this.peopleChip,
+      this.advice,
+      this.countdown,
+      this.progress,
+      this.tips,
+    ]);
+    this.setPlayerCount(1);
+  }
+
+  setPlayerCount(count: number): void {
+    this.guide.replaceChildren(framingGuide(count));
+  }
+
+  showAdvice(advice: FramingAdvice): void {
+    const text = TEXT.camera.advice[advice];
+    this.advice.hidden = text === '';
+    this.advice.textContent = text;
+  }
+
+  showTips(dismiss: () => void): void {
+    this.tips.hidden = false;
+    this.tips.replaceChildren(
+      element('h3', {}, [TEXT.camera.tips.title]),
+      element('ul', {}, TEXT.camera.tips.items.map((item) => element('li', {}, [item]))),
+      button(TEXT.camera.tips.dismiss, 'button is-primary', () => {
+        this.tips.hidden = true;
+        dismiss();
+      }),
+    );
   }
 
   showLoading(): void {
@@ -21,9 +58,12 @@ export class CameraPanelView {
 
   showReady(): void {
     this.status.hidden = true;
+    this.guide.hidden = false;
   }
 
   showError(message: string): void {
+    this.guide.hidden = true;
+    this.advice.hidden = true;
     this.showStatus(message);
     this.root.classList.add('has-error');
   }

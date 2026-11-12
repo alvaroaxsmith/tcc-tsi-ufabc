@@ -63,12 +63,14 @@ export class SignChallengeController implements Screen {
   }
 
   private async showSetup(): Promise<void> {
+    this.camera.setPlayerCount(this.series ? 1 : this.playerCount);
     this.view.showSetup(this.playerCount, !this.series, this.summary());
     await this.camera.connect();
   }
 
   private choosePlayerCount(count: number): void {
     this.playerCount = count;
+    this.camera.setPlayerCount(count);
     this.view.showSetup(count, !this.series, this.summary());
   }
 

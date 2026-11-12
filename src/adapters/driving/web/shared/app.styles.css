@@ -1224,3 +1224,64 @@ h3 {
   margin: 0;
   color: var(--ink-soft);
 }
+
+.framing-guide-layer,
+.framing-guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.framing-guide .guide-line,
+.framing-guide .guide-hands {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+  vector-effect: non-scaling-stroke;
+}
+
+.framing-guide .guide-hands {
+  stroke: rgba(255, 214, 10, 0.8);
+}
+
+.framing-advice {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(36, 31, 69, 0.85);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.camera-tips {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: auto;
+}
+
+.camera-tips h3 {
+  margin: 0;
+}
+
+.camera-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.camera-tips[hidden] {
+  display: none;
+}

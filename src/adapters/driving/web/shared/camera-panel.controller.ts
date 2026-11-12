@@ -1,20 +1,47 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { CaptureProgressListener } from '../../../../application/ports/sign-capture.port';
+import { framingAdvice, INITIAL_STABILITY, stabilize, type AdviceStability } from '../../../../domain/recognition/framing.model';
 import { CameraPanelView } from './camera-panel.view';
 import { TEXT } from './pt-br-text.data';
 
+const TIPS_SEEN_KEY = 'science-signs.camera-tips-seen';
+
+function tipsWereSeen(): boolean {
+  try {
+    return localStorage.getItem(TIPS_SEEN_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function rememberTipsSeen(): void {
+  try {
+    localStorage.setItem(TIPS_SEEN_KEY, 'true');
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 export class CameraPanelController {
   readonly view = new CameraPanelView();
-  private stopListening: (() => void) | null = null;
+  private stopListening: (() => void)[] = [];
+  private playerCount = 1;
+  private stability: AdviceStability = INITIAL_STABILITY;
 
   constructor(private readonly preview: CameraPreview) {}
 
+  setPlayerCount(count: number): void {
+    this.playerCount = count;
+    this.view.setPlayerCount(count);
+  }
+
   async connect(): Promise<boolean> {
     this.view.showLoading();
-    this.stopListening ??= this.preview.onPeopleInView((count) => this.view.setPeopleInView(count));
+    if (this.stopListening.length === 0) this.listen();
     try {
       await this.preview.attach(this.view.slot);
       this.view.showReady();
+      if (!tipsWereSeen()) this.view.showTips(rememberTipsSeen);
       return true;
     } catch (error) {
       console.error(error);
@@ -32,13 +59,25 @@ export class CameraPanelController {
   }
 
   disconnect(): void {
-    this.stopListening?.();
-    this.stopListening = null;
+    this.stopListening.forEach((stop) => stop());
+    this.stopListening = [];
+    this.stability = INITIAL_STABILITY;
+    this.view.showAdvice('good');
     this.preview.detach();
   }
 
   release(): void {
     this.disconnect();
     this.preview.shutdown();
+  }
+
+  private listen(): void {
+    this.stopListening = [
+      this.preview.onPeopleInView((count) => this.view.setPeopleInView(count)),
+      this.preview.onFraming((observation) => {
+        this.stability = stabilize(this.stability, framingAdvice(observation, this.playerCount));
+        this.view.showAdvice(this.stability.shown);
+      }),
+    ];
   }
 }
