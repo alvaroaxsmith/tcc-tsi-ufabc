@@ -29,7 +29,7 @@ Ele também sugeriu pedir ao usuário uma distância e um enquadramento na câme
 | Centralize o rosto | O centro do rosto fica a mais de 18% da largura da imagem do lugar do jogador, ou fora da faixa de 12% a 50% da altura |
 | Mostre as mãos | Nenhuma mão aparece, só durante a gravação |
 
-O aviso só muda depois de se repetir 3 vezes seguidas, cerca de 0,75 s, para o texto não piscar. O aviso das mãos aparece só durante a gravação, porque a prévia da câmera detecta só rostos para economizar bateria ([decisão 4](0004-economia-de-processamento.md)). Ele pede "as mãos", e não "as duas mãos", porque há sinais feitos com uma mão só.
+O aviso só muda depois de se manter igual por 0,75 s, para o texto não piscar. Um rosto só conta se estiver entre os maiores, um por jogador, para que alguém ao fundo não gere aviso. As dicas aparecem uma vez por sessão, só quando a câmera abre fora de uma rodada, e somem ao começar a gravação. O aviso das mãos aparece só durante a gravação, porque a prévia da câmera detecta só rostos para economizar bateria ([decisão 4](0004-economia-de-processamento.md)). Ele pede "as mãos", e não "as duas mãos", porque há sinais feitos com uma mão só.
 
 **Laboratório em dois modos:**
 

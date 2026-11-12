@@ -6,7 +6,10 @@ import { TEXT } from './pt-br-text.data';
 
 const TIPS_SEEN_KEY = 'science-signs.camera-tips-seen';
 
+let tipsShownThisSession = false;
+
 function tipsWereSeen(): boolean {
+  if (tipsShownThisSession) return true;
   try {
     return localStorage.getItem(TIPS_SEEN_KEY) === 'true';
   } catch {
@@ -35,13 +38,13 @@ export class CameraPanelController {
     this.view.setPlayerCount(count);
   }
 
-  async connect(): Promise<boolean> {
+  async connect({ offerTips = true } = {}): Promise<boolean> {
     this.view.showLoading();
     if (this.stopListening.length === 0) this.listen();
     try {
       await this.preview.attach(this.view.slot);
       this.view.showReady();
-      if (!tipsWereSeen()) this.view.showTips(rememberTipsSeen);
+      if (offerTips && !tipsWereSeen()) this.offerTips();
       return true;
     } catch (error) {
       console.error(error);
@@ -63,6 +66,7 @@ export class CameraPanelController {
     this.stopListening = [];
     this.stability = INITIAL_STABILITY;
     this.view.showAdvice('good');
+    this.view.hideTips();
     this.preview.detach();
   }
 
@@ -71,11 +75,16 @@ export class CameraPanelController {
     this.preview.shutdown();
   }
 
+  private offerTips(): void {
+    tipsShownThisSession = true;
+    this.view.showTips(rememberTipsSeen);
+  }
+
   private listen(): void {
     this.stopListening = [
       this.preview.onPeopleInView((count) => this.view.setPeopleInView(count)),
       this.preview.onFraming((observation) => {
-        this.stability = stabilize(this.stability, framingAdvice(observation, this.playerCount));
+        this.stability = stabilize(this.stability, framingAdvice(observation, this.playerCount), performance.now());
         this.view.showAdvice(this.stability.shown);
       }),
     ];

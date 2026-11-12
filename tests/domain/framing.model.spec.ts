@@ -57,25 +57,35 @@ describe('framingAdvice', () => {
     expect(framingAdvice(preview([faceAt(0.25)]), 2)).toBe('good');
   });
 
+  it('ignores small faces of people who are not playing', () => {
+    expect(framingAdvice(preview([faceAt(0.5), faceAt(0.9, 0.3, 0.05)]), 1)).toBe('good');
+  });
+
   it('puts the most urgent advice first', () => {
     expect(framingAdvice(preview([faceAt(0.25, 0.3, 0.06), faceAt(0.75, 0.35, 0.4)]), 2)).toBe('moveBack');
   });
 });
 
 describe('stabilize', () => {
-  it('changes the advice only after three equal readings', () => {
-    let state = stabilize(INITIAL_STABILITY, 'moveCloser');
-    state = stabilize(state, 'moveCloser');
+  it('changes the advice only after it holds for 750 ms', () => {
+    let state = stabilize(INITIAL_STABILITY, 'moveCloser', 0);
+    state = stabilize(state, 'moveCloser', 500);
     expect(state.shown).toBe('good');
-    state = stabilize(state, 'moveCloser');
+    state = stabilize(state, 'moveCloser', 750);
     expect(state.shown).toBe('moveCloser');
   });
 
-  it('starts counting again when the reading changes', () => {
-    let state = stabilize(INITIAL_STABILITY, 'moveCloser');
-    state = stabilize(state, 'moveCloser');
-    state = stabilize(state, 'moveBack');
-    state = stabilize(state, 'moveCloser');
+  it('does not change on fast readings that last less than 750 ms', () => {
+    let state = INITIAL_STABILITY;
+    for (let time = 0; time <= 264; time += 66) state = stabilize(state, 'showHands', time);
+    expect(state.shown).toBe('good');
+  });
+
+  it('starts timing again when the reading changes', () => {
+    let state = stabilize(INITIAL_STABILITY, 'moveCloser', 0);
+    state = stabilize(state, 'moveBack', 600);
+    state = stabilize(state, 'moveCloser', 700);
+    state = stabilize(state, 'moveCloser', 1200);
     expect(state.shown).toBe('good');
   });
 });

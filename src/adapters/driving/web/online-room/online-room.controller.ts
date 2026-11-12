@@ -133,7 +133,7 @@ export class OnlineRoomController implements Screen {
     this.game.message.hide();
     this.game.showSigning(challenge, term);
     try {
-      const cameraReady = await this.camera.connect();
+      const cameraReady = await this.camera.connect({ offerTips: false });
       await wait(CARD_FLIP_MS);
       if (cameraReady && this.room.snapshot.match?.round === round) {
         await this.camera.runCapture((onProgress) => this.room.signCurrentCard(onProgress));

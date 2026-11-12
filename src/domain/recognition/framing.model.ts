@@ -4,7 +4,7 @@ export type FramingAdvice = 'noFace' | 'moveCloser' | 'moveBack' | 'centerFace' 
 
 export type FramingObservation = { faces: FaceBox[]; aspectRatio: number; handsInView: number | null };
 
-export type AdviceStability = { shown: FramingAdvice; candidate: FramingAdvice; repeats: number };
+export type AdviceStability = { shown: FramingAdvice; candidate: FramingAdvice; sinceMs: number };
 
 const ADVICE_PRIORITY: readonly FramingAdvice[] = ['noFace', 'moveBack', 'moveCloser', 'centerFace', 'showHands', 'good'];
 const MINIMUM_FACE_HEIGHT = 0.09;
@@ -12,9 +12,9 @@ const MAXIMUM_FACE_HEIGHT = 0.32;
 const MAXIMUM_SLOT_OFFSET = 0.18;
 const HIGHEST_FACE_CENTER = 0.12;
 const LOWEST_FACE_CENTER = 0.5;
-const REPEATS_TO_CHANGE = 3;
+const STABLE_FOR_MS = 750;
 
-export const INITIAL_STABILITY: AdviceStability = { shown: 'good', candidate: 'good', repeats: 0 };
+export const INITIAL_STABILITY: AdviceStability = { shown: 'good', candidate: 'good', sinceMs: 0 };
 
 export const slotCentersX = (playerCount: number): number[] =>
   Array.from({ length: playerCount }, (_, index) => (index + 0.5) / playerCount);
@@ -37,11 +37,12 @@ const mostUrgent = (advices: readonly FramingAdvice[]): FramingAdvice =>
 export function framingAdvice({ faces, aspectRatio, handsInView }: FramingObservation, playerCount: number): FramingAdvice {
   if (faces.length === 0) return 'noFace';
   const slots = slotCentersX(playerCount);
+  const players = [...faces].sort((a, b) => b.width - a.width).slice(0, playerCount);
   const handsAdvice: FramingAdvice = handsInView === 0 ? 'showHands' : 'good';
-  return mostUrgent([...faces.map((face) => adviceForFace(face, aspectRatio, slots)), handsAdvice]);
+  return mostUrgent([...players.map((face) => adviceForFace(face, aspectRatio, slots)), handsAdvice]);
 }
 
-export function stabilize(state: AdviceStability, next: FramingAdvice): AdviceStability {
-  const repeats = next === state.candidate ? state.repeats + 1 : 1;
-  return { shown: repeats >= REPEATS_TO_CHANGE ? next : state.shown, candidate: next, repeats };
+export function stabilize(state: AdviceStability, next: FramingAdvice, nowMs: number): AdviceStability {
+  if (next !== state.candidate) return { ...state, candidate: next, sinceMs: nowMs };
+  return nowMs - state.sinceMs >= STABLE_FOR_MS ? { ...state, shown: next } : state;
 }

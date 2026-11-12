@@ -62,6 +62,7 @@ export class CameraPanelView {
   }
 
   showError(message: string): void {
+    this.hideTips();
     this.guide.hidden = true;
     this.advice.hidden = true;
     this.showStatus(message);
@@ -73,7 +74,12 @@ export class CameraPanelView {
     this.peopleChip.classList.toggle('is-empty', count === 0);
   }
 
+  hideTips(): void {
+    this.tips.hidden = true;
+  }
+
   showProgress(progress: CaptureProgress): void {
+    this.hideTips();
     this.root.classList.add('is-capturing');
     this.countdown.hidden = false;
     if (progress.stage === 'countdown') {

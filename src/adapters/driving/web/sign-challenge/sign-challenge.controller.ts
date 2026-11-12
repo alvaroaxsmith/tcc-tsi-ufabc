@@ -115,7 +115,7 @@ export class SignChallengeController implements Screen {
     if (!term) return;
     this.view.message.hide();
     this.view.showSigning(challenge, term);
-    const cameraReady = await this.camera.connect();
+    const cameraReady = await this.camera.connect({ offerTips: false });
     await wait(CARD_FLIP_MS);
     if (!this.isMounted) return;
     const round = cameraReady ? await this.captureRound() : null;
