@@ -14,6 +14,12 @@ describe('parseRoomMessage', () => {
     expect(parseRoomMessage({ type: 'refused', reason: 'full' })).toEqual({ type: 'refused', reason: 'full' });
   });
 
+  it('rejects a state without a valid difficulty', () => {
+    const { difficulty: _, ...withoutDifficulty } = createMatch('h', 'Ana');
+    expect(parseRoomMessage({ type: 'state', match: withoutDifficulty })).toBeNull();
+    expect(parseRoomMessage({ type: 'state', match: { ...createMatch('h', 'Ana'), difficulty: 'hard' } })).toBeNull();
+  });
+
   it('rejects scores that a cheating peer could invent', () => {
     expect(parseRoomMessage({ type: 'score', round: 1, score: { stars: 99, correct: true } })).toBeNull();
     expect(parseRoomMessage({ type: 'score', round: 1, score: { stars: 1.5, correct: true } })).toBeNull();

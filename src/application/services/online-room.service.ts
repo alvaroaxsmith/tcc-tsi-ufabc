@@ -20,6 +20,7 @@ import {
 } from '../../domain/online/online-match.model';
 import { generateRoomCode, normalizeRoomCode } from '../../domain/online/room-code.model';
 import { parseRoomMessage, type RoomMessage } from '../../domain/online/room-message.model';
+import { profileFor, type Difficulty } from '../../domain/recognition/recognition-profile.model';
 import { evaluateSign, type SignEvaluation } from '../../domain/recognition/sign-evaluator.service';
 import type { Haptics } from '../ports/haptics.port';
 import type { RoomConnection, RoomTransport } from '../ports/room-transport.port';
@@ -122,8 +123,8 @@ export class OnlineRoomService {
     return slug ? (findTerm(this.terms, slug) ?? null) : null;
   }
 
-  startGame(deckSize: number): void {
-    this.updateAsHost((match) => startMatch(match, this.terms.map((term) => term.slug), deckSize, this.random));
+  startGame(deckSize: number, cardSlugs: readonly string[], difficulty: Difficulty): void {
+    this.updateAsHost((match) => startMatch(match, cardSlugs, deckSize, difficulty, this.random));
   }
 
   revealNextCard(): void {
@@ -141,7 +142,7 @@ export class OnlineRoomService {
       { playerCount: SOLO, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: SIGNING_WINDOW_MS },
       onProgress,
     );
-    const evaluation = evaluateSign(captured.players[0] ?? [], term);
+    const evaluation = evaluateSign(captured.players[0] ?? [], term, profileFor(match.difficulty));
     this.lastEvaluation = evaluation;
     if (evaluation.correct) this.haptics.celebrate();
     else this.haptics.warn();

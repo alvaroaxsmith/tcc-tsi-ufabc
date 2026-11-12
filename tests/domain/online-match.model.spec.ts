@@ -22,7 +22,7 @@ const SLUGS = ['a', 'b', 'c', 'd'];
 const hit = { stars: 3, correct: true };
 
 const lobby = (): OnlineMatch => joinMatch(createMatch('host', 'Ana'), 'guest', 'Bia');
-const signing = (): OnlineMatch => revealNextCard(startMatch(lobby(), SLUGS, 2, seededRandom(1)));
+const signing = (): OnlineMatch => revealNextCard(startMatch(lobby(), SLUGS, 2, 'normal', seededRandom(1)));
 
 describe('lobby', () => {
   it('starts with the host as the first player', () => {
@@ -41,7 +41,7 @@ describe('lobby', () => {
   });
 
   it('refuses new guests after the game started', () => {
-    expect(joinRefusal(startMatch(lobby(), SLUGS, 2, seededRandom(1)), 'late')).toBe('alreadyStarted');
+    expect(joinRefusal(startMatch(lobby(), SLUGS, 2, 'normal', seededRandom(1)), 'late')).toBe('alreadyStarted');
   });
 
   it('removes a guest who leaves the lobby', () => {
@@ -67,7 +67,7 @@ describe('sanitizeNickname', () => {
 
 describe('rounds', () => {
   it('uses every player in the challenge', () => {
-    expect(startMatch(lobby(), SLUGS, 2, seededRandom(1)).challenge?.players.map((p) => p.name)).toEqual(['Ana', 'Bia']);
+    expect(startMatch(lobby(), SLUGS, 2, 'normal', seededRandom(1)).challenge?.players.map((p) => p.name)).toEqual(['Ana', 'Bia']);
   });
 
   it('numbers each revealed card as a new round', () => {
@@ -110,5 +110,11 @@ describe('rounds', () => {
     const match = backToLobby(leaveMatch(signing(), 'guest'));
     expect(match.challenge).toBeNull();
     expect(match.players.map((p) => p.id)).toEqual(['host']);
+  });
+
+  it('starts the match with the host\'s cards and difficulty', () => {
+    const match = startMatch(lobby(), SLUGS, 2, 'easy', seededRandom(1));
+    expect(match.difficulty).toBe('easy');
+    expect(match.challenge!.deck.every((slug) => SLUGS.includes(slug))).toBe(true);
   });
 });

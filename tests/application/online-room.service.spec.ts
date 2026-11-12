@@ -9,9 +9,9 @@ import { SchedulerFake } from '../support/scheduler.fake';
 import { seededRandom } from '../support/seeded-random.util';
 import { SignCaptureFake } from '../support/sign-capture.fake';
 import { handFor } from '../support/synthetic-hand.fixture';
-import { HAND_SIZE, circlePath, recordFrames } from '../support/synthetic-sign.fixture';
+import { HAND_SIZE, briefVertebrateHold, circlePath, recordFrames } from '../support/synthetic-sign.fixture';
 
-const SOLAR_SYSTEM = SCIENCE_DECK.filter((term) => term.slug === 'sistema-solar');
+const TERMS = SCIENCE_DECK.filter((term) => term.slug === 'sistema-solar' || term.slug === 'vertebrado');
 
 const solarSystemSign = () =>
   recordFrames((progress) => [
@@ -28,7 +28,7 @@ describe('OnlineRoomService', () => {
   const device = (peerId: string): Device => {
     const capture = new SignCaptureFake();
     const scheduler = new SchedulerFake();
-    const service = new OnlineRoomService(hub.transportFor(peerId), capture, new HapticsFake(), SOLAR_SYSTEM, seededRandom(seed++), scheduler);
+    const service = new OnlineRoomService(hub.transportFor(peerId), capture, new HapticsFake(), TERMS, seededRandom(seed++), scheduler);
     return { service, capture, scheduler };
   };
 
@@ -41,7 +41,7 @@ describe('OnlineRoomService', () => {
   };
 
   const startRound = (host: Device) => {
-    host.service.startGame(6);
+    host.service.startGame(6, ['sistema-solar'], 'normal');
     host.service.revealNextCard();
   };
 
@@ -80,7 +80,7 @@ describe('OnlineRoomService', () => {
 
     it('refuses guests after the game started', () => {
       const { host, code } = hostAndGuest();
-      host.service.startGame(6);
+      host.service.startGame(6, ['sistema-solar'], 'normal');
       const late = device('late');
       late.service.joinRoom(code, 'Caio');
       expect(late.service.snapshot).toMatchObject({ status: 'refused', refusal: 'alreadyStarted' });
@@ -109,6 +109,15 @@ describe('OnlineRoomService', () => {
   });
 
   describe('rounds', () => {
+    it('lets a guest score with the host\'s difficulty', async () => {
+      const { host, guest } = hostAndGuest();
+      host.service.startGame(1, ['vertebrado'], 'easy');
+      host.service.revealNextCard();
+      guest.capture.willCapture([briefVertebrateHold()]);
+      const evaluation = await guest.service.signCurrentCard();
+      expect(evaluation?.handshape).toBe(true);
+    });
+
     it('reveals the same card on every phone', () => {
       const { host, guest } = hostAndGuest();
       startRound(host);

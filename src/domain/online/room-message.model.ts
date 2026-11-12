@@ -1,3 +1,4 @@
+import { DIFFICULTIES, type Difficulty } from '../recognition/recognition-profile.model';
 import { MAXIMUM_STARS } from '../recognition/sign-evaluator.service';
 import type { RoundScore } from '../challenge/sign-challenge.model';
 import type { JoinRefusal, OnlineMatch } from './online-match.model';
@@ -18,7 +19,11 @@ const isScore = (value: unknown): value is RoundScore =>
   typeof value.correct === 'boolean';
 
 const isMatch = (value: unknown): value is OnlineMatch =>
-  isObject(value) && typeof value.hostId === 'string' && Array.isArray(value.players) && typeof value.round === 'number';
+  isObject(value) &&
+  typeof value.hostId === 'string' &&
+  Array.isArray(value.players) &&
+  typeof value.round === 'number' &&
+  DIFFICULTIES.includes(value.difficulty as Difficulty);
 
 export function parseRoomMessage(value: unknown): RoomMessage | null {
   if (!isObject(value)) return null;
