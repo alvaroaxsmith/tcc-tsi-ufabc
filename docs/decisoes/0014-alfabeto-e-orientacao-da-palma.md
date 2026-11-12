@@ -49,7 +49,7 @@ Assim, as 3 estrelas e a regra de acerto continuam as mesmas dos outros baralhos
 
 Na implementação, os dois vídeos foram vistos quadro a quadro. O vídeo do e-book (`wlHuUHSsYkE`) não mostra as letras uma a uma: é uma pessoa explicando o alfabeto manual em Libras, em sinalização contínua, sem trecho que dê para recortar como uma letra. Só o vídeo "Alfabeto em Libras" (`mejVfgdIN0M`) mostra de A a Z em sequência, com fundo liso e a mão bem visível.
 
-Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a velocidade, de cerca de 0,8 s por letra, o trecho de cada letra toca em câmera lenta, na metade da velocidade, pelo próprio player do YouTube. O vídeo não tem a letra Ç, então o baralho tem 26 letras. A autorização da autora precisa cobrir também esse vídeo.
+Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a velocidade, de cerca de 0,8 s por letra, o trecho de cada letra toca em câmera lenta, na metade da velocidade, pelo próprio player do YouTube. O vídeo não tem a letra Ç, então o baralho tem 26 letras. O autor confirmou em 12/11/2026 que a autorização da autora cobre também esse vídeo.
 
 ## Como ficou o alfabeto
 
