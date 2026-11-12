@@ -1,4 +1,4 @@
-import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
+import { FINGERS, type Finger, type HandPose, type PalmOrientation, type ThumbPosition } from './hand.model';
 import { NORMAL_PROFILE } from './recognition-profile.model';
 
 export type FingerTarget = 'extended' | 'curved' | 'closed' | 'open' | 'any';
@@ -13,6 +13,7 @@ export type HandshapeDescriptor = {
   fingers: Record<Finger, FingerTarget>;
   thumb: ThumbTarget;
   spread: SpreadTarget;
+  palm?: PalmOrientation;
 };
 
 type Band = { min: number; max: number };
@@ -60,7 +61,11 @@ export function handshapeSimilarity(pose: HandPose, descriptor: HandshapeDescrip
   return (fingersTotal + thumbTotal + spreadTotal) / maximum;
 }
 
+export const palmMatches = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
+  descriptor.palm === undefined || descriptor.palm === pose.palm;
+
 export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
+  if (!palmMatches(pose, descriptor)) return 0;
   if (fingerScoresOf(pose, descriptor).some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
   return handshapeSimilarity(pose, descriptor);
 }

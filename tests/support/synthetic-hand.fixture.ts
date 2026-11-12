@@ -12,6 +12,8 @@ export type SyntheticHandOptions = {
   size?: number;
   side?: HandSide;
   rotationRadians?: number;
+  pitchRadians?: number;
+  yawRadians?: number;
 };
 
 const DEGREE = Math.PI / 180;
@@ -83,11 +85,24 @@ function thumbChain(thumb: ThumbPosition, indexTip: Point): Point[] {
   return [{ x: 0.3, y: -0.25, z: 0 }, { x: 0.4, y: -0.5, z: -0.1 }, { x: (0.4 + tip.x) / 2, y: (-0.5 + tip.y) / 2, z: tip.z / 2 }, tip];
 }
 
+function tilt(point: Point, pitchRadians: number, yawRadians: number): Point {
+  const yawed = {
+    x: point.x * Math.cos(yawRadians) + point.z * Math.sin(yawRadians),
+    y: point.y,
+    z: -point.x * Math.sin(yawRadians) + point.z * Math.cos(yawRadians),
+  };
+  return {
+    x: yawed.x,
+    y: yawed.y * Math.cos(pitchRadians) - yawed.z * Math.sin(pitchRadians),
+    z: yawed.y * Math.sin(pitchRadians) + yawed.z * Math.cos(pitchRadians),
+  };
+}
+
 export function syntheticHand(options: SyntheticHandOptions): DetectedHand {
-  const { wrist = { x: 0.5, y: 0.7 }, size = 0.1, side = 'Right', rotationRadians = 0 } = options;
+  const { wrist = { x: 0.5, y: 0.7 }, size = 0.1, side = 'Right', rotationRadians = 0, pitchRadians = 0, yawRadians = 0 } = options;
   const fingers = FINGER_ORDER.map((finger) => fingerChain(finger, options.fingers[finger], options.spread));
   const thumb = thumbChain(options.thumb, fingers[0]!.at(-1)!);
-  const local: Point[] = [{ x: 0, y: 0, z: 0 }, ...thumb, ...fingers.flat()];
+  const local: Point[] = [{ x: 0, y: 0, z: 0 }, ...thumb, ...fingers.flat()].map((p) => tilt(p, pitchRadians, yawRadians));
   const cos = Math.cos(rotationRadians);
   const sin = Math.sin(rotationRadians);
   const points = local.map((p) => ({

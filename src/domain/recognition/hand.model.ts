@@ -8,10 +8,13 @@ export type Finger = 'index' | 'middle' | 'ring' | 'pinky';
 
 export type ThumbPosition = 'extended' | 'alongside' | 'across' | 'touching';
 
+export type PalmOrientation = 'front' | 'back' | 'side' | 'up' | 'down';
+
 export type HandPose = {
   extension: Record<Finger, number>;
   thumb: ThumbPosition;
   spreadRadians: number;
+  palm: PalmOrientation;
 };
 
 export const HAND_LANDMARK_COUNT = 21;
@@ -75,6 +78,23 @@ function spreadBetweenIndexAndPinky(points: Point[]): number {
   return angleBetween(indexDirection, pinkyDirection);
 }
 
+export const palmSideSign = (side: HandSide): number => (side === 'Left' ? 1 : -1);
+
+function cross(a: Point, b: Point): Point {
+  return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
+}
+
+function palmOrientation(points: Point[], side: HandSide): PalmOrientation {
+  const wrist = points[WRIST]!;
+  const normal = cross(subtract(points[FINGER_JOINTS.index[0]]!, wrist), subtract(points[PINKY_BASE]!, wrist));
+  const sign = palmSideSign(side);
+  const [x, y, z] = [normal.x * sign, normal.y * sign, normal.z * sign];
+  const largest = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+  if (largest === Math.abs(z)) return z < 0 ? 'front' : 'back';
+  if (largest === Math.abs(y)) return y < 0 ? 'up' : 'down';
+  return 'side';
+}
+
 export function describeHandPose(hand: DetectedHand): HandPose {
   const points = shapePoints(hand);
   return {
@@ -86,6 +106,7 @@ export function describeHandPose(hand: DetectedHand): HandPose {
     },
     thumb: thumbPosition(points),
     spreadRadians: spreadBetweenIndexAndPinky(points),
+    palm: palmOrientation(points, hand.side),
   };
 }
 
