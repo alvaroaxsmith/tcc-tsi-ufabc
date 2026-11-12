@@ -5,7 +5,8 @@ import { SCIENCE_DECK } from '../../src/domain/glossary/science-deck.data';
 import { HapticsFake } from '../support/haptics.fake';
 import { seededRandom } from '../support/seeded-random.util';
 import { SignCaptureFake } from '../support/sign-capture.fake';
-import { solarSystemSign } from '../support/synthetic-sign.fixture';
+import { briefVertebrateHold, solarSystemSign } from '../support/synthetic-sign.fixture';
+import { EASY_PROFILE, NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
 
 describe('SignChallengeService', () => {
   let capture: SignCaptureFake;
@@ -101,5 +102,17 @@ describe('SignChallengeService', () => {
     const fullDeckService = new SignChallengeService(capture, haptics, SCIENCE_DECK, seededRandom(2));
     const allSlugs = SCIENCE_DECK.map((term) => term.slug);
     expect(fullDeckService.start(['Ana'], allSlugs.length, allSlugs).deck).toHaveLength(SCIENCE_DECK.length);
+  });
+
+  it('scores a round with the profile chosen at the start', async () => {
+    const scoreWith = async (profile: typeof EASY_PROFILE) => {
+      const fullDeckService = new SignChallengeService(capture, haptics, SCIENCE_DECK, seededRandom(2));
+      fullDeckService.start(['Ana'], 1, ['vertebrado'], profile);
+      fullDeckService.revealCard();
+      capture.willCapture([briefVertebrateHold()]);
+      return (await fullDeckService.playRound()).evaluations[0]!.handshape;
+    };
+    expect(await scoreWith(EASY_PROFILE)).toBe(true);
+    expect(await scoreWith(NORMAL_PROFILE)).toBe(false);
   });
 });

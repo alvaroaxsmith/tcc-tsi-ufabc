@@ -1,6 +1,7 @@
 import type { CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { RecognitionLabService } from '../../../../application/services/recognition-lab.service';
 import { findTerm, type GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
+import { NORMAL_PROFILE } from '../../../../domain/recognition/recognition-profile.model';
 import { CameraPanelController } from '../shared/camera-panel.controller';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { Screen } from '../shared/screen.model';
@@ -44,7 +45,7 @@ export class RecognitionLabController implements Screen {
     this.view.setBusy(true);
     this.view.message.hide();
     try {
-      this.view.showAnalysis(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, onProgress)));
+      this.view.showAnalysis(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, NORMAL_PROFILE, onProgress)));
     } catch (error) {
       console.error(error);
       this.view.message.show(TEXT.camera.unavailable, 'error');

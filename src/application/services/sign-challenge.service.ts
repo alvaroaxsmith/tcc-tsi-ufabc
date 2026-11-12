@@ -8,6 +8,7 @@ import {
   type SignChallenge,
 } from '../../domain/challenge/sign-challenge.model';
 import { findTerm, type GlossaryTerm } from '../../domain/glossary/glossary-term.model';
+import { NORMAL_PROFILE, type RecognitionProfile } from '../../domain/recognition/recognition-profile.model';
 import { evaluateSign, type SignEvaluation } from '../../domain/recognition/sign-evaluator.service';
 import type { Haptics } from '../ports/haptics.port';
 import type { CaptureProgressListener, CapturePerformance, SignCapture } from '../ports/sign-capture.port';
@@ -23,6 +24,7 @@ export type RoundObserver = (round: PlayedRound, term: GlossaryTerm) => void;
 
 export class SignChallengeService {
   private state: SignChallenge | null = null;
+  private profile: RecognitionProfile = NORMAL_PROFILE;
 
   constructor(
     private readonly capture: SignCapture,
@@ -38,7 +40,13 @@ export class SignChallengeService {
     return this.state;
   }
 
-  start(playerNames: readonly string[], deckSize: number, cardSlugs: readonly string[] = this.terms.map((term) => term.slug)): SignChallenge {
+  start(
+    playerNames: readonly string[],
+    deckSize: number,
+    cardSlugs: readonly string[] = this.terms.map((term) => term.slug),
+    profile: RecognitionProfile = NORMAL_PROFILE,
+  ): SignChallenge {
+    this.profile = profile;
     this.state = startChallenge(cardSlugs, playerNames, deckSize, this.random);
     return this.state;
   }
@@ -60,7 +68,7 @@ export class SignChallengeService {
       { playerCount: this.challenge.players.length, countdownSeconds: SIGNING_COUNTDOWN_SECONDS, durationMs: this.signingWindowMs },
       onProgress,
     );
-    const evaluations = this.challenge.players.map((_, index) => evaluateSign(captured.players[index] ?? [], term));
+    const evaluations = this.challenge.players.map((_, index) => evaluateSign(captured.players[index] ?? [], term, this.profile));
     this.state = recordRound(this.challenge, evaluations);
     this.giveFeedback(evaluations);
     const round = { challenge: this.state, evaluations, performance: captured.performance };

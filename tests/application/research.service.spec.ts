@@ -11,7 +11,7 @@ import { JourneyStoreFake } from '../support/journey-store.fake';
 import { ResearchLogFake } from '../support/research-log.fake';
 import { seededRandom } from '../support/seeded-random.util';
 import { SignCaptureFake } from '../support/sign-capture.fake';
-import { solarSystemSign } from '../support/synthetic-sign.fixture';
+import { briefVertebrateHold, solarSystemSign } from '../support/synthetic-sign.fixture';
 
 const T0 = Date.UTC(2026, 9, 22, 12);
 const CODE = 'K7M2QXAB';
@@ -155,6 +155,14 @@ describe('ResearchService', () => {
       { stage: 'pretest', slug: 'sistema-solar', stars: 3, handshape: true, location: true, movement: true, attempt: 1 },
     ]);
     expect(log.ofType('capture_performance')).toMatchObject([{ framesPerSecond: 15, averageInferenceMs: 20, attempt: 1 }]);
+  });
+
+  it('keeps evaluating with the normal profile', async () => {
+    const service = consentedService();
+    service.beginStage();
+    capture.willCapture([briefVertebrateHold()]);
+    await service.scoreProduction(findTerm(SCIENCE_DECK, 'vertebrado')!);
+    expect(log.ofType('production_scored')).toMatchObject([{ handshape: false }]);
   });
 
   it('asks production terms covering the whole deck', () => {

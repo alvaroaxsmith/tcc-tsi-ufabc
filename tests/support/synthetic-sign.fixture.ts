@@ -2,7 +2,7 @@ import { findHandshape } from '../../src/domain/recognition/handshape-catalog.da
 import type { DetectedHand } from '../../src/domain/recognition/hand.model';
 import type { MovementSample } from '../../src/domain/recognition/movement.model';
 import type { FaceBox, PlayerFrame } from '../../src/domain/recognition/player-frame.model';
-import { handFor } from './synthetic-hand.fixture';
+import { handFor, openHand } from './synthetic-hand.fixture';
 
 export const FACE: FaceBox = { centerX: 0.5, centerY: 0.3, width: 0.15, height: 0.18 };
 export const HAND_SIZE = 0.08;
@@ -52,3 +52,9 @@ export const solarSystemSign = (): PlayerFrame[] =>
     handFor(findHandshape(73)!, { wrist: circlePath(0.45, 0.62, 0.1)(progress), size: HAND_SIZE }),
     handFor(findHandshape(73)!, { wrist: { x: 0.62, y: 0.68 }, size: HAND_SIZE, side: 'Left' }),
   ]);
+
+export const briefVertebrateHold = (): PlayerFrame[] =>
+  recordFrames((progress, index) => {
+    const wrist = backAndForthPath(0.5, 0.65, 0.08, 2)(progress);
+    return [index >= 10 && index <= 14 ? handFor(findHandshape(43)!, { wrist, size: HAND_SIZE }) : openHand({ wrist, size: HAND_SIZE })];
+  });

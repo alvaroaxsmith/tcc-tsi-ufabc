@@ -5,7 +5,7 @@ import { findHandshape } from '../../src/domain/recognition/handshape-catalog.da
 import { evaluateSign, handUseOf, MAXIMUM_STARS } from '../../src/domain/recognition/sign-evaluator.service';
 import { EASY_PROFILE, NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
 import { halfBentHand, handFor, openHand } from '../support/synthetic-hand.fixture';
-import { HAND_SIZE, backAndForthPath, circlePath, durationFrames, recordFrames } from '../support/synthetic-sign.fixture';
+import { HAND_SIZE, backAndForthPath, briefVertebrateHold, circlePath, durationFrames, recordFrames } from '../support/synthetic-sign.fixture';
 
 const term = (slug: string) => findTerm(SCIENCE_DECK, slug)!;
 const handshape = (id: number) => findHandshape(id)!;
@@ -147,12 +147,6 @@ describe('evaluateSign measures time, not frames', () => {
 });
 
 describe('evaluateSign on the easy profile', () => {
-  const briefVertebrateHold = () =>
-    recordFrames((progress, index) => {
-      const wrist = backAndForthPath(0.5, 0.65, 0.08, 2)(progress);
-      return [index >= 10 && index <= 14 ? handFor(handshape(43), { wrist, size: HAND_SIZE }) : openHand({ wrist, size: HAND_SIZE })];
-    });
-
   const heartWithLooseThumbAndSpread = () =>
     recordFrames((progress) => [
       handFor(handshape(3), {
