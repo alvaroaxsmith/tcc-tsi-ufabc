@@ -65,8 +65,7 @@ export class CameraPanelController {
     this.stopListening.forEach((stop) => stop());
     this.stopListening = [];
     this.stability = INITIAL_STABILITY;
-    this.view.showAdvice('good');
-    this.view.hideTips();
+    this.view.showOff();
     this.preview.detach();
   }
 

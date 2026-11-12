@@ -15,6 +15,7 @@ export class CameraPanelView {
   private readonly guide = element('div', { class: 'framing-guide-layer', hidden: true });
   private readonly advice = element('p', { class: 'framing-advice', role: 'status', hidden: true });
   private readonly tips = element('div', { class: 'camera-tips', hidden: true });
+  private isLive = false;
 
   constructor() {
     this.root = element('section', { class: 'camera-panel' }, [
@@ -36,7 +37,7 @@ export class CameraPanelView {
 
   showAdvice(advice: FramingAdvice): void {
     const text = TEXT.camera.advice[advice];
-    this.advice.hidden = text === '';
+    this.advice.hidden = !this.isLive || text === '';
     this.advice.textContent = text;
   }
 
@@ -57,14 +58,20 @@ export class CameraPanelView {
   }
 
   showReady(): void {
+    this.isLive = true;
     this.status.hidden = true;
     this.guide.hidden = false;
   }
 
-  showError(message: string): void {
+  showOff(): void {
+    this.isLive = false;
     this.hideTips();
     this.guide.hidden = true;
     this.advice.hidden = true;
+  }
+
+  showError(message: string): void {
+    this.showOff();
     this.showStatus(message);
     this.root.classList.add('has-error');
   }
