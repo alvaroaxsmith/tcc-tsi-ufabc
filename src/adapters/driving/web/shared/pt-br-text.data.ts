@@ -1,5 +1,7 @@
 import type { BodyRegion } from '../../../../domain/recognition/body-region.model';
 import type { MovementFamily } from '../../../../domain/recognition/movement.model';
+import type { Finger, ThumbPosition } from '../../../../domain/recognition/hand.model';
+import type { FingerTarget } from '../../../../domain/recognition/handshape.model';
 
 const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
 
@@ -24,6 +26,28 @@ export const MOVEMENT_NAMES: Record<MovementFamily, string> = {
   separation: 'separação',
   handShapeChange: 'mudança dos dedos',
   wristRotation: 'giro do pulso',
+};
+
+export const FINGER_NAMES: Record<Finger, string> = {
+  index: 'Indicador',
+  middle: 'Médio',
+  ring: 'Anelar',
+  pinky: 'Mínimo',
+};
+
+export const FINGER_STATES: Record<FingerTarget, string> = {
+  extended: 'estendido',
+  curved: 'curvado',
+  closed: 'fechado',
+  open: 'aberto',
+  any: 'livre',
+};
+
+export const THUMB_POSITIONS: Record<ThumbPosition, string> = {
+  extended: 'aberto',
+  alongside: 'ao lado da mão',
+  across: 'dobrado na palma',
+  touching: 'tocando a ponta dos dedos',
 };
 
 export const TEXT = {
@@ -140,11 +164,28 @@ export const TEXT = {
     hostLeft: 'O anfitrião saiu da sala, então a partida terminou.',
     back: 'Voltar',
   },
+  feedback: {
+    noHands: 'A câmera não viu suas mãos',
+    bothHands: 'Use as duas mãos',
+    finger: (finger: string, state: string) => `${finger} deveria estar ${state}`,
+    thumb: (position: string) => `Polegar deveria estar ${position}`,
+    spreadApart: 'Separe mais os dedos',
+    spreadTogether: 'Junte os dedos',
+    holdLonger: 'A mão está certa. Segure a forma um pouco mais',
+    location: (expected: string, seen: string) => `Local esperado: ${expected}. Detectado: ${seen}`,
+    movement: (expected: string, seen: string) => `Movimento esperado: ${expected}. Detectado: ${seen}`,
+    nothing: 'nada',
+  },
   lab: {
     title: 'Laboratório',
-    intro: 'Escolha um termo, faça o sinal e veja o que a câmera entendeu.',
-    chooseTerm: 'Termo',
-    analyze: 'Analisar sinal',
+    intro: 'Escolha um sinal e pratique. A câmera mostra ao vivo o que já está certo.',
+    chooseTerm: 'Sinal',
+    analyze: 'Registrar tentativa',
+    practiceAgain: 'Voltar a praticar',
+    correctNow: 'Acertou!',
+    howItIs: 'Como é o sinal',
+    attemptTitle: 'Tentativa registrada',
+    levelResult: (level: string) => `Nível ${level}`,
     expected: 'Esperado',
     detected: 'Detectado',
     handshapeScore: (percent: number) => `Melhor semelhança da mão: ${percent}%`,

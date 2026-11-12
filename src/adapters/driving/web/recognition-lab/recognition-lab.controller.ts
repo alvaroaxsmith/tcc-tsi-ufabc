@@ -11,6 +11,8 @@ export class RecognitionLabController implements Screen {
   private readonly camera: CameraPanelController;
   private readonly view: RecognitionLabView;
   private term: GlossaryTerm;
+  private stopPractice: (() => void) | null = null;
+  private isCameraReady = false;
 
   constructor(
     private readonly lab: RecognitionLabService,
@@ -23,16 +25,19 @@ export class RecognitionLabController implements Screen {
     this.view = new RecognitionLabView(this.camera.view.root, terms, {
       chooseTerm: (slug) => this.chooseTerm(slug),
       analyze: () => void this.analyze(),
+      practiceAgain: () => this.practiceAgain(),
     });
   }
 
   async mount(container: HTMLElement): Promise<void> {
     container.append(this.view.root);
     this.view.showExpected(this.term);
-    await this.camera.connect();
+    this.isCameraReady = await this.camera.connect();
+    if (this.isCameraReady) this.startPractice();
   }
 
   unmount(): void {
+    this.endPractice();
     this.camera.release();
     this.view.root.remove();
   }
@@ -40,15 +45,33 @@ export class RecognitionLabController implements Screen {
   private chooseTerm(slug: string): void {
     this.term = findTerm(this.terms, slug) ?? this.term;
     this.view.showExpected(this.term);
+    this.view.hideAttempt();
+    if (this.isCameraReady) this.startPractice();
+  }
+
+  private startPractice(): void {
+    this.endPractice();
+    this.view.showLive(null);
+    this.stopPractice = this.lab.practice(this.term, this.settings.profile(), (practice) => this.view.showLive(practice));
+  }
+
+  private endPractice(): void {
+    this.stopPractice?.();
+    this.stopPractice = null;
+  }
+
+  private practiceAgain(): void {
+    this.view.hideAttempt();
+    this.startPractice();
   }
 
   private async analyze(): Promise<void> {
+    this.endPractice();
+    this.view.showLive(null);
     this.view.setBusy(true);
     this.view.message.hide();
     try {
-      const profile = this.settings.profile();
-      const analysis = await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, onProgress));
-      this.view.showAnalysis({ evaluation: analysis[this.settings.settings.difficulty], performance: analysis.performance }, profile);
+      this.view.showAttempt(await this.camera.runCapture((onProgress) => this.lab.analyze(this.term, onProgress)));
     } catch (error) {
       console.error(error);
       this.view.message.show(TEXT.camera.unavailable, 'error');
