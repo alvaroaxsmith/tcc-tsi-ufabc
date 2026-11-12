@@ -63,14 +63,15 @@ Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a v
 
 **Palma mantida por vários quadros.** A recomendação de exigir a mesma orientação por alguns quadros seguidos já é cumprida: a palma faz parte da configuração de mão, e a mão precisa ficar certa por 250 ms no Fácil e 450 ms no Normal. Um quadro com a palma trocada desconta tempo, mas não zera a contagem.
 
-**Letras que o jogo não separa.** Um teste confere todas as letras contra todas as outras com mãos sintéticas. Estes pares são aceitos um pelo outro:
+**Letras que o jogo não separa.** Um teste confere todas as letras contra todas as outras com mãos sintéticas, inclusive com cada polegar, palma e abertura que a própria regra da letra permite. Estes pares são aceitos um pelo outro:
 
 | Letras | Por quê |
 | --- | --- |
-| G e L | Mesmos dedos e polegar. G não tem regra de palma. |
+| G e L | Mesmos dedos, polegar e palma. A câmera não mede o ângulo entre o polegar e o indicador. |
 | H, K, R e U | Indicador e médio estendidos e juntos. A câmera não vê os dedos cruzados do R, e H e K diferem de U pelo movimento. |
 | I e J | Diferem só pelo movimento. Um I feito para J ganha 2 estrelas, mão e local, e conta como certo. A terceira estrela exige o movimento. |
 | N e P aceitos como H | H não tem regra de palma, porque a palma gira durante o sinal. |
+| H aceito como N | Um H feito com a palma para você fica igual a um N, pelo mesmo motivo. |
 
 **Revisão pendente.** As regras foram escritas a partir do vídeo e não foram revisadas por uma pessoa fluente em Libras. A tela "Baralhos e nível" e a aba do alfabeto em "Aprender os sinais" avisam isso.
 

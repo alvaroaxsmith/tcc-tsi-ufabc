@@ -25,7 +25,7 @@ const LETTER_SHAPES: readonly LetterShape[] = [
   { fingers: 'e u u u', thumb: 'touching', spread: 'any', description: 'Indicador para cima, outros dedos tocando o polegar' },
   { fingers: 'u u u u', thumb: 'tucked', spread: 'together', palm: 'front', description: 'Dedos dobrados sobre o polegar' },
   { fingers: 'u e e e', thumb: 'touching', spread: 'any', palm: 'side', description: 'Indicador curvado tocando o polegar, outros estendidos, palma para o lado' },
-  { fingers: 'e c c c', thumb: 'extended', spread: 'any', description: 'Indicador para cima, polegar aberto' },
+  { fingers: 'e c c c', thumb: 'extended', spread: 'any', palm: 'front', description: 'Indicador para cima, polegar aberto' },
   { fingers: 'e e c c', thumb: 'any', spread: 'together', description: 'Indicador e médio estendidos, girando o punho' },
   { fingers: 'c c c e', thumb: 'tucked', spread: 'any', description: 'Só o mínimo levantado' },
   { fingers: 'c c c e', thumb: 'tucked', spread: 'any', description: 'Mínimo levantado, desenhando um J' },
@@ -35,7 +35,7 @@ const LETTER_SHAPES: readonly LetterShape[] = [
   { fingers: 'e e c c', thumb: 'any', spread: 'together', palm: 'back', description: 'Dois dedos apontando para baixo' },
   { fingers: 'u u u u', thumb: 'touching', spread: 'together', palm: 'side', description: 'Dedos curvados tocando o polegar, formando um O' },
   { fingers: 'e e c c', thumb: 'any', spread: 'any', palm: 'down', description: 'Indicador e médio estendidos, palma para baixo' },
-  { fingers: 'e c c c', thumb: 'any', spread: 'any', palm: 'back', description: 'Indicador apontando para baixo' },
+  { fingers: 'e c c c', thumb: 'extended', spread: 'any', palm: 'back', description: 'Indicador e polegar apontando para baixo' },
   { fingers: 'e e c c', thumb: 'any', spread: 'together', palm: 'front', description: 'Indicador e médio cruzados' },
   { fingers: 'c c c c', thumb: 'tucked', spread: 'any', palm: 'front', description: 'Mão fechada, polegar na frente dos dedos' },
   { fingers: 'u e e e', thumb: 'touching', spread: 'any', palm: 'front', description: 'Indicador curvado tocando o polegar, outros estendidos, palma para a frente' },
@@ -44,7 +44,7 @@ const LETTER_SHAPES: readonly LetterShape[] = [
   { fingers: 'e e e c', thumb: 'any', spread: 'apart', palm: 'front', description: 'Indicador, médio e anelar estendidos e separados' },
   { fingers: 'u c c c', thumb: 'any', spread: 'any', description: 'Indicador curvado como um gancho, com movimento' },
   { fingers: 'c c c e', thumb: 'extended', spread: 'any', description: 'Polegar e mínimo estendidos' },
-  { fingers: 'e c c c', thumb: 'tucked', spread: 'any', description: 'Indicador desenhando um Z' },
+  { fingers: 'e c c c', thumb: 'tucked', spread: 'any', palm: 'front', description: 'Indicador desenhando um Z' },
 ];
 
 export const ALPHABET_HANDSHAPES: readonly HandshapeDescriptor[] = LETTER_SHAPES.map(({ fingers, ...shape }, position) => ({
