@@ -183,7 +183,7 @@ export class SignChallengeView {
         button(TEXT.challenge.fixResult, 'button is-quiet result-fix', () => this.handlers.toggleCorrect(index), {
           'aria-pressed': String(outcome.refereeAdjusted),
         }),
-      !outcome.correct && feedback.length > 0 && element('div', { class: 'result-feedback' }, [feedbackList(feedback, REVEAL_FEEDBACK_LIMIT)]),
+      outcome.stars < MAXIMUM_STARS && feedback.length > 0 && element('div', { class: 'result-feedback' }, [feedbackList(feedback, REVEAL_FEEDBACK_LIMIT)]),
     ]);
   }
 }
