@@ -1,6 +1,5 @@
-import { assignToPlayers, type PlayerFrame } from '../../../domain/recognition/player-frame.model';
+import { assignToPlayers, type FaceBox, type PlayerFrame } from '../../../domain/recognition/player-frame.model';
 import type { CameraPreview, FramingListener, PeopleInViewListener } from '../../../application/ports/camera-preview.port';
-import type { FaceBox } from '../../../domain/recognition/player-frame.model';
 import type {
   CaptureProgressListener,
   CapturedRound,

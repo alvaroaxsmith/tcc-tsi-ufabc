@@ -120,6 +120,15 @@ describe('alphabet near misses', () => {
     expect(evaluateSign(letterSign('W', { yawRadians: Math.PI }), letterTerm('W'), NORMAL_PROFILE).handshape).toBe(false);
   });
 
+  it.each(['H', 'J', 'K', 'X', 'Z'])('ignores the movement of raising the hand into position for the letter %s', (letter) => {
+    const descriptor = letterDescriptor(letter);
+    const rise = linePath(0.5, 1.05, 0.5, 0.65);
+    const frames = recordFrames((_, index) =>
+      index < 10 ? [letterHand(letterDescriptor('B'), { wrist: rise(index / 9) })] : [letterHand(descriptor)],
+    );
+    expect(evaluateSign(frames, letterTerm(letter), NORMAL_PROFILE)).toMatchObject({ handshape: true, movement: false });
+  });
+
   it('gives J only two stars when the little finger does not move', () => {
     const evaluation = evaluateSign(letterSign('I'), letterTerm('J'), NORMAL_PROFILE);
     expect(evaluation).toMatchObject({ handshape: true, location: true, movement: false, stars: 2, correct: true });
