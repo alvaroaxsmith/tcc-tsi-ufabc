@@ -70,7 +70,7 @@ describe('palm in a handshape rule', () => {
   });
 });
 
-describe('required thumb', () => {
+describe('exact handshape rules', () => {
   const letterA = () => findHandshape(1001)!;
 
   it('finds letter handshapes by id', () => {
@@ -82,13 +82,23 @@ describe('required thumb', () => {
     expect(handshapeScore(describeHandPose(hand), letterA())).toBe(0);
   });
 
+  it('rejects a spread that differs from an exact rule', () => {
+    const together = { ...handshape(17), spread: 'together' as const, exact: true };
+    expect(handshapeScore(describeHandPose(handFor(handshape(17), { spread: 'apart' })), together)).toBe(0);
+  });
+
+  it('measures the spread of a two-finger shape up to the middle finger', () => {
+    const together = { ...handshape(17), spread: 'together' as const, exact: true };
+    expect(handshapeScore(describeHandPose(handFor(handshape(17), { spread: 'together' })), together)).toBeGreaterThan(0.85);
+  });
+
   it('keeps a wrong thumb tolerant when the rule does not require it', () => {
     expect(handshapeScore(describeHandPose(fist({ thumb: 'across' })), handshape(39))).toBeGreaterThan(0);
   });
 });
 
 describe('tucked thumb', () => {
-  const tucked = { ...handshape(39), thumb: 'tucked' as const, thumbRequired: true };
+  const tucked = { ...handshape(39), thumb: 'tucked' as const, exact: true };
 
   it.each(['across', 'touching'] as const)('accepts a thumb %s as tucked', (thumb) => {
     expect(handshapeScore({ ...describeHandPose(fist()), thumb }, tucked)).toBeGreaterThan(0.85);

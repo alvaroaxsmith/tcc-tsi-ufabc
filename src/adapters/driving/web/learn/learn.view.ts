@@ -2,11 +2,11 @@ import type { Deck } from '../../../../domain/decks/deck.model';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { DECK_NAMES } from '../decks/deck-text.data';
 import { button, element, replaceChildren } from '../shared/dom.util';
-import { openMojiImage } from '../shared/openmoji.view';
 import { TEXT } from '../shared/pt-br-text.data';
 import { screenHeader } from '../shared/screen-header.view';
 import { signHints, sourceCredit } from '../shared/sign-hints.view';
 import { youTubeOnDemand } from '../shared/youtube-player.view';
+import { termSymbol } from '../shared/term-symbol.view';
 
 export class LearnView {
   readonly root: HTMLElement;
@@ -60,7 +60,7 @@ export class LearnView {
     }
     show(0);
     return element('li', { class: 'term-card' }, [
-      element('div', { class: 'term-title' }, [openMojiImage(term.openMojiCode, '', 'term-symbol'), element('h2', {}, [term.word])]),
+      element('div', { class: 'term-title' }, [termSymbol(term, 'term-symbol'), element('h2', {}, [term.word])]),
       term.variations.length > 1 && tabs,
       details,
     ]);

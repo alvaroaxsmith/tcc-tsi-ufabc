@@ -1,9 +1,9 @@
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { element } from './dom.util';
-import { openMojiImage } from './openmoji.view';
+import { termSymbol } from './term-symbol.view';
 
 export const scienceCard = (term: GlossaryTerm, className = ''): HTMLElement =>
   element('div', { class: `science-card ${className}` }, [
-    openMojiImage(term.openMojiCode, '', 'science-card-symbol'),
+    termSymbol(term, 'science-card-symbol'),
     element('span', { class: 'science-card-word' }, [term.word]),
   ]);

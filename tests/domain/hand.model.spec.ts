@@ -30,8 +30,8 @@ describe('describeHandPose', () => {
   });
 
   it('tells spread fingers from fingers held together', () => {
-    const apart = describeHandPose(openHand({ spread: 'apart' })).spreadRadians;
-    const together = describeHandPose(openHand({ spread: 'together' })).spreadRadians;
+    const apart = describeHandPose(openHand({ spread: 'apart' })).spreadFromIndex.pinky;
+    const together = describeHandPose(openHand({ spread: 'together' })).spreadFromIndex.pinky;
     expect(apart).toBeGreaterThan(together);
   });
 

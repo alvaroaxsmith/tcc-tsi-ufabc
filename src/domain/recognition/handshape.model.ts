@@ -1,4 +1,4 @@
-import { FINGERS, type Finger, type HandPose, type PalmOrientation, type ThumbPosition } from './hand.model';
+import { FINGERS, type Finger, type HandPose, type PalmOrientation, type SpreadFinger, type ThumbPosition } from './hand.model';
 import { NORMAL_PROFILE } from './recognition-profile.model';
 
 export type FingerTarget = 'extended' | 'curved' | 'closed' | 'open' | 'any';
@@ -21,7 +21,7 @@ export type HandshapeDescriptor = {
   thumb: ThumbTarget;
   spread: SpreadTarget;
   palm?: PalmOrientation;
-  thumbRequired?: boolean;
+  exact?: boolean;
 };
 
 type Band = { min: number; max: number };
@@ -38,7 +38,9 @@ const MINIMUM_SCORE_PER_FINGER = 0.6;
 const FINGER_WEIGHT = 1;
 const THUMB_WEIGHT = 0.5;
 const SPREAD_WEIGHT = 0.5;
-const SPREAD_APART_RADIANS = (22 * Math.PI) / 180;
+const DEGREE = Math.PI / 180;
+const SPREAD_APART_RADIANS: Record<SpreadFinger, number> = { middle: 10 * DEGREE, ring: 16 * DEGREE, pinky: 22 * DEGREE };
+const OUTER_FINGERS: readonly SpreadFinger[] = ['pinky', 'ring', 'middle'];
 
 function bandScore(value: number, band: Band): number {
   const outside = value < band.min ? band.min - value : value > band.max ? value - band.max : 0;
@@ -50,12 +52,17 @@ export const fingerScore = (extension: number, target: FingerTarget): number =>
 
 const thumbScore = (thumb: ThumbPosition, target: ThumbTarget): number => (thumbFits(thumb, target) ? 1 : 0);
 
-export const isSpreadApart = (spreadRadians: number): boolean => spreadRadians >= SPREAD_APART_RADIANS;
+const outermostOpenFinger = (descriptor: HandshapeDescriptor): SpreadFinger =>
+  OUTER_FINGERS.find((finger) => descriptor.fingers[finger] !== 'closed') ?? 'pinky';
 
-function spreadScore(spreadRadians: number, target: SpreadTarget): number {
-  if (target === 'any') return 1;
-  const isApart = isSpreadApart(spreadRadians);
-  return (target === 'apart') === isApart ? 1 : 0;
+export function isSpreadApart(pose: HandPose, descriptor: HandshapeDescriptor): boolean {
+  const finger = outermostOpenFinger(descriptor);
+  return pose.spreadFromIndex[finger] >= SPREAD_APART_RADIANS[finger];
+}
+
+function spreadScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
+  if (descriptor.spread === 'any') return 1;
+  return (descriptor.spread === 'apart') === isSpreadApart(pose, descriptor) ? 1 : 0;
 }
 
 const fingerScoresOf = (pose: HandPose, descriptor: HandshapeDescriptor): number[] =>
@@ -64,7 +71,7 @@ const fingerScoresOf = (pose: HandPose, descriptor: HandshapeDescriptor): number
 export function handshapeSimilarity(pose: HandPose, descriptor: HandshapeDescriptor): number {
   const fingersTotal = fingerScoresOf(pose, descriptor).reduce((sum, score) => sum + FINGER_WEIGHT * score, 0);
   const thumbTotal = THUMB_WEIGHT * thumbScore(pose.thumb, descriptor.thumb);
-  const spreadTotal = SPREAD_WEIGHT * spreadScore(pose.spreadRadians, descriptor.spread);
+  const spreadTotal = SPREAD_WEIGHT * spreadScore(pose, descriptor);
   const maximum = FINGERS.length * FINGER_WEIGHT + THUMB_WEIGHT + SPREAD_WEIGHT;
   return (fingersTotal + thumbTotal + spreadTotal) / maximum;
 }
@@ -72,11 +79,11 @@ export function handshapeSimilarity(pose: HandPose, descriptor: HandshapeDescrip
 export const palmMatches = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
   descriptor.palm === undefined || descriptor.palm === pose.palm;
 
-export const thumbMatches = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
-  !descriptor.thumbRequired || thumbFits(pose.thumb, descriptor.thumb);
+const exactPartsMatch = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
+  !descriptor.exact || (thumbFits(pose.thumb, descriptor.thumb) && spreadScore(pose, descriptor) === 1);
 
 export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
-  if (!palmMatches(pose, descriptor) || !thumbMatches(pose, descriptor)) return 0;
+  if (!palmMatches(pose, descriptor) || !exactPartsMatch(pose, descriptor)) return 0;
   if (fingerScoresOf(pose, descriptor).some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
   return handshapeSimilarity(pose, descriptor);
 }

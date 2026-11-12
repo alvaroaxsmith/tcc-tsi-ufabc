@@ -4,7 +4,7 @@ import { deckExists, type Deck } from './deck.model';
 
 export type GameSettings = { activeDeckIds: string[]; difficulty: Difficulty };
 
-export const DEFAULT_SETTINGS: GameSettings = { activeDeckIds: ['science'], difficulty: 'easy' };
+export const DEFAULT_SETTINGS: GameSettings = { activeDeckIds: ['alphabet'], difficulty: 'easy' };
 
 const inCatalogOrder = (deckIds: readonly string[], decks: readonly Deck[]): string[] =>
   decks.filter((deck) => deckIds.includes(deck.id)).map((deck) => deck.id);

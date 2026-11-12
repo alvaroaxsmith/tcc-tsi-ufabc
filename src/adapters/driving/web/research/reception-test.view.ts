@@ -1,12 +1,12 @@
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { button, element, replaceChildren } from '../shared/dom.util';
-import { openMojiImage } from '../shared/openmoji.view';
 import { RESEARCH_TEXT } from './research-text.data';
 import { receptionClip } from './reception-clip.view';
+import { termSymbol } from '../shared/term-symbol.view';
 
 const optionButton = (term: GlossaryTerm, choose: () => void): HTMLButtonElement =>
   button(
-    [openMojiImage(term.openMojiCode, '', 'reception-option-symbol'), element('span', {}, [term.word])],
+    [termSymbol(term, 'reception-option-symbol'), element('span', {}, [term.word])],
     'reception-option',
     choose,
   );

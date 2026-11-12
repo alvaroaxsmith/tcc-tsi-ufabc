@@ -42,7 +42,7 @@ export function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): 
   const thumb: SignFeedback[] =
     descriptor.thumb !== 'any' && !thumbFits(pose.thumb, descriptor.thumb) ? [{ kind: 'thumb', expected: descriptor.thumb, seen: pose.thumb }] : [];
   const spread: SignFeedback[] =
-    descriptor.spread !== 'any' && (descriptor.spread === 'apart') !== isSpreadApart(pose.spreadRadians)
+    descriptor.spread !== 'any' && (descriptor.spread === 'apart') !== isSpreadApart(pose, descriptor)
       ? [{ kind: 'spread', expected: descriptor.spread }]
       : [];
   return [...palm, ...fingers, ...thumb, ...spread];

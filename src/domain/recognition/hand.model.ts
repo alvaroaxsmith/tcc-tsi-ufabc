@@ -8,12 +8,14 @@ export type Finger = 'index' | 'middle' | 'ring' | 'pinky';
 
 export type ThumbPosition = 'extended' | 'alongside' | 'across' | 'touching';
 
+export type SpreadFinger = 'middle' | 'ring' | 'pinky';
+
 export type PalmOrientation = 'front' | 'back' | 'side' | 'up' | 'down';
 
 export type HandPose = {
   extension: Record<Finger, number>;
   thumb: ThumbPosition;
-  spreadRadians: number;
+  spreadFromIndex: Record<SpreadFinger, number>;
   palm: PalmOrientation;
 };
 
@@ -72,10 +74,16 @@ function thumbPosition(points: Point[]): ThumbPosition {
   return 'alongside';
 }
 
-function spreadBetweenIndexAndPinky(points: Point[]): number {
-  const indexDirection = subtract(points[FINGER_JOINTS.index[3]]!, points[FINGER_JOINTS.index[0]]!);
-  const pinkyDirection = subtract(points[FINGER_JOINTS.pinky[3]]!, points[FINGER_JOINTS.pinky[0]]!);
-  return angleBetween(indexDirection, pinkyDirection);
+const fingerDirection = (points: Point[], finger: Finger): Point =>
+  subtract(points[FINGER_JOINTS[finger][3]]!, points[FINGER_JOINTS[finger][0]]!);
+
+function spreadFromIndex(points: Point[]): Record<SpreadFinger, number> {
+  const index = fingerDirection(points, 'index');
+  return {
+    middle: angleBetween(index, fingerDirection(points, 'middle')),
+    ring: angleBetween(index, fingerDirection(points, 'ring')),
+    pinky: angleBetween(index, fingerDirection(points, 'pinky')),
+  };
 }
 
 export const palmSideSign = (side: HandSide): number => (side === 'Left' ? 1 : -1);
@@ -105,7 +113,7 @@ export function describeHandPose(hand: DetectedHand): HandPose {
       pinky: fingerExtension(points, 'pinky'),
     },
     thumb: thumbPosition(points),
-    spreadRadians: spreadBetweenIndexAndPinky(points),
+    spreadFromIndex: spreadFromIndex(points),
     palm: palmOrientation(points, hand.side),
   };
 }

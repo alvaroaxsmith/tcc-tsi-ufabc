@@ -1,3 +1,5 @@
+export type VideoClip = { startSeconds: number; endSeconds: number };
+
 export type SignVariation = {
   youTubeId: string;
   source: string | null;
@@ -5,12 +7,14 @@ export type SignVariation = {
   baseHandshapes: number[];
   movementIds: number[];
   locationIds: number[];
+  clip?: VideoClip;
 };
 
 export type GlossaryTerm = {
   slug: string;
   word: string;
-  openMojiCode: string;
+  openMojiCode?: string;
+  glyph?: string;
   variations: SignVariation[];
 };
 

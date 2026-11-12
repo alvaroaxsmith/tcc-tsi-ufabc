@@ -11,8 +11,8 @@ const DECKS: readonly Deck[] = [
 ];
 
 describe('game settings', () => {
-  it('starts on the science deck at the easy level', () => {
-    expect(DEFAULT_SETTINGS).toEqual({ activeDeckIds: ['science'], difficulty: 'easy' });
+  it('starts on the alphabet deck at the easy level', () => {
+    expect(DEFAULT_SETTINGS).toEqual({ activeDeckIds: ['alphabet'], difficulty: 'easy' });
   });
 
   it('turns a deck on and off', () => {
