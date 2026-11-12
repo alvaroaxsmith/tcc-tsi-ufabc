@@ -1,6 +1,6 @@
 # 13. Enquadramento da câmera, Laboratório ao vivo e retorno específico
 
-**Situação:** aceita, em 11/11/2026. O enquadramento foi implementado em 12/11/2026. O Laboratório ao vivo e o retorno específico ainda não.
+**Situação:** aceita, em 11/11/2026. Implementada em 12/11/2026.
 
 ## Contexto
 
@@ -47,6 +47,21 @@ No modo praticar, a detecção de mãos fica ligada o tempo todo, mas só enquan
 - "Movimento detectado: reto. Esperado: circular".
 
 Os dados já existem nas regras de reconhecimento. O retorno aparece no Laboratório e na revelação do Desafio, mas **nunca no modo pesquisa**, para não mudar a intervenção do estudo.
+
+**Como o retorno é montado**, em `src/domain/recognition/sign-feedback.model.ts`. Só entram os parâmetros que falharam, nesta ordem:
+
+| Situação | Retorno |
+| --- | --- |
+| Nenhuma mão apareceu | "A câmera não viu suas mãos" |
+| Sinal de duas mãos feito com uma | "Use as duas mãos" |
+| A forma da mão apareceu, mas por pouco tempo | "A mão está certa. Segure a forma um pouco mais" |
+| A forma da mão está errada | Um item por dedo, polegar ou abertura fora da regra, comparando com a pose mais parecida que a câmera viu |
+| Local errado | Os locais esperados e os detectados |
+| Movimento errado | Os movimentos esperados e os detectados |
+
+O Laboratório mostra até 3 itens, e a revelação do Desafio até 2 por jogador. No modo online, cada jogador vê só o próprio retorno.
+
+**Prática ao vivo.** O Laboratório guarda os quadros dos últimos 3 segundos e reavalia no máximo a cada 250 ms, no nível escolhido em "Baralhos e nível". A tentativa registrada dura 5 segundos, depois de uma contagem de 3.
 
 ## Alternativas consideradas
 

@@ -27,7 +27,7 @@ Uma partida tem 6 cartas, sorteadas entre 10 termos de ciências do Glossário L
 - **Jogar online:** cria ou entra numa sala pelo código ou pelo link de convite.
 - **Jogar aqui:** o Desafio de Sinais numa câmera só.
 - **Aprender os sinais:** os vídeos e as dicas de cada termo, com todas as formas do sinal.
-- **Laboratório:** faz um sinal e mostra o que a câmera detectou em cada parâmetro, além dos quadros por segundo. Serve para calibrar e medir o reconhecimento.
+- **Laboratório:** no modo praticar, a câmera mostra ao vivo quais parâmetros do sinal já estão certos e o que corrigir. O botão "Registrar tentativa" grava 5 segundos e mostra o resultado nos níveis Fácil e Normal, lado a lado, além dos quadros por segundo. Serve para praticar, calibrar e medir o reconhecimento.
 - **Baralhos e nível:** liga e desliga os baralhos e escolhe o nível Fácil ou Normal ([decisão 12](docs/decisoes/0012-baralhos-e-niveis.md)). A escolha fica salva no aparelho e vale para o jogo, o modo online e o Laboratório, mas não para a pesquisa.
 - **Pesquisa:** aberta só pelo link pessoal de cada participante (`#/research?p=CÓDIGO`). Guia o participante, numa visita de cerca de 15 minutos, pelo consentimento, pelos testes, por uma partida e pelo questionário ([decisões 9](docs/decisoes/0009-plano-de-validacao.md) e [11](docs/decisoes/0011-pesquisa-em-uma-visita.md)). Como conduzir o estudo está no [guia da pesquisa](docs/guia-da-pesquisa.md).
 

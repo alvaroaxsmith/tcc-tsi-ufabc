@@ -18,6 +18,8 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 
 ## Jogo
 
+- **Prática ao vivo gasta mais bateria.** No Laboratório, as mãos são detectadas o tempo todo, e não só durante a gravação.
+- **Retorno específico vem das regras.** As dicas como "anelar deveria estar fechado" seguem as mesmas regras do reconhecimento, que ainda não foram testadas com pessoas sinalizando. Se uma regra estiver errada, a dica também estará.
 - **Avisos de enquadramento sem calibração.** Os limites de tamanho e posição do rosto foram escolhidos por cálculo e verificados só com rostos sintéticos. Precisam ser conferidos com celulares e pessoas reais.
 - **Nível Fácil sem calibração.** Os valores do Fácil, 75% de semelhança e 250 ms de mão mantida, são uma primeira proposta. Eles foram verificados só com mãos sintéticas e precisam ser ajustados com pessoas reais no Laboratório.
 - **Um só baralho por enquanto.** Até o baralho do alfabeto existir, a tela "Baralhos e nível" tem só Ciências.
