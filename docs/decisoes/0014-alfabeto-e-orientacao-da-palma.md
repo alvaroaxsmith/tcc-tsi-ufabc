@@ -1,6 +1,6 @@
 # 14. Baralho do alfabeto e orientação da palma
 
-**Situação:** aceita, em 11/11/2026. Ainda não implementada.
+**Situação:** aceita, em 11/11/2026. A orientação da palma foi implementada em 12/11/2026. O baralho do alfabeto ainda não.
 
 ## Contexto
 
@@ -28,6 +28,14 @@ Algumas letras do alfabeto manual se distinguem pela orientação da palma, que 
 Assim, as 3 estrelas e a regra de acerto continuam as mesmas dos outros baralhos.
 
 **Orientação da palma.** A palma passa a ser classificada em para a frente, para trás, para o lado, para cima ou para baixo, calculada pelos pontos 3D da mão. Ela vira um critério opcional da configuração de mão: as letras que precisam dela informam a orientação. As cartas de Ciências continuam sem esse critério, porque o glossário não informa a orientação. Cada letra ganha testes de quase acerto, como exige a skill `sign-recognition-precision`.
+
+**Como a palma é calculada**, em `src/domain/recognition/hand.model.ts`:
+
+- O jogo calcula a direção perpendicular à palma pelo produto vetorial entre os vetores do punho até a base do indicador e do punho até a base do mínimo, nos pontos 3D da mão.
+- O maior componente dessa direção decide a orientação: para a câmera é "para a frente", para quem sinaliza é "para você", para cima, para baixo ou para o lado.
+- Uma regra de configuração de mão pode exigir uma orientação. Com a orientação errada, a mão não é aceita, mesmo com todos os dedos certos, e o retorno diz "Palma deveria estar para a frente", por exemplo.
+
+**Suposição a conferir no celular.** O MediaPipe identifica a mão como direita ou esquerda supondo uma imagem espelhada, como a de uma câmera de selfie. O jogo envia a imagem sem espelhar, então o rótulo vem trocado em relação à mão real. O cálculo da palma depende desse lado e está isolado na função `palmSideSign`. Se a palma aparecer invertida num teste real ("para você" quando está para a frente), basta inverter essa função.
 
 **Cartas e aprendizado.** A carta mostra a letra grande, por exemplo "A", no lugar da figura. A revelação e a aba do alfabeto em "Aprender os sinais" mostram o trecho do vídeo daquela letra.
 
