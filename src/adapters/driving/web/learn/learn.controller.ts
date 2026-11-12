@@ -5,8 +5,8 @@ import { LearnView } from './learn.view';
 export class LearnController implements Screen {
   private readonly view: LearnView;
 
-  constructor(decks: readonly Deck[], glossaryUrl: string) {
-    this.view = new LearnView(decks, glossaryUrl);
+  constructor(decks: readonly Deck[], glossaryUrl: string, alphabetUrl: string) {
+    this.view = new LearnView(decks, glossaryUrl, alphabetUrl);
   }
 
   mount(container: HTMLElement): void {

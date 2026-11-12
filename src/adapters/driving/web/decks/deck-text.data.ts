@@ -2,7 +2,12 @@ import type { DeckLevel } from '../../../../domain/decks/deck.model';
 import type { Difficulty } from '../../../../domain/recognition/recognition-profile.model';
 
 export const DECK_NAMES: Readonly<Record<string, string>> = {
+  alphabet: 'Alfabeto',
   science: 'Ciências',
+};
+
+export const DECK_NOTES: Readonly<Record<string, string>> = {
+  alphabet: 'As regras das letras ainda não foram revisadas por uma pessoa fluente em Libras.',
 };
 
 export const LEVEL_NAMES: Record<DeckLevel, string> = {

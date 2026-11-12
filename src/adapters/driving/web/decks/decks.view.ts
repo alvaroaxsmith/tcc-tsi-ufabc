@@ -3,7 +3,7 @@ import type { GameSettings } from '../../../../domain/decks/game-settings.model'
 import { DIFFICULTIES, type Difficulty } from '../../../../domain/recognition/recognition-profile.model';
 import { element, replaceChildren } from '../shared/dom.util';
 import { screenHeader } from '../shared/screen-header.view';
-import { DECK_NAMES, DECKS_TEXT, DIFFICULTY_TEXT, LEVEL_NAMES } from './deck-text.data';
+import { DECK_NAMES, DECK_NOTES, DECKS_TEXT, DIFFICULTY_TEXT, LEVEL_NAMES } from './deck-text.data';
 
 export type DecksViewHandlers = {
   toggleDeck(deckId: string): void;
@@ -25,7 +25,7 @@ export class DecksView {
     replaceChildren(this.content, [
       element('section', { class: 'card-panel' }, [
         element('h2', {}, [DECKS_TEXT.decksTitle]),
-        ...this.decks.map((deck) => this.deckSwitch(deck, settings)),
+        ...this.decks.flatMap((deck) => [this.deckSwitch(deck, settings), this.deckNote(deck)]),
         element('p', { class: 'field-hint' }, [DECKS_TEXT.lastDeckNote]),
       ]),
       element('section', { class: 'card-panel' }, [
@@ -45,6 +45,11 @@ export class DecksView {
       element('span', { class: 'setting-name' }, [DECK_NAMES[deck.id] ?? deck.id]),
       element('span', { class: 'setting-hint' }, [`${LEVEL_NAMES[deck.level]} · ${DECKS_TEXT.cards(deck.terms.length)}`]),
     ]);
+  }
+
+  private deckNote(deck: Deck): HTMLElement | false {
+    const note = DECK_NOTES[deck.id];
+    return note !== undefined && element('p', { class: 'deck-review-note' }, [note]);
   }
 
   private difficultyChoice(difficulty: Difficulty, settings: GameSettings): HTMLElement {

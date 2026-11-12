@@ -511,7 +511,7 @@ h3 {
   font-weight: 700;
 }
 
-.science-card {
+.playing-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -526,15 +526,15 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-.science-card.is-flipping {
+.playing-card.is-flipping {
   animation: flip-in 700ms cubic-bezier(0.3, 1.4, 0.6, 1);
 }
 
-.science-card-symbol {
+.playing-card-symbol {
   width: 75%;
 }
 
-.science-card-word {
+.playing-card-word {
   font-size: 1.2rem;
   font-weight: 700;
   text-align: center;
@@ -554,7 +554,7 @@ h3 {
   align-items: center;
 }
 
-.reveal-sign .science-card {
+.reveal-sign .playing-card {
   width: 110px;
 }
 
@@ -1354,4 +1354,31 @@ h3 {
 .result-feedback {
   grid-column: 1 / -1;
   font-size: 0.9rem;
+}
+
+.term-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink, currentColor);
+}
+
+.playing-card-symbol.term-glyph {
+  font-size: clamp(4rem, 22vw, 7rem);
+}
+
+.term-symbol.term-glyph {
+  font-size: 2rem;
+}
+
+.reception-option-symbol.term-glyph {
+  font-size: 2.5rem;
+}
+
+.deck-review-note {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted, inherit);
 }

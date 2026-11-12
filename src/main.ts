@@ -27,6 +27,7 @@ import { RESEARCH_SIGNING_WINDOW_MS } from './application/services/capture-reque
 import { ResearchService } from './application/services/research.service';
 import { SignChallengeService } from './application/services/sign-challenge.service';
 import { ALL_TERMS, DECKS } from './domain/decks/deck-catalog.data';
+import { ALPHABET_SOURCE_URL } from './domain/glossary/alphabet-deck.data';
 import { GLOSSARY_SOURCE_URL, SCIENCE_DECK } from './domain/glossary/science-deck.data';
 
 const signCapture = new MediaPipeSignCaptureAdapter(
@@ -43,7 +44,7 @@ const gameSettings = new GameSettingsService(new LocalStorageSettingsStore(), DE
 
 const screens: ScreenFactories = {
   home: () => new HomeController(),
-  learn: () => new LearnController(DECKS, GLOSSARY_SOURCE_URL),
+  learn: () => new LearnController(DECKS, GLOSSARY_SOURCE_URL, ALPHABET_SOURCE_URL),
   decks: () => new DecksController(gameSettings, DECKS),
   play: () =>
     new SignChallengeController(new SignChallengeService(signCapture, haptics, ALL_TERMS, Math.random), signCapture, undefined, gameSettings),

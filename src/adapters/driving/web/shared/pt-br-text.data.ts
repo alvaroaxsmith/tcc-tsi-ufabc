@@ -69,7 +69,7 @@ export const TEXT = {
     online: 'Jogar online',
     onlineHint: 'Cada um no seu celular',
     learn: 'Aprender os sinais',
-    learnHint: 'Vídeos do Glossário Librateca',
+    learnHint: 'Alfabeto e sinais de ciências',
     lab: 'Laboratório',
     labHint: 'Testar o reconhecimento',
     decks: 'Baralhos e nível',
@@ -114,6 +114,8 @@ export const TEXT = {
     intro: 'Veja cada sinal antes de jogar. Alguns termos têm mais de uma forma, e todas valem no jogo.',
     credits: 'Sinais do Glossário Librateca. Os vídeos são exibidos pelo YouTube e pertencem às fontes indicadas.',
     glossaryLink: 'Abrir o Glossário Librateca',
+    alphabetCredits: 'Letras do vídeo "Alfabeto em Libras", de Kate Kumada, exibido pelo YouTube em câmera lenta.',
+    alphabetLink: 'Abrir o vídeo do alfabeto',
   },
   challenge: {
     title: 'Desafio de sinais',

@@ -1,7 +1,7 @@
 import { RESEARCH_SIGNING_WINDOW_MS } from '../../../../application/services/capture-requests.data';
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { button, element, replaceChildren } from '../shared/dom.util';
-import { scienceCard } from '../shared/science-card.view';
+import { playingCard } from '../shared/playing-card.view';
 import { MessageView } from '../shared/screen-header.view';
 import { RESEARCH_TEXT } from './research-text.data';
 
@@ -33,7 +33,7 @@ export class ProductionTestView {
     });
     replaceChildren(this.content, [
       element('p', { class: 'card-counter' }, [RESEARCH_TEXT.progress(position, total)]),
-      scienceCard(term),
+      playingCard(term),
       element('p', { class: 'signing-call' }, [RESEARCH_TEXT.production.signThis]),
       this.cameraPanel,
       recordButton,

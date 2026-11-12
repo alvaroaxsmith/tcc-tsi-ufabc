@@ -1,4 +1,4 @@
-import { element } from './dom.util';
+import { button, element } from './dom.util';
 
 type YouTubePlayer = {
   mute(): void;
@@ -6,10 +6,13 @@ type YouTubePlayer = {
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   getCurrentTime(): number;
   getPlayerState(): number;
+  setPlaybackRate(rate: number): void;
   destroy(): void;
 };
 
-export type ClipWindow = { startSeconds: number; endSeconds: number };
+export type ClipWindow = { startSeconds: number; endSeconds: number; playbackRate?: number };
+
+export const LETTER_CLIP_PLAYBACK_RATE = 0.5;
 type YouTubeNamespace = {
   Player: new (
     host: HTMLElement,
@@ -45,8 +48,9 @@ function loadApi(): Promise<YouTubeNamespace> {
 const isOutside = (time: number, { startSeconds, endSeconds }: ClipWindow): boolean =>
   time >= endSeconds || time < startSeconds - SEEK_TOLERANCE_SECONDS;
 
-function restart(player: YouTubePlayer, { startSeconds }: ClipWindow): void {
+function restart(player: YouTubePlayer, { startSeconds, playbackRate }: ClipWindow): void {
   player.seekTo(startSeconds, true);
+  if (playbackRate !== undefined) player.setPlaybackRate(playbackRate);
   player.playVideo();
 }
 
@@ -89,4 +93,10 @@ export function youTubeClip(videoId: string, span: ClipWindow): HTMLElement {
     });
   });
   return clip;
+}
+
+export function youTubeClipOnDemand(videoId: string, span: ClipWindow, label: string): HTMLElement {
+  const container = element('div', { class: 'youtube-clip-on-demand' });
+  container.append(button(label, 'button', () => container.replaceChildren(youTubeClip(videoId, span))));
+  return container;
 }

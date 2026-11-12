@@ -5,11 +5,11 @@ import { button, element, replaceChildren } from '../shared/dom.util';
 import { openMojiImage } from '../shared/openmoji.view';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
-import { scienceCard } from '../shared/science-card.view';
+import { playingCard } from '../shared/playing-card.view';
+import { signVideo } from '../shared/sign-video.view';
 import { feedbackList } from '../shared/sign-feedback.view';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
 import { signHints, sourceCredit } from '../shared/sign-hints.view';
-import { youTubeFrame } from '../shared/youtube-player.view';
 
 export type SignChallengeViewHandlers = {
   choosePlayerCount(count: number): void;
@@ -80,7 +80,7 @@ export class SignChallengeView {
   showWaitingForOthers(challenge: SignChallenge, term: GlossaryTerm): void {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
-      element('section', { class: 'signing-area' }, [scienceCard(term), this.waitingNote(TEXT.online.waitingOthers)]),
+      element('section', { class: 'signing-area' }, [playingCard(term), this.waitingNote(TEXT.online.waitingOthers)]),
     ]);
   }
 
@@ -88,7 +88,7 @@ export class SignChallengeView {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
       element('section', { class: 'signing-area' }, [
-        scienceCard(term, 'is-flipping'),
+        playingCard(term, 'is-flipping'),
         element('p', { class: 'signing-call' }, [TEXT.challenge.signNow]),
         this.cameraPanel,
       ]),
@@ -108,7 +108,7 @@ export class SignChallengeView {
       this.scoreboard(challenge.players),
       element('section', { class: 'reveal-area card-panel' }, [
         element('h2', {}, [TEXT.challenge.resultsTitle]),
-        element('div', { class: 'reveal-sign' }, [scienceCard(term), youTubeFrame(variation.youTubeId, TEXT.hints.playVideo(term.word))]),
+        element('div', { class: 'reveal-sign' }, [playingCard(term), signVideo(term, variation)]),
         signHints(variation),
         sourceCredit(variation),
         element('ol', { class: 'round-results' }, challenge.players.map((player, index) => this.resultRow(challenge, player, index, canControl, feedback[index] ?? []))),
