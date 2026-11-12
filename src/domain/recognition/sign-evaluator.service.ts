@@ -22,6 +22,8 @@ export type SignEvaluation = ParameterCheck & {
   detectedRegions: BodyRegion[];
   detectedMovements: MovementFamily[];
   framesWithHands: number;
+  closestPose: HandPose | null;
+  closestHandCount: number;
 };
 
 export const MAXIMUM_STARS = 3;
@@ -48,6 +50,8 @@ const EMPTY_EVALUATION: SignEvaluation = {
   detectedRegions: [],
   detectedMovements: [],
   framesWithHands: 0,
+  closestPose: null,
+  closestHandCount: 0,
 };
 
 const sameIds = (a: number[], b: number[]) => a.length === b.length && a.every((id) => b.includes(id));
@@ -152,8 +156,12 @@ function checkVariation(variation: SignVariation, samples: Sample[], profile: Re
 
   const handshape = timeline.heldMs >= profile.handshapeHoldMs;
   const stars = [handshape, location, movement].filter(Boolean).length;
-  const bestHandshapeScore = Math.max(0, ...samples.map((sample) => bestScore(sample.dominantPose, variation.dominantHandshapes)));
-  return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements };
+  const scores = samples.map((sample) => bestScore(sample.dominantPose, variation.dominantHandshapes));
+  const bestHandshapeScore = Math.max(0, ...scores);
+  const closest = samples[scores.indexOf(bestHandshapeScore)] ?? samples[0];
+  const closestPose = closest?.dominantPose ?? null;
+  const closestHandCount = closest ? (closest.base ? 2 : 1) : 0;
+  return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements, closestPose, closestHandCount };
 }
 
 export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm, profile: RecognitionProfile = NORMAL_PROFILE): SignEvaluation {
@@ -178,5 +186,7 @@ export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm,
     detectedRegions: [...new Set(best.signing.flatMap((sample) => [...sample.regions]))],
     detectedMovements: [...best.movements],
     framesWithHands: framesWithHands.length,
+    closestPose: best.closestPose,
+    closestHandCount: best.closestHandCount,
   };
 }

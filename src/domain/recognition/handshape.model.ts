@@ -36,14 +36,16 @@ function bandScore(value: number, band: Band): number {
   return Math.max(0, 1 - outside / SOFT_MARGIN);
 }
 
-const fingerScore = (extension: number, target: FingerTarget): number =>
+export const fingerScore = (extension: number, target: FingerTarget): number =>
   target === 'any' ? 1 : bandScore(extension, FINGER_BANDS[target]);
 
 const thumbScore = (thumb: ThumbPosition, target: ThumbTarget): number => (target === 'any' || target === thumb ? 1 : 0);
 
+export const isSpreadApart = (spreadRadians: number): boolean => spreadRadians >= SPREAD_APART_RADIANS;
+
 function spreadScore(spreadRadians: number, target: SpreadTarget): number {
   if (target === 'any') return 1;
-  const isApart = spreadRadians >= SPREAD_APART_RADIANS;
+  const isApart = isSpreadApart(spreadRadians);
   return (target === 'apart') === isApart ? 1 : 0;
 }
 

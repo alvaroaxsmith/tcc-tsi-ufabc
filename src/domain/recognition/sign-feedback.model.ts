@@ -1,0 +1,73 @@
+import { usesBothHands, type GlossaryTerm, type SignVariation } from '../glossary/glossary-term.model';
+import type { BodyRegion } from './body-region.model';
+import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
+import { findHandshape } from './handshape-catalog.data';
+import { fingerScore, handshapeScore, isSpreadApart, type FingerTarget, type HandshapeDescriptor } from './handshape.model';
+import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
+import type { MovementFamily } from './movement.model';
+import type { RecognitionProfile } from './recognition-profile.model';
+import type { SignEvaluation } from './sign-evaluator.service';
+
+export type SignFeedback =
+  | { kind: 'noHands' }
+  | { kind: 'bothHands' }
+  | { kind: 'finger'; finger: Finger; expected: FingerTarget; seen: FingerTarget }
+  | { kind: 'thumb'; expected: ThumbPosition; seen: ThumbPosition }
+  | { kind: 'spread'; expected: 'together' | 'apart' }
+  | { kind: 'holdLonger' }
+  | { kind: 'location'; expected: BodyRegion[]; seen: BodyRegion[] }
+  | { kind: 'movement'; expected: MovementFamily[]; seen: MovementFamily[] };
+
+const EXTENDED_FROM = 0.7;
+const CLOSED_UP_TO = 0.25;
+const PERFECT_FINGER = 1;
+
+const unique = <T>(items: readonly T[]): T[] => [...new Set(items)];
+
+const seenState = (extension: number): FingerTarget =>
+  extension >= EXTENDED_FROM ? 'extended' : extension <= CLOSED_UP_TO ? 'closed' : 'curved';
+
+function closestDescriptor(pose: HandPose, variation: SignVariation): HandshapeDescriptor | undefined {
+  const descriptors = variation.dominantHandshapes.flatMap((id) => findHandshape(id) ?? []);
+  return [...descriptors].sort((a, b) => handshapeScore(pose, b) - handshapeScore(pose, a))[0];
+}
+
+function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): SignFeedback[] {
+  const fingers: SignFeedback[] = FINGERS.filter(
+    (finger) => descriptor.fingers[finger] !== 'any' && fingerScore(pose.extension[finger], descriptor.fingers[finger]) < PERFECT_FINGER,
+  ).map((finger) => ({ kind: 'finger', finger, expected: descriptor.fingers[finger], seen: seenState(pose.extension[finger]) }));
+  const thumb: SignFeedback[] =
+    descriptor.thumb !== 'any' && descriptor.thumb !== pose.thumb ? [{ kind: 'thumb', expected: descriptor.thumb, seen: pose.thumb }] : [];
+  const spread: SignFeedback[] =
+    descriptor.spread !== 'any' && (descriptor.spread === 'apart') !== isSpreadApart(pose.spreadRadians)
+      ? [{ kind: 'spread', expected: descriptor.spread }]
+      : [];
+  return [...fingers, ...thumb, ...spread];
+}
+
+function handFeedback(evaluation: SignEvaluation, variation: SignVariation, profile: RecognitionProfile): SignFeedback[] {
+  if (evaluation.handshape) return [];
+  if (usesBothHands(variation) && evaluation.closestHandCount < 2) return [{ kind: 'bothHands' }];
+  if (evaluation.bestHandshapeScore >= profile.handshapeMatchThreshold) return [{ kind: 'holdLonger' }];
+  const descriptor = evaluation.closestPose && closestDescriptor(evaluation.closestPose, variation);
+  return evaluation.closestPose && descriptor ? shapeFeedback(evaluation.closestPose, descriptor) : [];
+}
+
+function locationFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
+  if (evaluation.location) return [];
+  const expected = unique(variation.locationIds.flatMap((id) => REGION_BY_LOCATION_ID[id] ?? []));
+  return [{ kind: 'location', expected, seen: evaluation.detectedRegions }];
+}
+
+function movementFeedback(evaluation: SignEvaluation, variation: SignVariation): SignFeedback[] {
+  if (evaluation.movement) return [];
+  const expected = unique(variation.movementIds.flatMap((id) => FAMILY_BY_MOVEMENT_ID[id] ?? []));
+  return [{ kind: 'movement', expected, seen: evaluation.detectedMovements }];
+}
+
+export function explainSign(evaluation: SignEvaluation, term: GlossaryTerm, profile: RecognitionProfile): SignFeedback[] {
+  if (evaluation.framesWithHands === 0) return [{ kind: 'noHands' }];
+  const variation = term.variations[evaluation.variationIndex] ?? term.variations[0];
+  if (!variation) return [];
+  return [...handFeedback(evaluation, variation, profile), ...locationFeedback(evaluation, variation), ...movementFeedback(evaluation, variation)];
+}
