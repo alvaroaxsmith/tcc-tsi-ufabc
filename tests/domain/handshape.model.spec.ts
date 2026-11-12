@@ -69,3 +69,32 @@ describe('palm in a handshape rule', () => {
     expect(matchesHandshape(backOfHand, handshape(5))).toBe(true);
   });
 });
+
+describe('required thumb', () => {
+  const letterA = () => findHandshape(1001)!;
+
+  it('finds letter handshapes by id', () => {
+    expect(letterA().description).toBe('Mão fechada, polegar ao lado do indicador');
+  });
+
+  it('rejects a required thumb in the wrong position', () => {
+    const hand = fist({ thumb: 'across', side: 'Left' });
+    expect(handshapeScore(describeHandPose(hand), letterA())).toBe(0);
+  });
+
+  it('keeps a wrong thumb tolerant when the rule does not require it', () => {
+    expect(handshapeScore(describeHandPose(fist({ thumb: 'across' })), handshape(39))).toBeGreaterThan(0);
+  });
+});
+
+describe('tucked thumb', () => {
+  const tucked = { ...handshape(39), thumb: 'tucked' as const, thumbRequired: true };
+
+  it.each(['across', 'touching'] as const)('accepts a thumb %s as tucked', (thumb) => {
+    expect(handshapeScore({ ...describeHandPose(fist()), thumb }, tucked)).toBeGreaterThan(0.85);
+  });
+
+  it('rejects a thumb alongside the hand as tucked', () => {
+    expect(handshapeScore({ ...describeHandPose(fist()), thumb: 'alongside' }, tucked)).toBe(0);
+  });
+});

@@ -1,3 +1,4 @@
+import { ALPHABET_HANDSHAPES } from './alphabet-handshapes.data';
 import type { FingerTarget, HandshapeDescriptor, SpreadTarget, ThumbTarget } from './handshape.model';
 
 const allFingers = (target: FingerTarget) => ({ index: target, middle: target, ring: target, pinky: target });
@@ -30,5 +31,7 @@ export const HANDSHAPE_CATALOG: readonly HandshapeDescriptor[] = [
   shape(78, 'Indicador, médio e anelar abertos', { index: 'extended', middle: 'extended', ring: 'extended', pinky: 'closed' }, 'any', 'any'),
 ];
 
+const ALL_HANDSHAPES: readonly HandshapeDescriptor[] = [...HANDSHAPE_CATALOG, ...ALPHABET_HANDSHAPES];
+
 export const findHandshape = (id: number): HandshapeDescriptor | undefined =>
-  HANDSHAPE_CATALOG.find((descriptor) => descriptor.id === id);
+  ALL_HANDSHAPES.find((descriptor) => descriptor.id === id);

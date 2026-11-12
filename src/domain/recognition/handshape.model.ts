@@ -3,7 +3,14 @@ import { NORMAL_PROFILE } from './recognition-profile.model';
 
 export type FingerTarget = 'extended' | 'curved' | 'closed' | 'open' | 'any';
 
-export type ThumbTarget = ThumbPosition | 'any';
+export type ThumbTarget = ThumbPosition | 'tucked' | 'any';
+
+export type ThumbRequirement = Exclude<ThumbTarget, 'any'>;
+
+const TUCKED_POSITIONS: readonly ThumbPosition[] = ['across', 'touching'];
+
+export const thumbFits = (thumb: ThumbPosition, target: ThumbTarget): boolean =>
+  target === 'any' || target === thumb || (target === 'tucked' && TUCKED_POSITIONS.includes(thumb));
 
 export type SpreadTarget = 'together' | 'apart' | 'any';
 
@@ -14,6 +21,7 @@ export type HandshapeDescriptor = {
   thumb: ThumbTarget;
   spread: SpreadTarget;
   palm?: PalmOrientation;
+  thumbRequired?: boolean;
 };
 
 type Band = { min: number; max: number };
@@ -40,7 +48,7 @@ function bandScore(value: number, band: Band): number {
 export const fingerScore = (extension: number, target: FingerTarget): number =>
   target === 'any' ? 1 : bandScore(extension, FINGER_BANDS[target]);
 
-const thumbScore = (thumb: ThumbPosition, target: ThumbTarget): number => (target === 'any' || target === thumb ? 1 : 0);
+const thumbScore = (thumb: ThumbPosition, target: ThumbTarget): number => (thumbFits(thumb, target) ? 1 : 0);
 
 export const isSpreadApart = (spreadRadians: number): boolean => spreadRadians >= SPREAD_APART_RADIANS;
 
@@ -64,8 +72,11 @@ export function handshapeSimilarity(pose: HandPose, descriptor: HandshapeDescrip
 export const palmMatches = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
   descriptor.palm === undefined || descriptor.palm === pose.palm;
 
+export const thumbMatches = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
+  !descriptor.thumbRequired || thumbFits(pose.thumb, descriptor.thumb);
+
 export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor): number {
-  if (!palmMatches(pose, descriptor)) return 0;
+  if (!palmMatches(pose, descriptor) || !thumbMatches(pose, descriptor)) return 0;
   if (fingerScoresOf(pose, descriptor).some((score) => score < MINIMUM_SCORE_PER_FINGER)) return 0;
   return handshapeSimilarity(pose, descriptor);
 }

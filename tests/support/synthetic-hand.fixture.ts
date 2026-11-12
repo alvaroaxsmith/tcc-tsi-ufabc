@@ -124,7 +124,7 @@ export function handFor(descriptor: HandshapeDescriptor, overrides: Partial<Synt
       ring: stateFor(descriptor.fingers.ring),
       pinky: stateFor(descriptor.fingers.pinky),
     },
-    thumb: descriptor.thumb === 'any' ? 'alongside' : descriptor.thumb,
+    thumb: descriptor.thumb === 'any' ? 'alongside' : descriptor.thumb === 'tucked' ? 'across' : descriptor.thumb,
     spread: descriptor.spread === 'apart' ? 'apart' : 'together',
     ...overrides,
   });

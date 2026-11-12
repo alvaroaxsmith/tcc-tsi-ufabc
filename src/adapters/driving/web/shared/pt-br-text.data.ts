@@ -1,7 +1,7 @@
 import type { BodyRegion } from '../../../../domain/recognition/body-region.model';
 import type { MovementFamily } from '../../../../domain/recognition/movement.model';
-import type { Finger, PalmOrientation, ThumbPosition } from '../../../../domain/recognition/hand.model';
-import type { FingerTarget } from '../../../../domain/recognition/handshape.model';
+import type { Finger, PalmOrientation } from '../../../../domain/recognition/hand.model';
+import type { FingerTarget, ThumbRequirement } from '../../../../domain/recognition/handshape.model';
 
 const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
 
@@ -43,11 +43,12 @@ export const FINGER_STATES: Record<FingerTarget, string> = {
   any: 'livre',
 };
 
-export const THUMB_POSITIONS: Record<ThumbPosition, string> = {
+export const THUMB_POSITIONS: Record<ThumbRequirement, string> = {
   extended: 'aberto',
   alongside: 'ao lado da mão',
   across: 'dobrado na palma',
   touching: 'tocando a ponta dos dedos',
+  tucked: 'dobrado sobre os dedos',
 };
 
 export const PALM_ORIENTATIONS: Record<PalmOrientation, string> = {

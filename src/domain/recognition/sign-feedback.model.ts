@@ -2,7 +2,7 @@ import { usesBothHands, type GlossaryTerm, type SignVariation } from '../glossar
 import type { BodyRegion } from './body-region.model';
 import { FINGERS, type Finger, type HandPose, type PalmOrientation, type ThumbPosition } from './hand.model';
 import { findHandshape } from './handshape-catalog.data';
-import { fingerScore, handshapeSimilarity, isSpreadApart, type FingerTarget, type HandshapeDescriptor } from './handshape.model';
+import { fingerScore, handshapeSimilarity, isSpreadApart, thumbFits, type FingerTarget, type HandshapeDescriptor, type ThumbRequirement } from './handshape.model';
 import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
 import type { MovementFamily } from './movement.model';
 import type { SignEvaluation } from './sign-evaluator.service';
@@ -12,7 +12,7 @@ export type SignFeedback =
   | { kind: 'bothHands' }
   | { kind: 'otherHand' }
   | { kind: 'finger'; finger: Finger; expected: FingerTarget; seen: FingerTarget }
-  | { kind: 'thumb'; expected: ThumbPosition; seen: ThumbPosition }
+  | { kind: 'thumb'; expected: ThumbRequirement; seen: ThumbPosition }
   | { kind: 'spread'; expected: 'together' | 'apart' }
   | { kind: 'palm'; expected: PalmOrientation; seen: PalmOrientation }
   | { kind: 'holdLonger' }
@@ -40,7 +40,7 @@ export function shapeFeedback(pose: HandPose, descriptor: HandshapeDescriptor): 
     (finger) => descriptor.fingers[finger] !== 'any' && fingerScore(pose.extension[finger], descriptor.fingers[finger]) < PERFECT_FINGER,
   ).map((finger) => ({ kind: 'finger', finger, expected: descriptor.fingers[finger], seen: seenState(pose.extension[finger]) }));
   const thumb: SignFeedback[] =
-    descriptor.thumb !== 'any' && descriptor.thumb !== pose.thumb ? [{ kind: 'thumb', expected: descriptor.thumb, seen: pose.thumb }] : [];
+    descriptor.thumb !== 'any' && !thumbFits(pose.thumb, descriptor.thumb) ? [{ kind: 'thumb', expected: descriptor.thumb, seen: pose.thumb }] : [];
   const spread: SignFeedback[] =
     descriptor.spread !== 'any' && (descriptor.spread === 'apart') !== isSpreadApart(pose.spreadRadians)
       ? [{ kind: 'spread', expected: descriptor.spread }]
