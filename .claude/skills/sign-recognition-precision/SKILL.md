@@ -22,7 +22,7 @@ These rules protect the recognizer against false positives. Read `docs/decisoes/
 ## Time, not frames
 
 - Every hold and duration is measured in milliseconds from frame timestamps, never in frame counts. Results must be the same at 15 and 60 frames per second.
-- The handshape must be held for `HANDSHAPE_HOLD_MS`, with a hold that decays twice as fast as it grows when a frame fails.
+- The handshape must be held for the profile's `handshapeHoldMs` (`recognition-profile.model.ts`: Easy and Normal), with a hold that decays twice as fast as it grows when a frame fails.
 
 ## Preparation movement
 

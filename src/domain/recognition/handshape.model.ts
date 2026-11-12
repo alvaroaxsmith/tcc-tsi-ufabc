@@ -1,4 +1,5 @@
 import { FINGERS, type Finger, type HandPose, type ThumbPosition } from './hand.model';
+import { NORMAL_PROFILE } from './recognition-profile.model';
 
 export type FingerTarget = 'extended' | 'curved' | 'closed' | 'open' | 'any';
 
@@ -30,8 +31,6 @@ const THUMB_WEIGHT = 0.5;
 const SPREAD_WEIGHT = 0.5;
 const SPREAD_APART_RADIANS = (22 * Math.PI) / 180;
 
-export const HANDSHAPE_MATCH_THRESHOLD = 0.85;
-
 function bandScore(value: number, band: Band): number {
   const outside = value < band.min ? band.min - value : value > band.max ? value - band.max : 0;
   return Math.max(0, 1 - outside / SOFT_MARGIN);
@@ -58,5 +57,8 @@ export function handshapeScore(pose: HandPose, descriptor: HandshapeDescriptor):
   return (fingersTotal + thumbTotal + spreadTotal) / maximum;
 }
 
-export const matchesHandshape = (pose: HandPose, descriptor: HandshapeDescriptor): boolean =>
-  handshapeScore(pose, descriptor) >= HANDSHAPE_MATCH_THRESHOLD;
+export const matchesHandshape = (
+  pose: HandPose,
+  descriptor: HandshapeDescriptor,
+  threshold = NORMAL_PROFILE.handshapeMatchThreshold,
+): boolean => handshapeScore(pose, descriptor) >= threshold;

@@ -3,6 +3,7 @@ import { findTerm } from '../../src/domain/glossary/glossary-term.model';
 import { SCIENCE_DECK } from '../../src/domain/glossary/science-deck.data';
 import { findHandshape } from '../../src/domain/recognition/handshape-catalog.data';
 import { evaluateSign, handUseOf, MAXIMUM_STARS } from '../../src/domain/recognition/sign-evaluator.service';
+import { EASY_PROFILE, NORMAL_PROFILE } from '../../src/domain/recognition/recognition-profile.model';
 import { halfBentHand, handFor, openHand } from '../support/synthetic-hand.fixture';
 import { HAND_SIZE, backAndForthPath, circlePath, durationFrames, recordFrames } from '../support/synthetic-sign.fixture';
 
@@ -142,5 +143,44 @@ describe('evaluateSign measures time, not frames', () => {
 
   it.each([16, 66])('accepts a handshape held for 700 ms at a frame every %i ms', (intervalMs) => {
     expect(evaluateSign(heldFor(700, intervalMs), term('coracao')).handshape).toBe(true);
+  });
+});
+
+describe('evaluateSign on the easy profile', () => {
+  const briefVertebrateHold = () =>
+    recordFrames((progress, index) => {
+      const wrist = backAndForthPath(0.5, 0.65, 0.08, 2)(progress);
+      return [index >= 10 && index <= 14 ? handFor(handshape(43), { wrist, size: HAND_SIZE }) : openHand({ wrist, size: HAND_SIZE })];
+    });
+
+  const heartWithLooseThumbAndSpread = () =>
+    recordFrames((progress) => [
+      handFor(handshape(3), {
+        wrist: { x: 0.5, y: 0.7 },
+        size: HAND_SIZE,
+        thumb: 'alongside',
+        spread: 'apart',
+        rotationRadians: Math.sin(progress * 4 * Math.PI) * 0.6,
+      }),
+    ]);
+
+  it('accepts on Easy a handshape held for 300 ms that Normal refuses', () => {
+    expect(evaluateSign(briefVertebrateHold(), term('vertebrado'), EASY_PROFILE).handshape).toBe(true);
+    expect(evaluateSign(briefVertebrateHold(), term('vertebrado'), NORMAL_PROFILE).handshape).toBe(false);
+  });
+
+  it('accepts on Easy a handshape at 80% similarity that Normal refuses', () => {
+    expect(evaluateSign(heartWithLooseThumbAndSpread(), term('coracao'), EASY_PROFILE).handshape).toBe(true);
+    expect(evaluateSign(heartWithLooseThumbAndSpread(), term('coracao'), NORMAL_PROFILE).handshape).toBe(false);
+  });
+
+  it('still requires the handshape on Easy', () => {
+    const evaluation = evaluateSign(twoHandsCircling(5), term('sistema-solar'), EASY_PROFILE);
+    expect(evaluation.handshape).toBe(false);
+    expect(evaluation.correct).toBe(false);
+  });
+
+  it('uses the normal profile when none is given', () => {
+    expect(evaluateSign(briefVertebrateHold(), term('vertebrado')).handshape).toBe(false);
   });
 });

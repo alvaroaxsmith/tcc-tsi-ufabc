@@ -3,10 +3,11 @@ import { regionsOf, type BodyRegion } from './body-region.model';
 import { planarDistance } from './geometry.util';
 import { describeHandPose, wristOf, type DetectedHand, type HandPose, type HandSide } from './hand.model';
 import { findHandshape } from './handshape-catalog.data';
-import { handshapeScore, HANDSHAPE_MATCH_THRESHOLD } from './handshape.model';
+import { handshapeScore } from './handshape.model';
 import { FAMILY_BY_MOVEMENT_ID, REGION_BY_LOCATION_ID } from './librateca-mapping.data';
 import { detectMovements, type MovementFamily, type MovementSample } from './movement.model';
 import type { PlayerFrame } from './player-frame.model';
+import { NORMAL_PROFILE, type RecognitionProfile } from './recognition-profile.model';
 
 export type HandUse = 'oneHanded' | 'symmetric' | 'asymmetric';
 
@@ -25,7 +26,6 @@ export type SignEvaluation = ParameterCheck & {
 
 export const MAXIMUM_STARS = 3;
 export const STARS_TO_BE_CORRECT = 2;
-export const HANDSHAPE_HOLD_MS = 450;
 export const POSTURE_LOCK_MS = 120;
 const LOCATION_HOLD_MS = 150;
 const MAXIMUM_FRAME_GAP_MS = 200;
@@ -89,14 +89,15 @@ function bestScore(pose: HandPose | null, handshapeIds: number[]): number {
   return Math.max(0, ...descriptors.map((descriptor) => handshapeScore(pose, descriptor)));
 }
 
-function matches(pose: HandPose | null, handshapeIds: number[]): boolean {
+function matchesWithin(pose: HandPose | null, handshapeIds: number[], threshold: number): boolean {
   const hasDescriptor = handshapeIds.some((id) => findHandshape(id));
   if (!hasDescriptor) return pose !== null;
-  return bestScore(pose, handshapeIds) >= HANDSHAPE_MATCH_THRESHOLD;
+  return bestScore(pose, handshapeIds) >= threshold;
 }
 
-function postureMatches(sample: Sample, variation: SignVariation): boolean {
+function postureMatches(sample: Sample, variation: SignVariation, threshold: number): boolean {
   const { dominantPose, basePose } = sample;
+  const matches = (pose: HandPose | null, ids: number[]) => matchesWithin(pose, ids, threshold);
   const dominantIds = variation.dominantHandshapes;
   const baseIds = variation.baseHandshapes;
   switch (handUseOf(variation)) {
@@ -136,8 +137,9 @@ function timeInRegions(samples: Sample[], regions: BodyRegion[]): number {
     .reduce((sum, sample) => sum + sample.durationMs, 0);
 }
 
-function checkVariation(variation: SignVariation, samples: Sample[]) {
-  const timeline = postureTimeline(samples, samples.map((sample) => postureMatches(sample, variation)));
+function checkVariation(variation: SignVariation, samples: Sample[], profile: RecognitionProfile) {
+  const holds = samples.map((sample) => postureMatches(sample, variation, profile.handshapeMatchThreshold));
+  const timeline = postureTimeline(samples, holds);
   const signing = timeline.lockedFrom === null ? samples : samples.slice(timeline.lockedFrom);
   const movements = detectMovements(signing);
 
@@ -148,18 +150,18 @@ function checkVariation(variation: SignVariation, samples: Sample[]) {
   const isLocked = timeline.lockedFrom !== null;
   const movement = expectedMovements.length === 0 || (isLocked && expectedMovements.some((family) => movements.has(family)));
 
-  const handshape = timeline.heldMs >= HANDSHAPE_HOLD_MS;
+  const handshape = timeline.heldMs >= profile.handshapeHoldMs;
   const stars = [handshape, location, movement].filter(Boolean).length;
   const bestHandshapeScore = Math.max(0, ...samples.map((sample) => bestScore(sample.dominantPose, variation.dominantHandshapes)));
   return { handshape, location, movement, stars, bestHandshapeScore, postureHeldMs: timeline.heldMs, signing, movements };
 }
 
-export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm): SignEvaluation {
+export function evaluateSign(frames: readonly PlayerFrame[], term: GlossaryTerm, profile: RecognitionProfile = NORMAL_PROFILE): SignEvaluation {
   const framesWithHands = frames.filter((frame) => frame.hands.length > 0);
   if (framesWithHands.length === 0 || term.variations.length === 0) return EMPTY_EVALUATION;
 
   const samples = toSamples(framesWithHands, dominantSideOf(framesWithHands));
-  const checks = term.variations.map((variation) => checkVariation(variation, samples));
+  const checks = term.variations.map((variation) => checkVariation(variation, samples, profile));
   const ranking = (check: (typeof checks)[number]) => check.stars + (check.handshape ? HANDSHAPE_TIEBREAKER : 0);
   const variationIndex = checks.reduce((best, check, index) => (ranking(check) > ranking(checks[best]!) ? index : best), 0);
   const best = checks[variationIndex]!;
