@@ -86,7 +86,7 @@ function spreadFromIndex(points: Point[]): Record<SpreadFinger, number> {
   };
 }
 
-export const palmSideSign = (side: HandSide): number => (side === 'Left' ? 1 : -1);
+export const palmSideSign = (side: HandSide): number => (side === 'Right' ? 1 : -1);
 
 function cross(a: Point, b: Point): Point {
   return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
@@ -114,7 +114,7 @@ export function describeHandPose(hand: DetectedHand): HandPose {
     },
     thumb: thumbPosition(points),
     spreadFromIndex: spreadFromIndex(points),
-    palm: palmOrientation(points, hand.side),
+    palm: palmOrientation(hand.points, hand.side),
   };
 }
 

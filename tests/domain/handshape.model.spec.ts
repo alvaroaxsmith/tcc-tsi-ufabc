@@ -56,16 +56,16 @@ describe('palm in a handshape rule', () => {
   const facingCamera = { ...handshape(5), palm: 'front' as const };
 
   it('accepts the shape with the palm the rule names', () => {
-    expect(matchesHandshape(describeHandPose(handFor(facingCamera, { side: 'Left' })), facingCamera)).toBe(true);
+    expect(matchesHandshape(describeHandPose(handFor(facingCamera, { side: 'Right' })), facingCamera)).toBe(true);
   });
 
   it('rejects a shape with the wrong palm even when every finger is right', () => {
-    const backOfHand = describeHandPose(handFor(facingCamera, { side: 'Left', yawRadians: 180 * DEGREE }));
+    const backOfHand = describeHandPose(handFor(facingCamera, { side: 'Right', yawRadians: 180 * DEGREE }));
     expect(handshapeScore(backOfHand, facingCamera)).toBe(0);
   });
 
   it('ignores the palm when the rule does not name one', () => {
-    const backOfHand = describeHandPose(handFor(handshape(5), { side: 'Left', yawRadians: 180 * DEGREE }));
+    const backOfHand = describeHandPose(handFor(handshape(5), { side: 'Right', yawRadians: 180 * DEGREE }));
     expect(matchesHandshape(backOfHand, handshape(5))).toBe(true);
   });
 });
@@ -78,7 +78,7 @@ describe('exact handshape rules', () => {
   });
 
   it('rejects a required thumb in the wrong position', () => {
-    const hand = fist({ thumb: 'across', side: 'Left' });
+    const hand = fist({ thumb: 'across', side: 'Right' });
     expect(handshapeScore(describeHandPose(hand), letterA())).toBe(0);
   });
 

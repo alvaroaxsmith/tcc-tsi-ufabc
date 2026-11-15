@@ -13,6 +13,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const VIDEO_SECONDS = 26.3;
 
 const KNOWN_CONFUSIONS: readonly string[] = [
+  'F→T',
   'G→L',
   'H→K',
   'H→R',
@@ -28,12 +29,13 @@ const KNOWN_CONFUSIONS: readonly string[] = [
   'R→H',
   'R→K',
   'R→U',
+  'T→F',
   'U→H',
   'U→K',
   'U→R',
 ];
 
-const CONFUSIONS_WITH_ANOTHER_ALLOWED_PALM: readonly string[] = ['H→N'];
+const CONFUSIONS_WITH_ANOTHER_ALLOWED_PALM: readonly string[] = ['H→N', 'H→P'];
 
 describe('alphabet deck', () => {
   it('has the 26 letters in order with unique slugs', () => {

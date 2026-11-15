@@ -24,7 +24,7 @@ export const letterTerm = (letter: string): GlossaryTerm => findTerm(ALPHABET_DE
 export const letterDescriptor = (letter: string): HandshapeDescriptor => findHandshape(letterTerm(letter).variations[0]!.dominantHandshapes[0]!)!;
 
 export const letterHand = (descriptor: HandshapeDescriptor, overrides: Partial<SyntheticHandOptions> = {}) =>
-  handFor(descriptor, { side: 'Left', size: HAND_SIZE, wrist: WRIST, ...PALM_TILT[descriptor.palm ?? 'front'], ...overrides });
+  handFor(descriptor, { side: 'Right', size: HAND_SIZE, wrist: WRIST, ...PALM_TILT[descriptor.palm ?? 'front'], ...overrides });
 
 function movementAt(movementIds: number[], progress: number): Partial<SyntheticHandOptions> {
   if (movementIds.includes(10)) return { rotationRadians: progress * TWIST_RADIANS };

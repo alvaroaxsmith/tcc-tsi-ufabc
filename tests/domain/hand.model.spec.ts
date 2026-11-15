@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { describeHandPose, meanExtension, palmOrientationRadians, palmSize } from '../../src/domain/recognition/hand.model';
+import { describeHandPose, meanExtension, palmOrientationRadians, palmSize, type PalmOrientation } from '../../src/domain/recognition/hand.model';
+import { RECORDED_LETTERS, recordedHand } from '../support/recorded-hands.fixture';
 import type { DetectedHand } from '../../src/domain/recognition/hand.model';
 import { fist, openHand, syntheticHand } from '../support/synthetic-hand.fixture';
 
@@ -72,40 +73,48 @@ describe('palmSize and palmOrientationRadians', () => {
 describe('palm orientation', () => {
   const DEGREE = Math.PI / 180;
   const palmOf = (hand: DetectedHand) => describeHandPose(hand).palm;
-  const leftLabeled = (overrides = {}) => openHand({ side: 'Left', spread: 'together', ...overrides });
+  const rightLabeled = (overrides = {}) => openHand({ side: 'Right', spread: 'together', ...overrides });
 
   it('sees the palm facing the camera', () => {
-    expect(palmOf(leftLabeled())).toBe('front');
+    expect(palmOf(rightLabeled())).toBe('front');
   });
 
-  it('sees the same palm for a hand labeled Right when it is mirrored', () => {
-    const hand = leftLabeled();
+  it('sees the same palm for a hand labeled Left when it is mirrored', () => {
+    const hand = rightLabeled();
     const wristX = hand.points[0]!.x;
-    const mirrored: DetectedHand = { side: 'Right', points: hand.points.map((p) => ({ ...p, x: 2 * wristX - p.x })) };
+    const mirrored: DetectedHand = { side: 'Left', points: hand.points.map((p) => ({ ...p, x: 2 * wristX - p.x })) };
     expect(palmOf(mirrored)).toBe('front');
   });
 
   it('sees the back of the hand', () => {
-    expect(palmOf(leftLabeled({ yawRadians: 180 * DEGREE }))).toBe('back');
+    expect(palmOf(rightLabeled({ yawRadians: 180 * DEGREE }))).toBe('back');
   });
 
   it('sees the palm facing up and down', () => {
-    expect(palmOf(leftLabeled({ pitchRadians: -90 * DEGREE }))).toBe('up');
-    expect(palmOf(leftLabeled({ pitchRadians: 90 * DEGREE }))).toBe('down');
+    expect(palmOf(rightLabeled({ pitchRadians: -90 * DEGREE }))).toBe('up');
+    expect(palmOf(rightLabeled({ pitchRadians: 90 * DEGREE }))).toBe('down');
   });
 
   it('sees the palm facing sideways', () => {
-    expect(palmOf(leftLabeled({ yawRadians: 90 * DEGREE }))).toBe('side');
+    expect(palmOf(rightLabeled({ yawRadians: 90 * DEGREE }))).toBe('side');
   });
 
-  it('decides with the world points when the detector provides them', () => {
-    const hand = { ...leftLabeled(), worldPoints: leftLabeled({ pitchRadians: -90 * DEGREE }).points };
-    expect(palmOf(hand)).toBe('up');
+  it('decides with the image points even when the detector provides world points', () => {
+    const hand = { ...rightLabeled(), worldPoints: rightLabeled({ pitchRadians: -90 * DEGREE }).points };
+    expect(palmOf(hand)).toBe('front');
   });
 
   it('uses the image points when there are no world points', () => {
-    const hand = leftLabeled();
+    const hand = rightLabeled();
     expect(hand.worldPoints).toBeUndefined();
     expect(palmOf(hand)).toBe('front');
+  });
+});
+
+describe('palm orientation of real hands', () => {
+  const EXPECTED_PALMS: Record<string, PalmOrientation> = { A: 'front', B: 'front', W: 'front', C: 'side', M: 'back', Q: 'back' };
+
+  it.each(RECORDED_LETTERS)('sees the palm of the letter %s from the alphabet video as the signer made it', (letter) => {
+    expect(describeHandPose(recordedHand(letter)).palm).toBe(EXPECTED_PALMS[letter]);
   });
 });

@@ -27,17 +27,24 @@ Algumas letras do alfabeto manual se distinguem pela orientação da palma, que 
 
 Assim, as 3 estrelas e a regra de acerto continuam as mesmas dos outros baralhos.
 
-**Orientação da palma.** A palma passa a ser classificada em para a frente, para trás, para o lado, para cima ou para baixo, calculada pelos pontos 3D da mão. Ela vira um critério opcional da configuração de mão: as letras que precisam dela informam a orientação. As cartas de Ciências continuam sem esse critério, porque o glossário não informa a orientação. Cada letra ganha testes de quase acerto, como exige a skill `sign-recognition-precision`.
+**Orientação da palma.** A palma passa a ser classificada em para a frente, para trás, para o lado, para cima ou para baixo, calculada pelos pontos da mão na imagem. Ela vira um critério opcional da configuração de mão: as letras que precisam dela informam a orientação. As cartas de Ciências continuam sem esse critério, porque o glossário não informa a orientação. Cada letra ganha testes de quase acerto, como exige a skill `sign-recognition-precision`.
 
 **Como a palma é calculada**, em `src/domain/recognition/hand.model.ts`:
 
-- O jogo calcula a direção perpendicular à palma pelo produto vetorial entre os vetores do punho até a base do indicador e do punho até a base do mínimo, nos pontos 3D da mão.
+- O jogo calcula a direção perpendicular à palma pelo produto vetorial entre os vetores do punho até a base do indicador e do punho até a base do mínimo, nos pontos da mão na imagem, com a profundidade relativa que o MediaPipe estima para cada ponto.
 - O maior componente dessa direção decide a orientação: para a câmera é "para a frente", para quem sinaliza é "para você", para cima, para baixo ou para o lado.
 - Uma regra de configuração de mão pode exigir uma orientação. Com a orientação errada, a mão não é aceita, mesmo com todos os dedos certos, e o retorno diz "Palma deveria estar para a frente", por exemplo.
 
 **Para a frente e para você dependem do rótulo da mão.** Na imagem, uma mão direita com a palma para a câmera e uma mão esquerda mostrando o dorso ficam com o mesmo desenho: polegar de um lado, mínimo do outro. Só o rótulo de direita ou esquerda do MediaPipe separa os dois casos, e a profundidade não ajuda. Se o rótulo trocar por um quadro, a palma passa de "para a frente" a "para você". Antes de o alfabeto usar a palma, vale exigir que a orientação se mantenha por alguns quadros seguidos. Para cima, para baixo e para o lado não dependem do rótulo da mesma forma.
 
-**Suposição a conferir no celular.** O MediaPipe identifica a mão como direita ou esquerda supondo uma imagem espelhada, como a de uma câmera de selfie. O jogo envia a imagem sem espelhar, então o rótulo vem trocado em relação à mão real. O cálculo da palma depende desse lado e está isolado na função `palmSideSign`. Se a palma aparecer invertida num teste real ("para você" quando está para a frente), basta inverter essa função.
+**Correção de 15/11/2026: a palma estava invertida.** A primeira versão supunha que o MediaPipe trocava o rótulo de direita e esquerda numa imagem sem espelhar. No teste do autor num celular, a palma apareceu invertida. Para conferir, o reconhecedor do jogo foi rodado em 15 quadros do vídeo "Alfabeto em Libras", em que a sinalizante usa a mão direita e a direção da palma de cada letra é conhecida. O resultado:
+
+- O MediaPipe rotula a mão direita da sinalizante como "Right". O rótulo corresponde à mão real, sem troca. Por isso todas as palmas para a câmera saíam como "para você". A função `palmSideSign` foi invertida.
+- Os pontos 3D "do mundo" do MediaPipe erravam a palma de M, N, Q, L e V, apontando para cima ou para baixo. Os pontos da imagem acertaram todas. A palma passou a ser calculada pelos pontos da imagem. Os dedos continuam usando os pontos 3D.
+- Com as duas mudanças, as 15 letras conferidas batem com o vídeo. Duas regras escritas pelo autor estavam erradas e foram corrigidas pelo vídeo: F tem a palma para a frente, e não para o lado, e P tem a palma para o lado, e não para baixo.
+- Os pontos reais de A, B, C, M, Q e W ficaram guardados como teste em `tests/support/recorded-hands.fixture.ts`, para que a palma não volte a se inverter.
+
+A câmera frontal do celular entrega a imagem sem espelhar, como o vídeo. O espelho que a pessoa vê na tela é só da exibição.
 
 **Cartas e aprendizado.** A carta mostra a letra grande, por exemplo "A", no lugar da figura. A revelação e a aba do alfabeto em "Aprender os sinais" mostram o trecho do vídeo daquela letra.
 
@@ -71,7 +78,8 @@ Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a v
 | H, K, R e U | Indicador e médio estendidos e juntos. A câmera não vê os dedos cruzados do R, e H e K diferem de U pelo movimento. |
 | I e J | Diferem só pelo movimento. Um I feito para J ganha 2 estrelas, mão e local, e conta como certo. A terceira estrela exige o movimento. |
 | N e P aceitos como H | H não tem regra de palma, porque a palma gira durante o sinal. |
-| H aceito como N | Um H feito com a palma para você fica igual a um N, pelo mesmo motivo. |
+| H aceito como N ou P | Um H feito com a palma para você fica igual a um N, e com a palma para o lado, igual a um P, pelo mesmo motivo. |
+| F e T | Mesma regra: indicador curvado tocando o polegar, outros estendidos, palma para a frente. A câmera não vê se o indicador toca a ponta ou o meio do polegar. |
 
 **Revisão pendente.** As regras foram escritas a partir do vídeo e não foram revisadas por uma pessoa fluente em Libras. A tela "Baralhos e nível" e a aba do alfabeto em "Aprender os sinais" avisam isso.
 

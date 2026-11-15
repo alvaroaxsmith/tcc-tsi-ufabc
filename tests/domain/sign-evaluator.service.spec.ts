@@ -184,7 +184,7 @@ describe('evaluateSign with a required thumb', () => {
   it('keeps a held letter through one frame with the wrong thumb', () => {
     const frames = recordFrames(
       (_, index) => [
-        handFor(handshape(1001), { wrist: { x: 0.5, y: 0.65 }, size: HAND_SIZE, side: 'Left', thumb: index === 5 ? 'across' : 'alongside' }),
+        handFor(handshape(1001), { wrist: { x: 0.5, y: 0.65 }, size: HAND_SIZE, side: 'Right', thumb: index === 5 ? 'across' : 'alongside' }),
       ],
       undefined,
       durationFrames(900),

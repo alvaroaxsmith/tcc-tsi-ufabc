@@ -87,12 +87,12 @@ describe('shapeFeedback with a palm rule', () => {
   const facingCamera = { ...findHandshape(5)!, palm: 'front' as const };
 
   it('names the palm when it faces the wrong way', () => {
-    const pose = describeHandPose(handFor(facingCamera, { side: 'Left', yawRadians: 180 * DEGREE }));
+    const pose = describeHandPose(handFor(facingCamera, { side: 'Right', yawRadians: 180 * DEGREE }));
     expect(shapeFeedback(pose, facingCamera)).toEqual([{ kind: 'palm', expected: 'front', seen: 'back' }]);
   });
 
   it('says nothing about the palm when the rule does not name one', () => {
-    const pose = describeHandPose(handFor(findHandshape(5)!, { side: 'Left', yawRadians: 180 * DEGREE }));
+    const pose = describeHandPose(handFor(findHandshape(5)!, { side: 'Right', yawRadians: 180 * DEGREE }));
     expect(shapeFeedback(pose, findHandshape(5)!)).toEqual([]);
   });
 });

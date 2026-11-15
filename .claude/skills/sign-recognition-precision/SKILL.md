@@ -20,7 +20,7 @@ These rules protect the recognizer against false positives. Read `docs/decisoes/
 - The thumb stays tolerant: a wrong thumb lowers the score but does not fail on its own.
 - Exception: descriptors marked `exact` (the alphabet letters in `alphabet-handshapes.data.ts`) require their thumb and spread, because letters such as A and S or U and V differ only there. The `tucked` thumb accepts across or touching, since a thumb folded over closed fingers reads as either.
 - Spread is measured from the index to the outermost finger the rule does not close (middle 10°, ring 16°, pinky 22°).
-- A rule may name a `palm`; a different palm fails the shape. Front and back depend on MediaPipe's handedness label (`palmSideSign`).
+- A rule may name a `palm`; a different palm fails the shape. The palm is computed from the image points, not the world points (the world points misread hands pointing down). MediaPipe's handedness label matches the signer's real hand on the unmirrored frames the game sends, so `palmSideSign` is +1 for `Right`. `tests/support/recorded-hands.fixture.ts` holds real landmarks that pin this; never change the palm math without them passing.
 - Every letter needs its confusion checked against all others in `tests/domain/alphabet-deck.spec.ts`; a new accepted pair must be fixed or listed in decision 14.
 
 ## Time, not frames
