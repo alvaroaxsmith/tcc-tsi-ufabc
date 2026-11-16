@@ -6,6 +6,20 @@ As versões de 0.1.0 a 0.5.0 foram marcadas depois, em 15/11/2026, nos commits q
 
 ## [Não lançado]
 
+### Alterado
+
+- Tela Jogar online:
+  - **Entrada:**
+    - o círculo com a inicial do apelido e o botão "Sortear outro";
+    - "Criar uma sala" vem primeiro, e "Entrar numa sala" vem primeiro quando a pessoa abre um convite;
+    - o campo do código mostra um exemplo, e a tecla Enter entra na sala.
+  - **Conexão:** "Entrando na sala" aparece com um ícone animado.
+  - **Sala:**
+    - o código fica em destaque, com o convite como próximo passo para quem está sozinho na sala;
+    - os jogadores aparecem com a cor e a inicial;
+    - um contador mostra quantos lugares estão ocupados, por exemplo "2 de 8";
+    - um lugar vazio mostra "Esperando mais gente entrar".
+
 ## [0.6.0] - 15/11/2026
 
 ### Adicionado

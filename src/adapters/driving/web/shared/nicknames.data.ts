@@ -6,3 +6,7 @@ export function randomNickname(random: () => number): string {
   const pick = (options: readonly string[]) => options[Math.floor(random() * options.length)]!;
   return `${pick(NICKNAME_ANIMALS)} ${pick(NICKNAME_QUALITIES)}`;
 }
+
+const UNKNOWN_INITIAL = '?';
+
+export const nicknameInitial = (nickname: string): string => [...nickname.trim()][0]?.toLocaleUpperCase('pt-BR') ?? UNKNOWN_INITIAL;

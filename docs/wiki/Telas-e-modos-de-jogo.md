@@ -38,6 +38,9 @@ Regras em [`online-match.model.ts`](../../src/domain/online/online-match.model.t
 - **Resultados:** cada celular avalia o próprio sinal e manda só as estrelas e o veredito. O anfitrião é o dono do estado e o transmite aos outros.
 - **Anfitrião:** se ele sai, a partida termina.
 - **Apelidos:** são limpos e cortados em 20 caracteres.
+- **Tela de entrada:** cada pessoa tem um apelido sorteado, que pode sortear de novo, e um círculo com a inicial na cor do jogador (`nicknameInitial`).
+- **Tela da sala:** mostra o código, os jogadores e os lugares ocupados, por exemplo "2 de 8".
+- **Animações:** as da sala usam só transparência e escala, que o navegador desenha sem recalcular o layout.
 
 ## Aprender os sinais
 

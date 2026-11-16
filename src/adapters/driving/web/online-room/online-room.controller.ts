@@ -39,6 +39,7 @@ export class OnlineRoomController implements Screen {
     this.lobby = new OnlineLobbyView({
       createRoom: (nickname) => this.createRoom(nickname),
       joinRoom: (code, nickname) => this.joinRoom(code, nickname),
+      suggestNickname: () => randomNickname(random),
       share: () => void this.share(),
       startGame: () => this.startGame(),
       backToEntry: () => this.backToEntry(),
