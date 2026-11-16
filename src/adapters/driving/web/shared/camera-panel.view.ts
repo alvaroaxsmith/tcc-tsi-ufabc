@@ -3,6 +3,23 @@ import type { FramingAdvice } from '../../../../domain/recognition/framing.model
 import { button, element } from './dom.util';
 import { framingGuide } from './framing-guide.view';
 import { TEXT } from './pt-br-text.data';
+import { circle, token } from './svg-shapes.util';
+import { svgDrawing } from './svg-drawing.view';
+import { UI_ICONS } from './ui-icons.data';
+
+const RING_LENGTH = 100;
+
+const ringDrawing = () =>
+  svgDrawing(
+    {
+      viewBox: '0 0 100 100',
+      nodes: [
+        circle(50, 50, 42, 'none', { stroke: token('ring-track'), 'stroke-width': 10 }),
+        circle(50, 50, 42, 'none', { stroke: token('sun'), 'stroke-width': 10, 'stroke-linecap': 'round', pathLength: RING_LENGTH, class: 'ring-left' }),
+      ],
+    },
+    'countdown-ring',
+  );
 
 export class CameraPanelView {
   readonly root: HTMLElement;
@@ -10,8 +27,8 @@ export class CameraPanelView {
   private readonly status = element('p', { class: 'camera-status', role: 'status' }, [TEXT.camera.loading]);
   private readonly peopleChip = element('span', { class: 'people-chip' });
   private readonly countdown = element('div', { class: 'camera-countdown', 'aria-live': 'assertive', hidden: true });
-  private readonly progressBar = element('div', { class: 'camera-progress-bar' });
-  private readonly progress = element('div', { class: 'camera-progress', hidden: true }, [this.progressBar]);
+  private readonly ring = ringDrawing();
+  private readonly ringNumber = element('span', { class: 'countdown-ring-number' });
   private readonly guide = element('div', { class: 'framing-guide-layer', hidden: true });
   private readonly advice = element('p', { class: 'framing-advice', role: 'status', hidden: true });
   private readonly tips = element('div', { class: 'camera-tips', hidden: true });
@@ -25,7 +42,6 @@ export class CameraPanelView {
       this.peopleChip,
       this.advice,
       this.countdown,
-      this.progress,
       this.tips,
     ]);
     this.setPlayerCount(1);
@@ -72,7 +88,7 @@ export class CameraPanelView {
 
   showError(message: string): void {
     this.showOff();
-    this.showStatus(message);
+    this.showStatus(message, true);
     this.root.classList.add('has-error');
   }
 
@@ -94,25 +110,28 @@ export class CameraPanelView {
         element('span', { class: 'countdown-number' }, [String(progress.secondsLeft)]),
         element('span', { class: 'countdown-label' }, [TEXT.camera.getReady]),
       );
-      this.progress.hidden = true;
       return;
     }
-    this.countdown.replaceChildren(
-      element('span', { class: 'countdown-number is-signing' }, [String(progress.secondsLeft)]),
-      element('span', { class: 'countdown-label is-go' }, [TEXT.camera.signNow]),
-    );
-    this.progress.hidden = false;
-    this.progressBar.style.width = `${Math.round(progress.fractionDone * 100)}%`;
+    if (!this.countdown.contains(this.ring)) {
+      this.countdown.replaceChildren(
+        element('span', { class: 'countdown-ring-frame' }, [this.ring, this.ringNumber]),
+        element('span', { class: 'countdown-label is-go' }, [TEXT.camera.signNow]),
+      );
+    }
+    const secondsLeft = String(progress.secondsLeft);
+    if (this.ringNumber.textContent !== secondsLeft) this.ringNumber.textContent = secondsLeft;
+    this.ring.querySelector<SVGElement>('.ring-left')!.style.strokeDashoffset = String(progress.fractionDone * RING_LENGTH);
   }
 
   hideProgress(): void {
     this.root.classList.remove('is-capturing');
     this.countdown.hidden = true;
-    this.progress.hidden = true;
+    this.countdown.replaceChildren();
   }
 
-  private showStatus(message: string): void {
+  private showStatus(message: string, isError = false): void {
     this.status.hidden = false;
-    this.status.textContent = message;
+    this.root.classList.toggle('has-error', isError);
+    this.status.replaceChildren(...(isError ? [svgDrawing(UI_ICONS.cameraOff, 'camera-error-icon'), element('span', {}, [message])] : [message]));
   }
 }

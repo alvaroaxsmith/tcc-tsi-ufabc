@@ -37,6 +37,7 @@
   --bone: #f3ead8;
   --bone-deep: #c9b48a;
   --bark: #8d5a3b;
+  --ring-track: #5d5778;
   --radius: 18px;
   --shadow: 0 2px 0 rgba(29, 24, 56, 0.12), 0 8px 24px rgba(29, 24, 56, 0.08);
   --touch: 48px;
@@ -392,7 +393,20 @@ h3 {
 }
 
 .camera-panel.has-error .camera-status {
-  background: rgba(203, 38, 54, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--danger);
+  border-radius: inherit;
+}
+
+.camera-error-icon {
+  width: 72px;
+  height: 72px;
 }
 
 .people-chip {
@@ -432,15 +446,35 @@ h3 {
   font-size: 6rem;
   font-weight: 700;
   line-height: 1;
-  animation: tick 1s ease-out infinite;
 }
 
-.countdown-number.is-signing {
+.countdown-ring-frame {
   position: absolute;
-  top: 12px;
-  right: 16px;
-  font-size: 3.5rem;
-  color: var(--sun);
+  top: 10px;
+  right: 10px;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+
+.countdown-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ring-left {
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 120ms linear;
+}
+
+.countdown-ring-number {
+  position: relative;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
 }
 
 .countdown-label {
@@ -462,20 +496,6 @@ h3 {
   outline-offset: -6px;
 }
 
-.camera-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.camera-progress-bar {
-  height: 100%;
-  width: 0;
-  background: var(--sun);
-}
 
 .player-count-options {
   display: grid;
@@ -1204,15 +1224,6 @@ h3 {
 .deck-pile:disabled {
   cursor: default;
   opacity: 0.85;
-}
-
-@keyframes tick {
-  from {
-    transform: scale(1.4);
-  }
-  30% {
-    transform: scale(1);
-  }
 }
 
 @keyframes pop {
