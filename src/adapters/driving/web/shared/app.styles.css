@@ -1789,6 +1789,11 @@ h3 {
   pointer-events: none;
 }
 
+.lab-camera-frame:has(.camera-tips:not([hidden])) .live-chips,
+.lab-camera-frame:has(.camera-tips:not([hidden])) .live-banner {
+  display: none;
+}
+
 .live-chip {
   padding: 4px 12px;
   border-radius: 999px;

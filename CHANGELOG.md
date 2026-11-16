@@ -6,6 +6,10 @@ As versões de 0.1.0 a 0.5.0 foram marcadas depois, em 15/11/2026, nos commits q
 
 ## [Não lançado]
 
+### Corrigido
+
+- Laboratório: os chips Mão, Local e Movimento não aparecem mais por cima do aviso "Antes de começar".
+
 ## [0.7.0] - 15/11/2026
 
 ### Alterado
