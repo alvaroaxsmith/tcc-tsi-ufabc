@@ -8,6 +8,8 @@ import { MOVEMENT_NAMES, REGION_NAMES, TEXT } from '../shared/pt-br-text.data';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
 import { feedbackList } from '../shared/sign-feedback.view';
 import { signHints } from '../shared/sign-hints.view';
+import { svgDrawing } from '../shared/svg-drawing.view';
+import { UI_ICONS } from '../shared/ui-icons.data';
 
 export type RecognitionLabViewHandlers = {
   chooseTerm(slug: string): void;
@@ -20,13 +22,22 @@ const LIVE_FEEDBACK_LIMIT = 3;
 
 const listOrNothing = (items: string[]) => (items.length === 0 ? TEXT.lab.nothing : items.join(', '));
 
-const chip = (label: string, isOk: boolean): HTMLElement => element('span', { class: `live-chip ${isOk ? 'is-ok' : ''}` }, [label]);
+const chip = (label: string): HTMLElement => element('span', { class: 'live-chip' }, [label]);
+
+function setChip(chipElement: HTMLElement, label: string, isOk: boolean): void {
+  if (chipElement.classList.contains('is-ok') === isOk && chipElement.childNodes.length > 0) return;
+  chipElement.classList.toggle('is-ok', isOk);
+  chipElement.replaceChildren(...(isOk ? [svgDrawing(UI_ICONS.check, 'chip-icon'), label] : [label]));
+}
 
 export class RecognitionLabView {
   readonly root: HTMLElement;
   readonly message = new MessageView();
-  private readonly chips = element('div', { class: 'live-chips', 'aria-live': 'polite' });
-  private readonly banner = element('p', { class: 'live-banner', hidden: true }, [TEXT.lab.correctNow]);
+  private readonly handChip = chip(TEXT.hints.hand);
+  private readonly placeChip = chip(TEXT.hints.place);
+  private readonly movementChip = chip(TEXT.hints.movement);
+  private readonly chips = element('div', { class: 'live-chips', 'aria-live': 'polite' }, [this.handChip, this.placeChip, this.movementChip]);
+  private readonly banner = element('p', { class: 'live-banner', hidden: true }, [svgDrawing(UI_ICONS.check, 'verdict-icon'), TEXT.lab.correctNow]);
   private readonly liveFeedback = element('div', { class: 'live-feedback' });
   private readonly expected = element('div', { class: 'lab-expected' });
   private readonly result = element('section', { class: 'card-panel lab-result', hidden: true });
@@ -70,12 +81,11 @@ export class RecognitionLabView {
 
   showLive(practice: LivePractice | null): void {
     const evaluation = practice?.evaluation;
-    replaceChildren(this.chips, [
-      chip(TEXT.hints.hand, evaluation?.handshape ?? false),
-      chip(TEXT.hints.place, evaluation?.location ?? false),
-      chip(TEXT.hints.movement, evaluation?.movement ?? false),
-    ]);
-    this.banner.hidden = !practice?.isCorrect;
+    setChip(this.handChip, TEXT.hints.hand, evaluation?.handshape ?? false);
+    setChip(this.placeChip, TEXT.hints.place, evaluation?.location ?? false);
+    setChip(this.movementChip, TEXT.hints.movement, evaluation?.movement ?? false);
+    const showBanner = practice?.isCorrect ?? false;
+    if (this.banner.hidden === showBanner) this.banner.hidden = !showBanner;
     replaceChildren(this.liveFeedback, [practice && !practice.isCorrect && feedbackList(practice.feedback, LIVE_FEEDBACK_LIMIT)]);
   }
 

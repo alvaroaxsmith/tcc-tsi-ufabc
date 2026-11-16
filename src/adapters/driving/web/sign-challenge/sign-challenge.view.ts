@@ -6,7 +6,7 @@ import { svgDrawing } from '../shared/svg-drawing.view';
 import { UI_ICONS } from '../shared/ui-icons.data';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
-import { playingCard } from '../shared/playing-card.view';
+import { flippingCard, playingCard } from '../shared/playing-card.view';
 import { signVideo } from '../shared/sign-video.view';
 import { feedbackList } from '../shared/sign-feedback.view';
 import { MessageView, screenHeader } from '../shared/screen-header.view';
@@ -29,7 +29,25 @@ const PLAYER_COUNT_OPTIONS = Array.from({ length: MAXIMUM_PLAYERS }, (_, i) => i
 
 const starRow = (stars: number) =>
   element('span', { class: 'stars', 'aria-label': TEXT.challenge.starsLabel(stars) }, [
-    ...Array.from({ length: MAXIMUM_STARS }, (_, i) => element('span', { class: i < stars ? 'star is-on' : 'star', 'aria-hidden': 'true' }, ['★'])),
+    ...Array.from({ length: MAXIMUM_STARS }, (_, i) =>
+      element('span', { class: i < stars ? 'star is-on' : 'star', style: `--star-index: ${i}`, 'aria-hidden': 'true' }, ['★']),
+    ),
+  ]);
+
+const CELEBRATION_PIECES = 4;
+
+const celebration = (): HTMLElement =>
+  element(
+    'span',
+    { class: 'celebration', 'aria-hidden': 'true' },
+    Array.from({ length: CELEBRATION_PIECES }, (_, i) => element('span', { class: `celebration-piece piece-${i}` })),
+  );
+
+const verdict = (correct: boolean): HTMLElement =>
+  element('span', { class: 'result-verdict' }, [
+    svgDrawing(correct ? UI_ICONS.check : UI_ICONS.cross, 'verdict-icon'),
+    correct ? TEXT.challenge.correct : TEXT.challenge.wrong,
+    correct && celebration(),
   ]);
 
 export class SignChallengeView {
@@ -89,7 +107,7 @@ export class SignChallengeView {
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
       element('section', { class: 'signing-area' }, [
-        playingCard(term, 'is-flipping'),
+        flippingCard(term),
         element('p', { class: 'signing-call' }, [TEXT.challenge.signNow]),
         this.cameraPanel,
       ]),
@@ -177,7 +195,7 @@ export class SignChallengeView {
     return element('li', { class: `result-row player-${index} ${outcome.correct ? 'is-correct' : 'is-wrong'}` }, [
       element('span', { class: 'result-name' }, [player.name]),
       starRow(outcome.stars),
-      element('span', { class: 'result-verdict' }, [outcome.correct ? TEXT.challenge.correct : TEXT.challenge.wrong]),
+      verdict(outcome.correct),
       element('span', { class: 'result-points' }, [TEXT.challenge.points(outcome.points)]),
       outcome.streak > 1 && element('span', { class: 'result-streak' }, [TEXT.challenge.streak(outcome.streak)]),
       canControl &&

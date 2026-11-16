@@ -630,8 +630,42 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-.playing-card.is-flipping {
-  animation: flip-in 700ms cubic-bezier(0.3, 1.4, 0.6, 1);
+.flip-card {
+  width: min(48vw, 200px);
+  perspective: 900px;
+}
+
+.flip-card .card-front {
+  width: 100%;
+}
+
+.flip-card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  animation: card-flip 460ms cubic-bezier(0.3, 1.3, 0.6, 1) 150ms backwards;
+}
+
+.flip-card-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: repeating-linear-gradient(45deg, var(--primary) 0 12px, #6c52ff 12px 24px);
+  transform: rotateY(180deg);
+}
+
+.card-back-logo {
+  width: 60%;
+}
+
+@keyframes card-flip {
+  from {
+    transform: rotateY(180deg);
+  }
 }
 
 .playing-card-symbol {
@@ -759,7 +793,92 @@ h3 {
 
 .result-verdict {
   grid-area: verdict;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 700;
+  animation: verdict-rise 300ms ease-out backwards;
+}
+
+.verdict-icon {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+}
+
+.result-row.is-correct .verdict-icon,
+.live-banner .verdict-icon {
+  animation: badge-pop 360ms cubic-bezier(0.3, 1.5, 0.6, 1) 150ms backwards;
+}
+
+.celebration {
+  position: absolute;
+  left: 0.7em;
+  top: 50%;
+  pointer-events: none;
+}
+
+.celebration-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: piece-scatter 600ms ease-out 250ms;
+}
+
+.piece-0 {
+  background: var(--sun);
+  --scatter: -26px, -22px;
+}
+
+.piece-1 {
+  background: var(--primary);
+  --scatter: 28px, -24px;
+}
+
+.piece-2 {
+  background: var(--teal);
+  --scatter: -24px, 18px;
+}
+
+.piece-3 {
+  background: var(--pink);
+  --scatter: 26px, 20px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes verdict-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes piece-scatter {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--scatter)) rotate(180deg);
+  }
 }
 
 .result-row.is-correct .result-verdict {
@@ -799,7 +918,21 @@ h3 {
 }
 
 .star.is-on {
+  display: inline-block;
   color: var(--sun);
+  animation: star-light 300ms ease-out backwards;
+  animation-delay: calc(var(--star-index) * 150ms + 200ms);
+}
+
+@keyframes star-light {
+  0% {
+    color: var(--line);
+    transform: scale(1);
+  }
+  50% {
+    color: var(--sun);
+    transform: scale(1.35);
+  }
 }
 
 .finished {
@@ -1090,15 +1223,6 @@ h3 {
   to {
     transform: scale(1);
     opacity: 1;
-  }
-}
-
-@keyframes flip-in {
-  from {
-    transform: perspective(800px) rotateY(90deg);
-  }
-  to {
-    transform: perspective(800px) rotateY(0deg);
   }
 }
 
@@ -1415,12 +1539,34 @@ h3 {
   font-size: 0.9rem;
 }
 
+.live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .live-chip.is-ok {
   background: var(--success);
   color: #fff;
+  animation: chip-bounce 320ms ease-out;
+}
+
+.chip-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+@keyframes chip-bounce {
+  50% {
+    transform: scale(1.12);
+  }
 }
 
 .live-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: fade-in 250ms ease-out;
   position: absolute;
   top: 40%;
   left: 50%;
