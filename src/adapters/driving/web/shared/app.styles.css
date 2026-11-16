@@ -8,18 +8,21 @@
   --primary-ink: #ffffff;
   --primary-soft: #ece7ff;
   --sun: #ffb703;
-  --success: #1f8a70;
+  --success: #1c7b64;
   --success-soft: #dcf5ec;
-  --danger: #d62839;
+  --danger: #cb2636;
   --danger-soft: #fde4e6;
   --player-0: #5b3df5;
-  --player-1: #f77f00;
-  --player-2: #1f8a70;
-  --player-3: #d62e7a;
+  --player-1: #b05a00;
+  --player-2: #1c7b64;
+  --player-3: #d32976;
   --player-4: #0077b6;
   --player-5: #9c6644;
-  --player-6: #6a994e;
+  --player-6: #567c3f;
   --player-7: #c1121f;
+  --focus-ring: #1d1838;
+  --card-edge: #bd8700;
+  --control-border: #8f88a8;
   --radius: 18px;
   --shadow: 0 2px 0 rgba(29, 24, 56, 0.12), 0 8px 24px rgba(29, 24, 56, 0.08);
   --touch: 48px;
@@ -30,13 +33,16 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 112.5%;
+}
+
 html,
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  font-size: 18px;
   line-height: 1.4;
   -webkit-tap-highlight-color: transparent;
 }
@@ -153,8 +159,9 @@ h3 {
 }
 
 :focus-visible {
-  outline: 4px solid var(--sun);
-  outline-offset: 3px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--paper);
 }
 
 .message {
@@ -290,7 +297,7 @@ h3 {
 }
 
 .camera-panel.has-error .camera-status {
-  background: rgba(214, 40, 57, 0.85);
+  background: rgba(203, 38, 54, 0.92);
 }
 
 .people-chip {
@@ -350,7 +357,7 @@ h3 {
   align-self: stretch;
   margin-top: auto;
   padding: 12px;
-  background: rgba(31, 138, 112, 0.85);
+  background: rgba(28, 123, 100, 0.92);
   text-align: center;
   text-shadow: none;
 }
@@ -522,6 +529,8 @@ h3 {
   padding: 12px;
   border: 5px solid var(--sun);
   border-radius: 20px;
+  outline: 2px solid var(--card-edge);
+  outline-offset: -2px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -1381,4 +1390,11 @@ h3 {
   margin: 0.25rem 0 0.75rem;
   font-size: 0.9rem;
   color: var(--muted, inherit);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-soft: #2f2950;
+    --line: #8f88a8;
+  }
 }
