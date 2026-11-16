@@ -5,7 +5,7 @@ import { element, replaceChildren } from '../shared/dom.util';
 import { screenHeader } from '../shared/screen-header.view';
 import { svgDrawing } from '../shared/svg-drawing.view';
 import { UI_ICONS } from '../shared/ui-icons.data';
-import { DECK_NAMES, DECK_NOTES, DECKS_TEXT, DIFFICULTY_TEXT, LEVEL_NAMES } from './deck-text.data';
+import { DECK_NAMES, DECKS_TEXT, DIFFICULTY_TEXT, LEVEL_NAMES } from './deck-text.data';
 
 export type DecksViewHandlers = {
   toggleDeck(deckId: string): void;
@@ -27,7 +27,7 @@ export class DecksView {
     replaceChildren(this.content, [
       element('section', { class: 'card-panel' }, [
         element('h2', {}, [DECKS_TEXT.decksTitle]),
-        ...this.decks.flatMap((deck) => [this.deckSwitch(deck, settings), this.deckNote(deck)]),
+        ...this.decks.map((deck) => this.deckSwitch(deck, settings)),
         element('p', { class: 'field-hint' }, [DECKS_TEXT.lastDeckNote]),
       ]),
       element('section', { class: 'card-panel' }, [
@@ -50,11 +50,6 @@ export class DecksView {
         element('span', { class: 'switch-state', 'aria-hidden': 'true' }, [isActive ? DECKS_TEXT.switchOn : DECKS_TEXT.switchOff]),
       ]),
     ]);
-  }
-
-  private deckNote(deck: Deck): HTMLElement | false {
-    const note = DECK_NOTES[deck.id];
-    return note !== undefined && element('p', { class: 'deck-review-note' }, [note]);
   }
 
   private difficultyChoice(difficulty: Difficulty, settings: GameSettings): HTMLElement {

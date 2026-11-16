@@ -81,7 +81,7 @@ Em 12/11/2026 o autor escolheu o vídeo "Alfabeto em Libras". Para compensar a v
 | H aceito como N ou P | Um H feito com a palma para você fica igual a um N, e com a palma para o lado, igual a um P, pelo mesmo motivo. |
 | F e T | Mesma regra: indicador curvado tocando o polegar, outros estendidos, palma para a frente. A câmera não vê se o indicador toca a ponta ou o meio do polegar. |
 
-**Revisão pendente.** As regras foram escritas a partir do vídeo e não foram revisadas por uma pessoa fluente em Libras. A tela "Baralhos e nível" e a aba do alfabeto em "Aprender os sinais" avisam isso.
+**Revisão pendente.** As regras foram escritas a partir do vídeo e não foram revisadas por uma pessoa fluente em Libras. Desde 15/11/2026, o jogo não mostra mais esse aviso nas telas, a pedido do autor; a revisão continua pendente.
 
 ## Alternativas consideradas
 

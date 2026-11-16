@@ -6,10 +6,6 @@ export const DECK_NAMES: Readonly<Record<string, string>> = {
   science: 'Ciências',
 };
 
-export const DECK_NOTES: Readonly<Record<string, string>> = {
-  alphabet: 'As regras das letras ainda não foram revisadas por uma pessoa fluente em Libras.',
-};
-
 export const LEVEL_NAMES: Record<DeckLevel, string> = {
   beginner: 'Iniciante',
   intermediate: 'Intermediário',
