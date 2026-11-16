@@ -1,0 +1,105 @@
+<h2>Quais animações entram no jogo?</h2>
+<p class="subtitle">Cada exemplo roda em repetição só para você ver; no jogo ele toca uma vez, na hora certa. Pode marcar várias. Regras para todas: duram menos de meio segundo (fora a contagem), nada pisca mais de 3 vezes por segundo, nenhuma informação existe só no movimento, e com "reduzir movimento" ligado no celular viram um simples aparecer.</p>
+
+<style>
+  .demo { background: #fff8ec; border-radius: 16px; height: 190px; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; }
+  .c { position: absolute; width: 58px; height: 82px; border-radius: 12px; }
+  .fan-a { background: #2ec4b6; animation: fanA 3s ease-out infinite; }
+  .fan-b { background: #ffb703; animation: fanB 3s ease-out infinite; }
+  .fan-c { background: #5b3df5; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 34px; }
+  @keyframes fanA { 0%, 10% { transform: rotate(0); } 30%, 100% { transform: rotate(-18deg) translateX(-14px); } }
+  @keyframes fanB { 0%, 10% { transform: rotate(0); } 30%, 100% { transform: rotate(14deg) translateX(14px); } }
+
+  .flip { width: 84px; height: 116px; perspective: 600px; }
+  .flip-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: flip 3s cubic-bezier(.3,1.3,.6,1) infinite; }
+  .face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .back { background: repeating-linear-gradient(45deg, #5b3df5 0 10px, #6c52ff 10px 20px); }
+  .front { background: #fff; color: #1d1838; font-size: 54px; transform: rotateY(180deg); box-shadow: 0 6px 16px rgba(29,24,56,.15); }
+  @keyframes flip { 0%, 20% { transform: rotateY(0); } 45%, 100% { transform: rotateY(180deg); } }
+
+  .star { font-size: 40px; color: #e8dfcf; }
+  .star.on { animation: star 3s infinite; }
+  .s1 { animation-delay: 0s; } .s2 { animation-delay: .15s !important; } .s3 { animation-delay: .3s !important; }
+  @keyframes star { 0%, 20% { color: #e8dfcf; transform: scale(1); } 28% { color: #ffb703; transform: scale(1.35); } 36%, 100% { color: #ffb703; transform: scale(1); } }
+
+  .verdict { display: flex; align-items: center; gap: 10px; background: #dcf5ec; color: #1f6b57; font-weight: 800; padding: 12px 18px; border-radius: 14px; font-size: 20px; animation: rise 3s infinite; }
+  .badge { width: 34px; height: 34px; border-radius: 50%; background: #1f8a70; color: #fff; display: flex; align-items: center; justify-content: center; animation: badge 3s infinite; }
+  .bit { position: absolute; width: 10px; height: 10px; border-radius: 3px; opacity: 0; animation: bit 3s infinite; }
+  @keyframes rise { 0%, 15% { transform: translateY(12px); opacity: 0; } 25%, 100% { transform: none; opacity: 1; } }
+  @keyframes badge { 0%, 22% { transform: scale(0); } 32% { transform: scale(1.25); } 40%, 100% { transform: scale(1); } }
+  @keyframes bit { 0%, 25% { opacity: 0; transform: translate(0,0) rotate(0); } 30% { opacity: 1; } 60% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(180deg); } 100% { opacity: 0; } }
+
+  .ring { width: 110px; height: 110px; position: relative; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle.track { stroke: #e8dfcf; }
+  .ring circle.left { stroke: #5b3df5; stroke-dasharray: 289; animation: drain 5s linear infinite; }
+  .ring .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; color: #1d1838; }
+  @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 289; } }
+
+  .menu { display: flex; flex-direction: column; gap: 8px; width: 210px; }
+  .item { background: #fff; border-radius: 12px; padding: 10px 12px; font-weight: 700; color: #1d1838; box-shadow: 0 2px 0 rgba(29,24,56,.1); opacity: 0; animation: slide 3s infinite; }
+  .item:nth-child(2) { animation-delay: .07s; } .item:nth-child(3) { animation-delay: .14s; }
+  .item.press { animation: slide 3s infinite, press 3s infinite; animation-delay: .21s, 0s; }
+  @keyframes slide { 0%, 5% { opacity: 0; transform: translateY(10px); } 15%, 100% { opacity: 1; transform: none; } }
+  @keyframes press { 0%, 60% { transform: none; } 65% { transform: scale(.95); background: #ece7ff; } 72%, 100% { transform: none; } }
+
+  .chips { display: flex; gap: 8px; }
+  .chip { white-space: nowrap; font-size: 13px; padding: 7px 10px; border-radius: 999px; background: #fff; border: 2px solid #e8dfcf; font-weight: 700; color: #57507a; animation: chip 3s infinite; }
+  .chip:nth-child(2) { animation-delay: .5s; } .chip:nth-child(3) { animation-delay: 1s; }
+  @keyframes chip { 0%, 20% { background: #fff; border-color: #e8dfcf; color: #57507a; transform: none; } 26% { transform: scale(1.12); } 32%, 100% { background: #1f8a70; border-color: #1f8a70; color: #fff; transform: none; } }
+</style>
+
+<div class="cards" data-multiselect>
+  <div class="card" data-choice="logo" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="c fan-a"></div><div class="c fan-b"></div><div class="c fan-c"><svg viewBox="-30 -32 60 62" width="40" height="42" fill="#fff"><rect x="-15" y="-24" width="8" height="26" rx="4" transform="rotate(-8 -11 2)"/><rect x="-5" y="-29" width="8" height="30" rx="4"/><rect x="5" y="-26" width="8" height="28" rx="4" transform="rotate(6 9 2)"/><rect x="14" y="-17" width="7" height="22" rx="3.5" transform="rotate(14 17 5)"/><rect x="-27" y="-2" width="8" height="20" rx="4" transform="rotate(-48 -23 8)"/><rect x="-17" y="-4" width="36" height="30" rx="13"/></svg></div>
+    </div>
+    <div class="card-body"><h3>1 · Leque abrindo</h3><p>Na tela inicial, as cartas do logotipo se abrem uma vez ao entrar. Dá personalidade sem atrasar nada.</p></div>
+  </div>
+
+  <div class="card" data-choice="flip" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="flip"><div class="flip-inner"><div class="face back"></div><div class="face front">A</div></div></div>
+    </div>
+    <div class="card-body"><h3>2 · Carta virando de verdade</h3><p>A carta aparece de costas, com o padrão do baralho, e gira para mostrar a letra ou a figura. Substitui o "pulo" atual.</p></div>
+  </div>
+
+  <div class="card" data-choice="stars" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <span class="star on s1">★</span><span class="star on s2">★</span><span class="star on s3">★</span>
+    </div>
+    <div class="card-body"><h3>3 · Estrelas acendendo</h3><p>Na revelação, cada estrela ganha (mão, local, movimento) acende em sequência com um pequeno salto.</p></div>
+  </div>
+
+  <div class="card" data-choice="correct" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="verdict"><span class="badge">✓</span>Acertou!</div>
+      <span class="bit" style="background:#ffb703;--x:-70px;--y:-50px"></span>
+      <span class="bit" style="background:#5b3df5;--x:70px;--y:-55px"></span>
+      <span class="bit" style="background:#2ec4b6;--x:-60px;--y:45px"></span>
+      <span class="bit" style="background:#ff8fab;--x:65px;--y:40px"></span>
+    </div>
+    <div class="card-body"><h3>4 · Comemoração do acerto</h3><p>O aviso sobe, o ✓ "estala" e quatro pedacinhos coloridos se espalham. Para erro, só o aviso aparece, sem tremer a tela.</p></div>
+  </div>
+
+  <div class="card" data-choice="countdown" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="ring"><svg viewBox="0 0 110 110"><circle class="track" cx="55" cy="55" r="46" fill="none" stroke-width="10"/><circle class="left" cx="55" cy="55" r="46" fill="none" stroke-width="10" stroke-linecap="round"/></svg><div class="num">5</div></div>
+    </div>
+    <div class="card-body"><h3>5 · Tempo em anel</h3><p>Durante o sinal, um anel em volta do número esvazia aos poucos. Mostra quanto falta sem piscar, melhor que o pulso atual.</p></div>
+  </div>
+
+  <div class="card" data-choice="menu" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="menu"><div class="item">Jogar online</div><div class="item">Jogar aqui</div><div class="item press">Aprender os sinais</div></div>
+    </div>
+    <div class="card-body"><h3>6 · Menu e toque</h3><p>Os botões do menu entram em cascata e "afundam" ao toque, confirmando que o toque funcionou.</p></div>
+  </div>
+
+  <div class="card" data-choice="chips" onclick="toggleSelect(this)">
+    <div class="card-image demo">
+      <div class="chips"><span class="chip">✓ Mão</span><span class="chip">✓ Local</span><span class="chip">✓ Movimento</span></div>
+    </div>
+    <div class="card-body"><h3>7 · Laboratório ao vivo</h3><p>No praticar, cada parâmetro que fica certo dá um pequeno salto ao ficar verde, além do ✓ escrito.</p></div>
+  </div>
+</div>

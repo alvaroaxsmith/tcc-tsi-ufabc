@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, Vite, Vitest, inline SVG, CSS.
 
-**Spec:** [docs/superpowers/specs/2026-11-15-visual-identity-design.md](../specs/2026-11-15-visual-identity-design.md). Mockups: `.superpowers/brainstorm/5765-1794787304/content/visual-style.html` (option B), `logo.html` (option 3), `animations.html`.
+**Spec:** [docs/superpowers/specs/2026-11-15-visual-identity-design.md](../specs/2026-11-15-visual-identity-design.md). Mockups: `docs/superpowers/specs/2026-11-15-visual-identity-mockups/visual-style.html` (option B), `logo.html` (option 3), `animations.html`.
 
 ## Global Constraints
 

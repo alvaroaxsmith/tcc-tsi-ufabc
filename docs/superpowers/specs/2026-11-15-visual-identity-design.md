@@ -1,6 +1,6 @@
 # Visual Identity And Accessible UI Design
 
-Date: 15/11/2026. Agreed with the author in a brainstorming session; mockups in `.superpowers/brainstorm/5765-1794787304/content/` (`visual-style.html`, `logo.html`, `animations.html`).
+Date: 15/11/2026. Agreed with the author in a brainstorming session; mockups in `docs/superpowers/specs/2026-11-15-visual-identity-mockups/` (`visual-style.html`, `logo.html`, `animations.html`).
 
 ## Intent
 

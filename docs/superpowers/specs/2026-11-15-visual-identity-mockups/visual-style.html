@@ -1,0 +1,128 @@
+<h2>Qual direção visual combina com crianças e adolescentes?</h2>
+<p class="subtitle">Os três usam só SVG desenhado à mão, as cores atuais do jogo e contraste alto. Muda o traço: contorno grosso, formas chapadas ou só linha. Clique na que preferir; pode comentar no terminal o que gostou em cada uma.</p>
+
+<style>
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #57507a; }
+  .tile svg { width: 56px; height: 56px; }
+  .logo svg { width: 96px; height: 96px; }
+  .mini-card { width: 92px; height: 124px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 700; color: #1d1838; font-size: 14px; }
+  .mini-card svg { width: 60px; height: 60px; }
+  .btn { padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; }
+  .btn svg { width: 24px; height: 24px; }
+  .stage { background: #fff8ec; border-radius: 16px; padding: 14px; }
+  .name { font-weight: 800; color: #5b3df5; font-size: 18px; }
+</style>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image stage">
+      <div class="row">
+        <div class="logo">
+          <svg viewBox="0 0 96 96" role="img" aria-label="Logotipo">
+            <rect x="14" y="10" width="62" height="78" rx="12" fill="#5b3df5" stroke="#1d1838" stroke-width="4" transform="rotate(-8 45 49)"/>
+            <g stroke="#1d1838" stroke-width="4" stroke-linejoin="round" fill="#ffb703">
+              <rect x="30" y="20" width="9" height="30" rx="4.5"/>
+              <rect x="40" y="16" width="9" height="34" rx="4.5"/>
+              <rect x="50" y="20" width="9" height="30" rx="4.5"/>
+              <rect x="60" y="28" width="8" height="24" rx="4"/>
+              <rect x="20" y="44" width="9" height="22" rx="4.5" transform="rotate(-40 24 55)"/>
+              <rect x="28" y="40" width="40" height="34" rx="14"/>
+            </g>
+            <circle cx="78" cy="18" r="7" fill="#fff" stroke="#1d1838" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="name">Sinais da Ciência</div>
+      </div>
+      <div class="row">
+        <div class="tile"><svg viewBox="0 0 56 56"><g stroke="#1d1838" stroke-width="3.5" stroke-linejoin="round"><rect x="8" y="12" width="18" height="32" rx="4" fill="#9ad1ff"/><rect x="30" y="12" width="18" height="32" rx="4" fill="#ffb703"/></g><path d="M22 8 q6 -5 12 0" fill="none" stroke="#1d1838" stroke-width="3.5" stroke-linecap="round"/></svg>Online</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><rect x="12" y="6" width="32" height="44" rx="6" fill="#fff" stroke="#1d1838" stroke-width="3.5"/><path d="M28 16 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -4 -7 4 1.5 -7.5 -5.5 -5 7.5 -1z" fill="#ffb703" stroke="#1d1838" stroke-width="2.5" stroke-linejoin="round"/></svg>Jogar aqui</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><g stroke="#1d1838" stroke-width="3.5" stroke-linejoin="round"><path d="M6 12 q11 -4 22 2 v32 q-11 -6 -22 -2z" fill="#ece7ff"/><path d="M50 12 q-11 -4 -22 2 v32 q11 -6 22 -2z" fill="#5b3df5"/></g></svg>Aprender</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><path d="M22 6 h12 M24 6 v14 l-13 22 q-2 6 4 6 h26 q6 0 4 -6 l-13 -22 v-14" fill="#dcf5ec" stroke="#1d1838" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="3" fill="#1f8a70"/><circle cx="33" cy="34" r="2.5" fill="#1f8a70"/></svg>Laboratório</div>
+      </div>
+      <div class="row">
+        <div class="mini-card" style="border: 3px solid #1d1838; box-shadow: 0 4px 0 #1d1838;">
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#c9f2e3" stroke="#1d1838" stroke-width="3.5"/><circle cx="34" cy="28" r="9" fill="#5b3df5" stroke="#1d1838" stroke-width="3"/><circle cx="18" cy="38" r="3" fill="#ffb703" stroke="#1d1838" stroke-width="2"/><circle cx="22" cy="18" r="2.5" fill="#ffb703" stroke="#1d1838" stroke-width="2"/></svg>
+          Célula
+        </div>
+        <span class="btn" style="background:#5b3df5;color:#fff;border:3px solid #1d1838;box-shadow:0 4px 0 #1d1838;">Começar</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Contorno grosso</h3>
+      <p>Traço escuro e grosso em volta de cores fortes, como um adesivo. Lê bem de longe e em telas pequenas. É o mais lúdico; pode parecer infantil para os mais velhos.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image stage">
+      <div class="row">
+        <div class="logo">
+          <svg viewBox="0 0 96 96" role="img" aria-label="Logotipo">
+            <rect x="14" y="10" width="62" height="78" rx="14" fill="#5b3df5" transform="rotate(-8 45 49)"/>
+            <g fill="#ffb703">
+              <rect x="30" y="20" width="9" height="30" rx="4.5"/>
+              <rect x="40" y="16" width="9" height="34" rx="4.5"/>
+              <rect x="50" y="20" width="9" height="30" rx="4.5"/>
+              <rect x="60" y="28" width="8" height="24" rx="4"/>
+              <rect x="20" y="44" width="9" height="22" rx="4.5" transform="rotate(-40 24 55)"/>
+              <rect x="28" y="40" width="40" height="34" rx="14"/>
+            </g>
+            <rect x="40" y="52" width="16" height="4" rx="2" fill="#f08c00"/>
+            <circle cx="78" cy="18" r="7" fill="#ff8fab"/>
+          </svg>
+        </div>
+        <div class="name">Sinais da Ciência</div>
+      </div>
+      <div class="row">
+        <div class="tile"><svg viewBox="0 0 56 56"><rect x="8" y="12" width="18" height="32" rx="5" fill="#0077b6"/><rect x="30" y="12" width="18" height="32" rx="5" fill="#ffb703"/><rect x="13" y="38" width="8" height="2.5" rx="1.2" fill="#fff"/><rect x="35" y="38" width="8" height="2.5" rx="1.2" fill="#fff"/><path d="M22 8 q6 -5 12 0" fill="none" stroke="#5b3df5" stroke-width="3.5" stroke-linecap="round"/></svg>Online</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><rect x="12" y="6" width="32" height="44" rx="7" fill="#5b3df5"/><path d="M28 16 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -4 -7 4 1.5 -7.5 -5.5 -5 7.5 -1z" fill="#ffb703"/></svg>Jogar aqui</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><path d="M6 12 q11 -4 22 2 v32 q-11 -6 -22 -2z" fill="#b8a9ff"/><path d="M50 12 q-11 -4 -22 2 v32 q11 -6 22 -2z" fill="#5b3df5"/></svg>Aprender</div>
+        <div class="tile"><svg viewBox="0 0 56 56"><path d="M24 6 h8 v14 l13 22 q3 7 -4 7 h-26 q-7 0 -4 -7 l13 -22z" fill="#1f8a70"/><path d="M15 38 h26 l3 5 q1 3 -3 3 h-26 q-4 0 -3 -3z" fill="#7fdcb9"/><circle cx="31" cy="30" r="2.5" fill="#7fdcb9"/></svg>Laboratório</div>
+      </div>
+      <div class="row">
+        <div class="mini-card" style="box-shadow: 0 6px 18px rgba(29,24,56,.15);">
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#7fdcb9"/><circle cx="34" cy="28" r="9" fill="#5b3df5"/><circle cx="18" cy="38" r="3.5" fill="#ffb703"/><circle cx="22" cy="18" r="3" fill="#ffb703"/><circle cx="42" cy="42" r="2.5" fill="#1f8a70"/></svg>
+          Célula
+        </div>
+        <span class="btn" style="background:#5b3df5;color:#fff;box-shadow:0 4px 0 #3b23c4;">Começar</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Formas chapadas</h3>
+      <p>Formas cheias, sem contorno, em duas cores. É o estilo de apps e jogos atuais. Agrada crianças e não parece infantil para adolescentes. Precisa de cuidado com o contraste entre as cores vizinhas.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image stage">
+      <div class="row">
+        <div class="logo">
+          <svg viewBox="0 0 96 96" role="img" aria-label="Logotipo" fill="none" stroke="#5b3df5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="14" y="10" width="62" height="78" rx="12" transform="rotate(-8 45 49)"/>
+            <path d="M34 50 v-26 a4 4 0 0 1 8 0 v22 M42 46 v-28 a4 4 0 0 1 8 0 v28 M50 46 v-24 a4 4 0 0 1 8 0 v26 M58 50 v-18 a4 4 0 0 1 8 0 v24 q0 18 -18 18 h-6 q-12 0 -18 -12 l-6 -10 a4 4 0 0 1 7 -4 l7 8"/>
+            <circle cx="78" cy="18" r="6"/>
+          </svg>
+        </div>
+        <div class="name">Sinais da Ciência</div>
+      </div>
+      <div class="row" style="color:#5b3df5">
+        <div class="tile"><svg viewBox="0 0 56 56" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="12" width="18" height="32" rx="4"/><rect x="30" y="12" width="18" height="32" rx="4"/><path d="M22 8 q6 -5 12 0"/></svg>Online</div>
+        <div class="tile"><svg viewBox="0 0 56 56" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round"><rect x="12" y="6" width="32" height="44" rx="6"/><path d="M28 16 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -4 -7 4 1.5 -7.5 -5.5 -5 7.5 -1z"/></svg>Jogar aqui</div>
+        <div class="tile"><svg viewBox="0 0 56 56" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round"><path d="M6 12 q11 -4 22 2 v32 q-11 -6 -22 -2z"/><path d="M50 12 q-11 -4 -22 2 v32 q11 -6 22 -2z"/></svg>Aprender</div>
+        <div class="tile"><svg viewBox="0 0 56 56" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 6 h12 M24 6 v14 l-13 22 q-2 6 4 6 h26 q6 0 4 -6 l-13 -22 v-14"/><circle cx="24" cy="38" r="2.5"/><circle cx="33" cy="34" r="2"/></svg>Laboratório</div>
+      </div>
+      <div class="row">
+        <div class="mini-card" style="border: 2px solid #e8dfcf;">
+          <svg viewBox="0 0 60 60" fill="none" stroke="#1f8a70" stroke-width="3"><circle cx="30" cy="30" r="24"/><circle cx="34" cy="28" r="9"/><circle cx="18" cy="38" r="2.5"/><circle cx="22" cy="18" r="2"/></svg>
+          Célula
+        </div>
+        <span class="btn" style="background:#5b3df5;color:#fff;">Começar</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Só linha</h3>
+      <p>Ícones de traço fino, sem preenchimento, como em apps de banco ou sistema. Parece mais maduro e sério. É o menos legível para crianças pequenas e para quem tem baixa visão, porque o desenho fica leve na tela.</p>
+    </div>
+  </div>
+</div>
