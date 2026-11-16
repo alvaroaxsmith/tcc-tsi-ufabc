@@ -1,4 +1,5 @@
 import { hrefTo, type Route } from '../shared/app.router';
+import { APP_VERSION, versionLabel } from '../shared/app-version.data';
 import { element } from '../shared/dom.util';
 import { LOGO } from '../shared/logo.data';
 import { TEXT } from '../shared/pt-br-text.data';
@@ -26,5 +27,6 @@ export class HomeView {
       menuLink('lab', 'lab', TEXT.home.lab, TEXT.home.labHint),
       menuLink('decks', 'decks', TEXT.home.decks, TEXT.home.decksHint),
     ]),
+    element('footer', { class: 'home-footer' }, [element('p', {}, [versionLabel(APP_VERSION)])]),
   ]);
 }
