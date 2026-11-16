@@ -2,7 +2,8 @@ import { MAXIMUM_PLAYERS, type ChallengePlayer, type SignChallenge } from '../..
 import type { GlossaryTerm } from '../../../../domain/glossary/glossary-term.model';
 import { MAXIMUM_STARS } from '../../../../domain/recognition/sign-evaluator.service';
 import { button, element, replaceChildren } from '../shared/dom.util';
-import { openMojiImage } from '../shared/openmoji.view';
+import { svgDrawing } from '../shared/svg-drawing.view';
+import { UI_ICONS } from '../shared/ui-icons.data';
 import { TEXT } from '../shared/pt-br-text.data';
 import type { SignFeedback } from '../../../../domain/recognition/sign-feedback.model';
 import { playingCard } from '../shared/playing-card.view';
@@ -124,7 +125,7 @@ export class SignChallengeView {
     const ranking = [...challenge.players].sort((a, b) => b.score - a.score);
     replaceChildren(this.content, [
       element('section', { class: 'finished card-panel' }, [
-        openMojiImage('1F3C6', '', 'finished-trophy'),
+        svgDrawing(UI_ICONS.trophy, 'finished-trophy'),
         element('h2', {}, [winners.length > 1 ? TEXT.challenge.tie(names) : TEXT.challenge.winner(names)]),
         element(
           'ol',
@@ -159,7 +160,7 @@ export class SignChallengeView {
         element('li', { class: `score player-${index}` }, [
           element('span', { class: 'score-name' }, [player.name]),
           element('strong', { class: 'score-points' }, [String(player.score)]),
-          player.streak > 1 && element('span', { class: 'score-streak' }, [openMojiImage('1F525', '', 'streak-icon'), String(player.streak)]),
+          player.streak > 1 && element('span', { class: 'score-streak' }, [svgDrawing(UI_ICONS.flame, 'streak-icon'), String(player.streak)]),
         ]),
       ),
     );

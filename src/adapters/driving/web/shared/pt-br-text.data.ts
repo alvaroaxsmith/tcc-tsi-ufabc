@@ -61,6 +61,8 @@ export const PALM_ORIENTATIONS: Record<PalmOrientation, string> = {
 
 export const TEXT = {
   appName: 'Sinais da Ciência',
+  appNameLead: 'Sinais da ',
+  appNameAccent: 'Ciência',
   appTagline: 'Vire a carta e faça o sinal em Libras antes do tempo acabar.',
   back: 'Voltar',
   home: {
