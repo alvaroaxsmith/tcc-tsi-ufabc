@@ -3,6 +3,8 @@ import type { GameSettings } from '../../../../domain/decks/game-settings.model'
 import { DIFFICULTIES, type Difficulty } from '../../../../domain/recognition/recognition-profile.model';
 import { element, replaceChildren } from '../shared/dom.util';
 import { screenHeader } from '../shared/screen-header.view';
+import { svgDrawing } from '../shared/svg-drawing.view';
+import { UI_ICONS } from '../shared/ui-icons.data';
 import { DECK_NAMES, DECK_NOTES, DECKS_TEXT, DIFFICULTY_TEXT, LEVEL_NAMES } from './deck-text.data';
 
 export type DecksViewHandlers = {
@@ -40,10 +42,13 @@ export class DecksView {
     const isLastActive = isActive && settings.activeDeckIds.length === 1;
     const input = element('input', { type: 'checkbox', role: 'switch', id: `deck-${deck.id}`, checked: isActive, disabled: isLastActive });
     input.addEventListener('change', () => this.handlers.toggleDeck(deck.id));
-    return element('label', { for: `deck-${deck.id}`, class: 'setting-option' }, [
-      input,
+    return element('label', { for: `deck-${deck.id}`, class: 'setting-option deck-switch' }, [
       element('span', { class: 'setting-name' }, [DECK_NAMES[deck.id] ?? deck.id]),
       element('span', { class: 'setting-hint' }, [`${LEVEL_NAMES[deck.level]} · ${DECKS_TEXT.cards(deck.terms.length)}`]),
+      element('span', { class: 'switch-control' }, [
+        input,
+        element('span', { class: 'switch-state', 'aria-hidden': 'true' }, [isActive ? DECKS_TEXT.switchOn : DECKS_TEXT.switchOff]),
+      ]),
     ]);
   }
 
@@ -53,10 +58,12 @@ export class DecksView {
   }
 
   private difficultyChoice(difficulty: Difficulty, settings: GameSettings): HTMLElement {
-    const input = element('input', { type: 'radio', name: 'difficulty', id: `difficulty-${difficulty}`, checked: settings.difficulty === difficulty });
+    const isSelected = settings.difficulty === difficulty;
+    const input = element('input', { type: 'radio', name: 'difficulty', id: `difficulty-${difficulty}`, class: 'choice-input', checked: isSelected });
     input.addEventListener('change', () => this.handlers.setDifficulty(difficulty));
-    return element('label', { for: `difficulty-${difficulty}`, class: 'setting-option' }, [
+    return element('label', { for: `difficulty-${difficulty}`, class: `choice-card ${isSelected ? 'is-selected' : ''}` }, [
       input,
+      isSelected && svgDrawing(UI_ICONS.check, 'choice-check'),
       element('span', { class: 'setting-name' }, [DIFFICULTY_TEXT[difficulty].name]),
       element('span', { class: 'setting-hint' }, [DIFFICULTY_TEXT[difficulty].hint]),
     ]);

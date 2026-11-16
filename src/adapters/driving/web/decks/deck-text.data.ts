@@ -29,5 +29,7 @@ export const DECKS_TEXT = {
   lastDeckNote: 'Pelo menos um baralho precisa ficar ligado.',
   summary: (decks: string, level: string) => `${decks} · ${level}`,
   change: 'Mudar',
+  switchOn: 'Ligado',
+  switchOff: 'Desligado',
   matchLevel: (level: string) => `Nível da partida: ${level}`,
 } as const;
