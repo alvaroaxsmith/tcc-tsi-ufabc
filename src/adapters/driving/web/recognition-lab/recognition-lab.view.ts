@@ -56,7 +56,7 @@ export class RecognitionLabView {
     select.addEventListener('change', () => handlers.chooseTerm(select.value));
     this.analyzeButton = button(TEXT.lab.analyze, 'button is-primary is-large', () => handlers.analyze());
     this.root = element('main', { class: 'screen lab-screen' }, [
-      screenHeader(TEXT.lab.title, TEXT.lab.intro),
+      screenHeader(TEXT.lab.title, TEXT.lab.intro, 'lab'),
       element('label', { class: 'term-picker' }, [TEXT.lab.chooseTerm, select]),
       element('div', { class: 'sticky-camera lab-camera' }, [
         element('div', { class: 'lab-camera-frame' }, [cameraPanel, this.chips, this.banner]),

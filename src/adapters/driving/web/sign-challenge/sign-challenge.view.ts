@@ -61,7 +61,7 @@ export class SignChallengeView {
     private readonly cameraPanel: HTMLElement,
     private readonly handlers: SignChallengeViewHandlers,
   ) {
-    this.root = element('main', { class: 'screen challenge-screen' }, [screenHeader(TEXT.challenge.title), this.message.root, this.content]);
+    this.root = element('main', { class: 'screen challenge-screen' }, [screenHeader(TEXT.challenge.title, undefined, 'play'), this.message.root, this.content]);
   }
 
   showSetup(selectedPlayerCount: number, canChoosePlayers = true, summary?: HTMLElement): void {

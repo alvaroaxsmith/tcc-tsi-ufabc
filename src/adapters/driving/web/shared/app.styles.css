@@ -98,27 +98,67 @@ h3 {
 
 .screen-header {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
 .back-link {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 6px 18px 6px 10px;
+  border: 2px solid var(--control-border);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 1.4rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--shadow);
+  transition: transform 120ms ease;
+}
+
+.back-link:active {
+  transform: scale(0.96);
+}
+
+.screen-bar-logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.screen-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.screen-title-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.screen-title h1 {
+  font-size: 1.75rem;
 }
 
 .screen-intro {
-  margin: 4px 0 0;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--primary);
   color: var(--ink-soft);
 }
 
@@ -299,8 +339,14 @@ h3 {
 }
 
 .back-icon {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
+}
+
+.home-footer p {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
 }
 
 .home-tagline {

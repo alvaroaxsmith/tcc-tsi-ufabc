@@ -20,7 +20,7 @@ export class DecksView {
     private readonly decks: readonly Deck[],
     private readonly handlers: DecksViewHandlers,
   ) {
-    this.root = element('main', { class: 'screen decks-screen' }, [screenHeader(DECKS_TEXT.title, DECKS_TEXT.intro), this.content]);
+    this.root = element('main', { class: 'screen decks-screen' }, [screenHeader(DECKS_TEXT.title, DECKS_TEXT.intro, 'decks'), this.content]);
   }
 
   show(settings: GameSettings): void {

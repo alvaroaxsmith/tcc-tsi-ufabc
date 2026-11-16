@@ -22,7 +22,7 @@ export class OnlineLobbyView {
   private readonly content = element('div', { class: 'online-content' });
 
   constructor(private readonly handlers: OnlineLobbyViewHandlers) {
-    this.root = element('main', { class: 'screen online-screen' }, [screenHeader(TEXT.online.title, TEXT.online.intro), this.message.root, this.content]);
+    this.root = element('main', { class: 'screen online-screen' }, [screenHeader(TEXT.online.title, TEXT.online.intro, 'online'), this.message.root, this.content]);
   }
 
   showEntry(nickname: string, prefilledCode: string, hostSettings: HTMLElement): void {

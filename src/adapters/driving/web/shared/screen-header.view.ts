@@ -2,12 +2,23 @@ import { hrefTo } from './app.router';
 import { element } from './dom.util';
 import { TEXT } from './pt-br-text.data';
 import { svgDrawing } from './svg-drawing.view';
-import { UI_ICONS } from './ui-icons.data';
+import { LOGO } from './logo.data';
+import { UI_ICONS, type UiIcon } from './ui-icons.data';
 
-export const screenHeader = (title: string, intro?: string): HTMLElement =>
+const backBar = (): HTMLElement =>
+  element('div', { class: 'screen-bar' }, [
+    element('a', { href: hrefTo('home'), class: 'back-link' }, [svgDrawing(UI_ICONS.back, 'back-icon'), element('span', {}, [TEXT.back])]),
+    svgDrawing(LOGO, 'screen-bar-logo'),
+  ]);
+
+const titleRow = (title: string, icon?: UiIcon): HTMLElement =>
+  element('div', { class: 'screen-title' }, [icon && svgDrawing(UI_ICONS[icon], 'screen-title-icon'), element('h1', {}, [title])]);
+
+export const screenHeader = (title: string, intro?: string, icon?: UiIcon): HTMLElement =>
   element('header', { class: 'screen-header' }, [
-    element('a', { href: hrefTo('home'), class: 'back-link', 'aria-label': TEXT.back }, [svgDrawing(UI_ICONS.back, 'back-icon')]),
-    element('div', {}, [element('h1', {}, [title]), intro && element('p', { class: 'screen-intro' }, [intro])]),
+    backBar(),
+    titleRow(title, icon),
+    intro && element('p', { class: 'screen-intro' }, [intro]),
   ]);
 
 export type MessageTone = 'info' | 'success' | 'error';

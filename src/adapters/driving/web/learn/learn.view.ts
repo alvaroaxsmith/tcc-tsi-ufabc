@@ -15,7 +15,7 @@ export class LearnView {
 
   constructor(decks: readonly Deck[], glossaryUrl: string, alphabetUrl: string) {
     this.root = element('main', { class: 'screen learn-screen' }, [
-      screenHeader(TEXT.learn.title, TEXT.learn.intro),
+      screenHeader(TEXT.learn.title, TEXT.learn.intro, 'learn'),
       decks.length > 1 && this.deckTabs(decks),
       this.termList,
       element('footer', { class: 'credits' }, [
