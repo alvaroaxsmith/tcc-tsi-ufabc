@@ -405,8 +405,13 @@ h3 {
 }
 
 .camera-error-icon {
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.camera-panel.has-error .people-chip {
+  display: none;
 }
 
 .people-chip {
@@ -499,11 +504,12 @@ h3 {
 
 .player-count-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
 .player-count {
+  min-width: 0;
   aspect-ratio: 1;
   border: 4px solid transparent;
   border-radius: var(--radius);
@@ -790,10 +796,11 @@ h3 {
 
 .result-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   grid-template-areas:
     'name stars points'
-    'verdict streak fix';
+    'verdict verdict fix'
+    'streak streak streak';
   align-items: center;
   gap: 2px 12px;
   padding: 10px 12px;
@@ -929,6 +936,7 @@ h3 {
 
 .stars {
   grid-area: stars;
+  white-space: nowrap;
   letter-spacing: 2px;
   font-size: 1.3rem;
 }

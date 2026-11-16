@@ -37,6 +37,9 @@ Estas limitações valem para o protótipo de 15/10/2026. Cada uma indica como p
 - **Aviso de saída lento.** A saída de um aparelho pode levar uns 13 segundos para ser percebida pelos outros.
 - **Confiança no aparelho de cada jogador.** No modo online, cada celular avalia o próprio sinal. Um aparelho alterado poderia enviar estrelas falsas, dentro do limite de 0 a 3. Para um jogo escolar, o anfitrião corrige pelo botão "Corrigir".
 
+- **Visual não testado com crianças.** Os desenhos, o logotipo e as animações foram conferidos só no navegador, com regras de contraste e de movimento. Ainda não foram mostrados a crianças e adolescentes.
+- **Tamanho da letra depende do navegador.** O jogo segue o tamanho de letra do celular quando o navegador repassa essa configuração. O Chrome no Android repassa; o Safari no iPhone só em parte.
+
 ## Conteúdo e dados
 
 - **Vocabulário técnico.** O glossário não tem termos básicos como água, sol e chuva. O deck usa termos de biologia e física.
