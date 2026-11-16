@@ -1,129 +1,152 @@
 # Referências para estudar antes da apresentação
 
-Roteiro de leitura para a apresentação do TCC em formato de artigo. As referências estão agrupadas pelos temas que a banca provavelmente vai explorar. Cada uma tem o motivo de ler e o que procurar no texto.
+Roteiro de leitura para a apresentação do TCC *Sinais da Ciência: módulo reutilizável de reconhecimento de sinais da Libras por câmera, validado em um jogo educacional de ciências*. Ele segue as 42 referências que o próprio texto cita, organizadas pelas partes que a banca deve explorar. O roteiro tem quatro partes:
+
+1. Para cada referência, por que ela está no trabalho e o que saber dela.
+2. O que no texto ficou desatualizado em relação ao código.
+3. As perguntas prováveis da banca.
+4. Uma ordem de leitura para quando o tempo for curto.
 
 **Prioridade:**
-- **[E] Essencial:** sustenta uma decisão central do trabalho, e a banca pode perguntar diretamente sobre ela.
-- **[I] Importante:** dá contexto e mostra que você conhece a área.
+- **[E] Essencial:** sustenta uma escolha central do trabalho, e a banca pode perguntar diretamente sobre ela.
+- **[I] Importante:** dá contexto, e é bom saber explicar em uma frase.
 - **[C] Complementar:** leia se sobrar tempo.
 
-**Antes de citar no artigo:** os dados de cada referência marcada com ✓ foram conferidos em 16/11/2026: título, autores, ano, local de publicação e DOI. As demais são clássicas e muito citadas, mas confira página, edição e formatação ABNT na fonte original antes de usar. Este roteiro não substitui a leitura dos textos.
+## 1. O que o TCC cita, por tema
 
-## 1. Libras como língua e seus parâmetros
+### 1.1 Método de pesquisa: Design Science Research (seções 3.1, 3.2 e 3.8)
 
-Base para explicar por que o jogo reconhece **parâmetros** (configuração de mão, locação, movimento e orientação da palma) em vez de comparar vídeos ([decisão 2](decisoes/0002-reconhecimento-por-parametros.md)).
+É o eixo do trabalho. A banca de uma especialização em sistemas de informação costuma perguntar sobre o método antes de perguntar sobre o código.
 
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | QUADROS, R. M.; KARNOPP, L. B. **Língua de sinais brasileira: estudos linguísticos**. Porto Alegre: Artmed, 2004. ✓ | É a referência brasileira mais citada sobre a fonologia da Libras. | Capítulo de fonologia: configuração de mão, locação, movimento, orientação e expressões não manuais. Figura do espaço de sinalização (p. 57). |
-| I | STOKOE, W. C. **Sign Language Structure: An Outline of the Visual Communication Systems of the American Deaf**. Studies in Linguistics, Occasional Papers 8. Buffalo: University of Buffalo, 1960. ✓ | Primeira análise que decompõe o sinal em unidades menores, sem significado próprio. É a origem da ideia de "parâmetros". | A divisão do sinal em forma da mão, lugar e movimento. Basta a ideia central, por fontes secundárias. |
-| C | FERREIRA-BRITO, L. **Por uma gramática de línguas de sinais**. Rio de Janeiro: Tempo Brasileiro, 1995. | Base do inventário de configurações de mão e da análise do movimento usados por Quadros e Karnopp. | Categorias de movimento: tipo, direção, maneira e frequência. Elas se comparam com as famílias de movimento do jogo. |
-| E | BRASIL. **Lei nº 10.436, de 24 de abril de 2002**. Dispõe sobre a Língua Brasileira de Sinais. | Reconhece a Libras como meio legal de comunicação. É a justificativa social do trabalho. | O artigo 1º. |
-| I | BRASIL. **Decreto nº 5.626, de 22 de dezembro de 2005**. Regulamenta a Lei 10.436/2002. | Trata da educação bilíngue e do ensino de Libras. | Os capítulos sobre a educação de surdos e a formação de professores. |
-| C | BRASIL. **Lei nº 13.146, de 6 de julho de 2015**. Lei Brasileira de Inclusão. | Dá base para falar de acessibilidade e de tecnologia assistiva. | As definições de acessibilidade e tecnologia assistiva. |
+| E | HEVNER et al. (2004). Design science in information systems research. *MIS Quarterly*. | 3.1 e 3.2 | O que é um artefato. Os ciclos de construir e avaliar. As 7 diretrizes, sobretudo "avaliação rigorosa" e "rigor da pesquisa". Saiba dizer qual diretriz o seu trabalho atende menos: a avaliação, com um avaliador só. |
+| E | PEFFERS et al. (2007). A design science research methodology for information systems research. *JMIS*. | Quadro 2 | As 6 atividades da DSRM, e onde cada uma aparece no TCC. O Quadro 2 é um bom slide. |
+| E | VENABLE; PRIES-HEJE; BASKERVILLE (2016). FEDS: a framework for evaluation in design science research. *EJIS*. | 3.8 | Avaliação formativa contra somativa, e artificial contra natural. Por que a estratégia escolhida foi formativa: o maior risco era técnico. |
+| I | GREGOR; HEVNER (2013). Positioning and presenting design science research for maximum impact. *MIS Quarterly*. | 3.1 | O quadrante de contribuição. Melhoria é uma solução nova para um problema conhecido. Saiba por que não é "invenção" nem "adaptação". |
+| I | DRESCH; LACERDA; ANTUNES JÚNIOR (2015). *Design science research*. Bookman. | 3.1 | Referência em português sobre a DSR. Útil para definições na fala. |
+| I | GIL (2017). *Como elaborar projetos de pesquisa*. Atlas. | 3.1 | A classificação: pesquisa aplicada, exploratória e predominantemente qualitativa. |
 
-## 2. Ensino de ciências para surdos e sinais-termo
+### 1.2 Arquitetura e engenharia de software (seções 3.2 e 3.5)
 
-Base para justificar **por que um baralho de ciências**: faltam sinais para termos científicos, e os glossários são a resposta da área ([decisão 1](decisoes/0001-glossario-librateca-como-fonte.md)).
+É a base da palavra "reutilizável" no título. Prepare-se para explicar a Figura 1 sem ler.
 
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | Sinais-termos científicos em Libras: uma reflexão sobre a escassez e a necessidade de padronização. **Ciência & Educação**, Bauru, v. 30, e24007, 2024. DOI: [10.1590/1516-731320240007](https://doi.org/10.1590/1516-731320240007). ✓ | Mostra o problema que o jogo ataca: faltam sinais-termo de ciências e há pouca padronização. | A conclusão de que é preciso unir os grupos que produzem glossários. Confira os autores no artigo. |
-| E | KUMADA, K. M. O. **Glossário Librateca**. Disponível em: https://katekumada.com.br/glossario-librateca. | É a fonte dos 10 sinais de ciências e dos parâmetros de cada um. | Como o glossário descreve configuração, locação e movimento. A numeração foi copiada para o jogo. A autorização de uso também está em [docs/decisoes/0001](decisoes/0001-glossario-librateca-como-fonte.md). |
-| E | KUMADA, K. **Alfabeto em Libras** (vídeo). YouTube, `mejVfgdIN0M`. | É a fonte das 26 letras do baralho do alfabeto, usada com autorização. | Os trechos de cada letra ([decisão 14](decisoes/0014-alfabeto-e-orientacao-da-palma.md)). |
-| C | Artigos de Kate Kumada sobre glossários em Libras e uma plataforma que os una, publicados na revista *Espaço*, do INES. | Contextualizam a Librateca. | Procure pelo nome da autora no site seer.ines.gov.br. |
+| E | EVANS (2004). *Domain-driven design*. Addison-Wesley. | 3.5 | Linguagem ubíqua, contextos delimitados, objetos de valor, serviço de domínio e camada anticorrupção. Os cinco aparecem no texto, e a banca pode pedir um exemplo de cada no código (Quadro 5, `HandPose`, `evaluateSign` e o adaptador do MediaPipe). |
+| I | VERNON (2013). *Implementing domain-driven design*. Addison-Wesley. | 3.5 | O mapa de contextos e as relações entre eles. É o complemento prático de Evans. |
+| E | COCKBURN (2005). Hexagonal architecture. | 3.5 | Portas e adaptadores, e por que o domínio não conhece a câmera. Saiba mostrar uma porta (`SignCapture`) e o adaptador dela. |
+| I | MARTIN (2018). *Clean architecture*. Prentice Hall. | 3.5 | A regra de dependência: as setas sempre apontam para dentro. |
+| I | BECK (2003). *Test-driven development: by example*. Addison-Wesley. | 3.2 e 3.8 | O ciclo vermelho, verde e refatorar. No trabalho ele vira "casos de quase acerto que precisam ser recusados". |
+| I | NYGARD (2011). Documenting architecture decisions. | 3.2 | O formato do ADR: contexto, decisão e consequências. Os ADRs ficam em `docs/decisoes/`. |
+| C | LUGARESI et al. (2019). MediaPipe: a framework for building perception pipelines. arXiv. | 3.6 | O que é um pipeline de percepção que roda no aparelho. |
+| C | W3C (2021). WebRTC 1.0. | 3.5 | O que é WebRTC. Saiba explicar por que redes restritivas bloqueiam a conexão sem um servidor TURN. |
 
-## 3. Reconhecimento automático de sinais
+### 1.3 Libras, fonologia e educação de surdos (seções 1.1, 2.1, 2.4 e 3.3)
 
-Base para situar o trabalho no estado da arte e defender a escolha por **regras sobre pontos da mão**, em vez de um modelo treinado ([decisões 2](decisoes/0002-reconhecimento-por-parametros.md), [5](decisoes/0005-precisao-do-reconhecimento.md) e [6](decisoes/0006-nucleo-em-c11-adiado.md)).
-
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | ZHANG, F. et al. **MediaPipe Hands: On-device Real-time Hand Tracking**. CVPR Workshop on Computer Vision for AR/VR, 2020. arXiv: [2006.10214](https://arxiv.org/abs/2006.10214). ✓ | É o modelo que dá os 21 pontos de cada mão usados pelo jogo. | Os dois estágios: detector de palma e modelo de pontos. As 21 marcações, as coordenadas 3D e por que roda no celular. |
-| I | LUGARESI, C. et al. **MediaPipe: A Framework for Building Perception Pipelines**. arXiv: [1906.08172](https://arxiv.org/abs/1906.08172), 2019. | É o framework que roda os modelos no navegador. | A ideia de pipeline de percepção no próprio aparelho. |
-| I | BAZAREVSKY, V. et al. **BlazeFace: Sub-millisecond Neural Face Detection on Mobile GPUs**. arXiv: [1907.05047](https://arxiv.org/abs/1907.05047), 2019. | É o detector de rosto usado para a locação e para separar os jogadores. | O tamanho e a velocidade do modelo. |
-| E | KOLLER, O. **Quantitative Survey of the State of the Art in Sign Language Recognition**. arXiv: [2008.09918](https://arxiv.org/abs/2008.09918), 2020. ✓ | Panorama de cerca de 300 artigos da área. | A passagem de sensores intrusivos para câmera comum e a falta de parâmetros não manuais nos sistemas. Use para dizer onde o jogo se encaixa. |
-| I | RASTGOO, R.; KIANI, K.; ESCALERA, S. **Sign Language Recognition: A Deep Survey**. Expert Systems with Applications, v. 164, 113794, 2021. DOI: [10.1016/j.eswa.2020.113794](https://doi.org/10.1016/j.eswa.2020.113794). ✓ | Revisão das abordagens com aprendizado profundo. | Sinais isolados contra sinais contínuos, e a necessidade de bases de dados grandes. Use como contraste: o jogo não precisa de base de treino. |
-| C | Trabalhos brasileiros recentes com MediaPipe e Libras, na SOL da SBC (sol.sbc.org.br), por exemplo *Machine learning approaches for efficient recognition of Brazilian Sign Language* (SBSI). | Mostram que a maioria usa classificadores treinados sobre os pontos do MediaPipe. | A base de dados usada, a acurácia e se o trabalho avalia falsos positivos. Confira autores e ano no artigo. |
-| I | Base de vídeos **V-LIBRASIL**. | Foi considerada como fonte na [decisão 1](decisoes/0001-glossario-librateca-como-fonte.md) e descartada, porque a licença CC BY-NC-ND não permite redistribuir os vídeos. | O artigo que descreve a base: quantos sinais tem, quem sinaliza e a licença. Confira a citação na página oficial da base. |
+| E | QUADROS; KARNOPP (2004). *Língua de sinais brasileira: estudos linguísticos*. Artmed. | 2.4 e 3.3 | O capítulo de fonologia: configuração de mão, locação, movimento, orientação e expressões não manuais. Os pares mínimos: dois sinais que diferem em um parâmetro. |
+| I | STOKOE (1960). *Sign language structure*. | 2.4 e 3.3 | A ideia central: o sinal é formado por unidades menores e sem significado. Basta saber explicar isso. |
+| I | XAVIER (2006). Descrição fonético-fonológica dos sinais da Libras. Dissertação, USP. | 2.4 e 3.3 | Descrição mais detalhada dos parâmetros. Útil se perguntarem sobre a orientação da palma. |
+| C | FERREIRA-BRITO (1995). *Por uma gramática de línguas de sinais*. Tempo Brasileiro. | 3.3 | O inventário de configurações de mão e as categorias de movimento: tipo, direção e frequência. Elas são as mesmas características do Apêndice A. |
+| E | BRASIL. Lei 10.436/2002, Decreto 5.626/2005 e Lei 14.191/2021. | 1.1 e 2.1 | O reconhecimento da Libras, a regulamentação e a educação bilíngue como modalidade da LDB. É a justificativa social. Saiba o ano de cada uma. |
+| I | BRASIL. Lei 13.146/2015, Lei Brasileira de Inclusão. | 1.3 | Tecnologia assistiva na educação. |
+| I | QUADROS (1997). *Educação de surdos: a aquisição da linguagem*. Artes Médicas. | 2.1 | A passagem do oralismo para a comunicação total e depois para o bilinguismo. |
+| I | LACERDA (2006). A inclusão escolar de alunos surdos. *Cadernos CEDES*. | 2.1 | Por que só a presença do intérprete não basta. |
 
-**O que você precisa saber explicar sem consultar nada:** o que são precisão e falso positivo, e por que o jogo prefere recusar um sinal duvidoso ([decisão 5](decisoes/0005-precisao-do-reconhecimento.md)). Também o que muda entre os níveis Fácil e Normal ([decisão 12](decisoes/0012-baralhos-e-niveis.md)).
+### 1.4 Glossário Librateca e sinais de ciências (seções 1.1, 2.2 e 3.3)
 
-## 4. Método de desenvolvimento
+É o ponto mais original: o glossário vira a entrada do reconhecedor. Domine estes quatro textos.
 
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | ROCHA, R. V. et al. **AIMED: Agile, Integrative and Open Method for Open Educational Resources Development**. In: IEEE International Conference on Advanced Learning Technologies (ICALT), 2017. DOI: 10.1109/ICALT.2017.104. ✓ | É o método do TCC. | As fases, os papéis e os artefatos, e como as iterações do projeto se encaixam neles. |
-| I | ROCHA, R. V. et al. **An Agile Method for Developing OERs and Its Application in Serious Game Design**. Communications in Computer and Information Science, Springer, 2018. DOI: 10.1007/978-3-319-97934-2_12. ✓ | Mostra o AIMED aplicado a um jogo sério. | O estudo de viabilidade com um jogo. Ele serve de modelo para descrever o seu processo. |
-| C | Artigos do SBGames de grupos da UFABC que usaram o AIMED, de 2019 a 2021, em sbgames.org. | Exemplos de relato de desenvolvimento de jogo educacional com o AIMED. | Como eles descrevem as etapas e a avaliação. |
+| E | CARVALHO (2024). *Librateca*: contribuições de uma plataforma virtual de registros da terminologia da Libras. Dissertação, UFABC. | 1.1 e 3.3 | Como a Librateca organiza termos, variações, fontes e parâmetros. A banca pode ter pessoas ligadas a ela. |
+| E | CARVALHO; KUMADA; BENITEZ (2025). Análise de glossários terminológicos em Libras documentados na literatura. *Revista Espaço*. | 1.1, 2.2 e 3.3 | O levantamento de 2013 a 2019, a defesa de uma plataforma unificada e o exemplo das 6 variações de "molécula". |
+| E | GLOSSÁRIO LIBRATECA (2023). | 3.3 e Apêndice A | Abra o site e veja como um termo descreve a configuração de mão, a locação e o movimento. Os 27 descritores e as 7 locações do Apêndice A vêm daí. |
+| I | KUMADA et al. (2022). *Libras para iniciantes*. E-book, UFABC. | 4.5 e 5.4 | Indicado pelo avaliador como fonte de casos de uso. Sirva-se dele para falar de trabalhos futuros. |
 
-## 5. Avaliação: usabilidade, aprendizagem e estatística
+### 1.5 Reconhecimento automático de sinais e trabalhos relacionados (seções 2.4 e 2.5)
 
-Base do plano de validação ([decisões 9](decisoes/0009-plano-de-validacao.md) e [11](decisoes/0011-pesquisa-em-uma-visita.md)).
-
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | BROOKE, J. **SUS: a "quick and dirty" usability scale**. In: JORDAN, P. W. et al. (ed.). *Usability Evaluation in Industry*. London: Taylor & Francis, 1996. ✓ | É a escala de usabilidade do questionário. | Os 10 itens e como calcular a nota de 0 a 100. |
-| E | LOURENÇO, D. F.; CARMONA, E. V.; LOPES, M. H. B. M. **Tradução e adaptação transcultural da System Usability Scale para o português do Brasil**. Aquichan, v. 22, n. 2, e2228, 2022. DOI: [10.5294/aqui.2022.22.2.8](https://doi.org/10.5294/aqui.2022.22.2.8). ✓ | É a versão brasileira validada. A decisão 9 pede para citar a versão usada. | O texto exato de cada item. Confira se o texto do jogo (`questionnaire-text.data.ts`) bate com ele, trocando "sistema" por "jogo". |
-| I | BANGOR, A.; KORTUM, P. T.; MILLER, J. T. **An Empirical Evaluation of the System Usability Scale**. International Journal of Human–Computer Interaction, v. 24, n. 6, p. 574–594, 2008. ✓ | Mostra que a SUS é confiável, com 2.324 questionários. | A confiabilidade e as faixas de interpretação da nota. |
-| I | SAURO, J. **A Practical Guide to the System Usability Scale**. Denver: Measuring Usability, 2011. | É a origem da média 68 usada como corte na decisão 9. | De onde vem o 68 e o que significa ficar acima dele. |
-| E | WILCOXON, F. **Individual Comparisons by Ranking Methods**. Biometrics Bulletin, v. 1, n. 6, p. 80–83, 1945. | É o teste pareado entre o pré e o pós-teste. | Por que ele serve para amostra pequena e sem distribuição normal. |
-| I | FRITZ, C. O.; MORRIS, P. E.; RICHLER, J. J. **Effect size estimates: current use, calculations, and interpretation**. Journal of Experimental Psychology: General, v. 141, n. 1, p. 2–18, 2012. DOI: [10.1037/a0024338](https://doi.org/10.1037/a0024338). ✓ | Explica como relatar o tamanho do efeito, que a decisão 9 pede. | O tamanho de efeito *r* para testes não paramétricos e como interpretá-lo. |
-| I | READ, J. C.; MACFARLANE, S. **Using the Fun Toolkit and other survey methods to gather opinions in child computer interaction**. In: Interaction Design and Children (IDC), 2006, p. 81–88. ✓ | É o Smileyometer, previsto para a fase com crianças. | Por que questionários de adultos não funcionam com crianças. |
+| E | ZHANG et al. (2020). MediaPipe Hands. arXiv:2006.10214. | 2.4 e 3.6 | O detector de palma e o modelo de 21 pontos, as coordenadas da imagem e em metros, e por que roda no celular. |
+| I | BAZAREVSKY et al. (2019). BlazeFace. arXiv:1907.05047. | 2.4 e 3.6 | O modelo de rosto pequeno e rápido. Explica a troca do detector de pose (5,8 MB) pelo de rosto (230 KB). |
+| E | KOLLER (2020). Quantitative survey of the state of the art in sign language recognition. arXiv:2008.09918. | 1.1 e 2.4 | A evolução das luvas para a visão computacional e depois para as redes profundas, e a falta de parâmetros não manuais na maioria dos sistemas. |
+| E | RASTGOO; KIANI; ESCALERA (2021). Sign language recognition: a deep survey. *Expert Systems with Applications*. | 1.1 e 2.4 | Sinais isolados contra contínuos, e a dependência de bases grandes. É o contraste com a sua abordagem sem treino. |
+| E | REZENDE (2021). Reconhecimento automático de sinais da Libras: MINDS-Libras e redes convolucionais. Tese, UFMG. | 2.4 e Quadro 1 | A principal referência brasileira. Saiba quantos sinais e sinalizantes a base tem, e a acurácia relatada, para dizer por que os números não são comparáveis aos seus (seção 4.8). |
+| I | ALVES; SANTOS; SOUSA (2025), ERBASE. CASTRO; CALAIS (2026), REIC. LIMA; BRANDÃO (2025), SIA/UFV. MELO (2026), TCC IFPI. | Quadro 1 | Para cada um: técnica, número de sinais e por que exige treino ou gravação. O Quadro 1 resume isso, e você precisa defender a última linha dele. |
 
-**Para a banca:** saiba dizer por que não há grupo de controle, por que a medida principal é a recepção e não a produção, e por que a coleta é com adultos ouvintes na fase 1 (decisão 9).
+### 1.6 Jogos, retorno e avaliação (seções 2.3, 3.6, 3.7 e 3.8)
 
-## 6. Ética, dados e privacidade
-
-| Prior. | Referência | Por que ler | O que procurar |
+| Prior. | Referência | Onde o TCC usa | O que você precisa saber |
 | --- | --- | --- | --- |
-| E | BRASIL. Conselho Nacional de Saúde. **Resolução nº 510, de 7 de abril de 2016**. | Regras de pesquisa em ciências humanas e sociais. Explica por que a fase 1 é com adultos e a fase com crianças depende do CEP. | Consentimento, riscos mínimos e participantes vulneráveis. |
-| I | BRASIL. Conselho Nacional de Saúde. **Resolução nº 466, de 12 de dezembro de 2012**. | Regra geral de pesquisa com seres humanos. | TCLE e assentimento. |
-| E | BRASIL. **Lei nº 13.709, de 14 de agosto de 2018** (LGPD). | Os dados da pesquisa são pseudonimizados, e nenhuma imagem sai do celular ([decisão 10](decisoes/0010-coleta-de-dados-da-pesquisa.md)). | O artigo 14, sobre dados de crianças, e a definição de dado pseudonimizado. |
+| I | DETERDING et al. (2011). From game design elements to gamefulness. MindTrek. | 2.3 | A definição de gamificação: elementos de jogo em contextos que não são jogo. Saiba dizer se o Sinais da Ciência é jogo ou gamificação. É um jogo, e o Laboratório é que usa elementos de jogo. |
+| I | KAPP (2012). *The gamification of learning and instruction*. Pfeiffer. | 2.3 e 3.7 | O retorno imediato e o desafio na medida certa. |
+| E | HATTIE; TIMPERLEY (2007). The power of feedback. *Review of Educational Research*. | 3.6 | As três perguntas do retorno: para onde vou, como estou indo e qual o próximo passo. O retorno específico por parâmetro responde a "qual o próximo passo". É o melhor argumento pedagógico do trabalho. |
+| E | NIELSEN; MOLICH (1990). Heuristic evaluation of user interfaces. CHI. | 3.8 | Um avaliador sozinho encontra só parte dos problemas. Você mesmo cita isso como ressalva. Saiba dizer isso antes que a banca diga. |
 
-## 7. Engenharia e acessibilidade da interface
+## 2. Referências para responder sobre trabalhos futuros
 
-Menos provável de cair na banca, mas útil se perguntarem sobre a qualidade do software.
+O TCC não usa estas referências, mas a seção 5.4 fala de avaliação com usuários finais e de um modo pesquisa já pronto. Se a banca perguntar "como você mediria isso?", estas são as respostas que o projeto já planejou ([decisões 9](decisoes/0009-plano-de-validacao.md) e [11](decisoes/0011-pesquisa-em-uma-visita.md)).
 
-| Prior. | Referência | Por que ler | O que procurar |
+| Referência | Para quê |
+| --- | --- |
+| BROOKE (1996). SUS: a "quick and dirty" usability scale. | Escala de usabilidade do questionário do modo pesquisa. |
+| LOURENÇO; CARMONA; LOPES (2022). Tradução e adaptação transcultural da SUS para o português do Brasil. *Aquichan*, v. 22, n. 2, e2228. DOI 10.5294/aqui.2022.22.2.8. | A versão brasileira validada da SUS. |
+| WILCOXON (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*. | O teste pareado entre o pré e o pós-teste, para amostras pequenas. |
+| READ; MACFARLANE (2006). Using the Fun Toolkit… IDC 2006. | Questionários adaptados para crianças, como o Smileyometer. |
+| BRASIL. CNS, Resolução 510/2016, e Lei 13.709/2018 (LGPD), art. 14. | A ética com menores e os dados pseudonimizados. |
+| Sinais-termos científicos em Libras: uma reflexão sobre a escassez e a necessidade de padronização. *Ciência & Educação*, v. 30, e24007, 2024. DOI 10.1590/1516-731320240007. | Reforça a seção 2.2 com um texto recente. Pode valer acrescentá-lo ao TCC. |
+
+## 3. O que no texto está diferente do código
+
+Conferi o texto contra o código em 16/11/2026. A banca pode abrir o repositório, que está citado na nota 3, então vale corrigir o texto antes da entrega final ou ao menos saber explicar na fala.
+
+| Onde no TCC | O texto diz | O código hoje | Sugestão |
 | --- | --- | --- | --- |
-| I | W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. W3C Recommendation, 2023. | Base das regras de contraste, foco e área de toque ([decisão 15](decisoes/0015-identidade-visual-e-acessibilidade.md)). | Os critérios 1.4.3 (contraste de texto), 1.4.11 (contraste de elementos), 2.5.8 (tamanho do alvo) e 2.3.3 (animação). |
-| C | COCKBURN, A. **Hexagonal Architecture**. 2005. Disponível em alistair.cockburn.us. | Origem da arquitetura de portas e adaptadores usada no código. | Por que separar o domínio da câmera e do navegador facilita os testes. |
-| C | NYGARD, M. **Documenting Architecture Decisions**. 2011. | Origem do formato dos registros de decisão em `docs/decisoes/`. | Contexto, decisão e consequências. |
-| C | Braille Institute. **Atkinson Hyperlegible** (fonte). | Explica a escolha da fonte. | Para quem ela foi desenhada. |
+| 4.2 | `[INSERIR: capturas de tela…]` | O marcador ainda está no texto. | Inserir as capturas. A interface mudou nas versões 0.5.0 a 0.7.0, com ícones próprios, cabeçalho novo e sala online nova, então capture a versão atual. |
+| Quadro 7 | OpenMoji, CC BY-SA 4.0, "ícones das cartas" | O OpenMoji foi removido na versão 0.5.0. Os ícones e as ilustrações agora são desenhos próprios, em SVG, no próprio código ([decisão 15](decisoes/0015-identidade-visual-e-acessibilidade.md)). | Trocar a linha por "Desenhos próprios em SVG, ícones e ilustrações, licença MIT, a mesma do código". Assim o RNF01 fica ainda mais limpo. |
+| 3.6 (d) e Equação 1 | Os quatro atributos da pose usam os pontos em metros. | A orientação da palma usa os **pontos da imagem**. Os pontos em metros erravam com a mão apontando para baixo ([decisão 14](decisoes/0014-alfabeto-e-orientacao-da-palma.md), correção de 15/11/2026). Os dedos, o polegar e a abertura continuam em metros. | Dizer que a palma é calculada com os pontos da imagem. Vale contar que, em testes do autor, a palma estava invertida e foi corrigida em 15/11. É um bom exemplo do ciclo construir, avaliar e ajustar. |
+| Quadro 9 | G e L; H, K, R e U; I e J; N e P aceitos como H; H aceito como N. | O teste também lista **F e T**, aceitas uma pela outra, e **H aceito como P** quando feito com outra palma permitida. | Acrescentar as duas linhas. |
+| 4.6 | "J e K têm movimento reto, Z tem movimento de vaivém" | J pede reto ou semicircular (descritores 1 e 3). X pede giro do pulso ou repetido (10 e 15). Z pede vaivém ou repetido (13 e 15). | Opcional: citar os descritores, ou dizer "principalmente". |
+| 3.2 | "O repositório reúne 14 ADRs" | São 16. A 15 trata da identidade visual e a 16 das versões. | Atualizar o número, ou dizer "14 ADRs até a versão avaliada". |
+| 4.3 | "31 arquivos de especificação" | São 38 arquivos e 496 testes. | Atualizar. O número de testes impressiona mais que o de arquivos. |
+| 5.4 | "registro **anônimo** de eventos" | Os eventos são **pseudonimizados**: o código do participante liga os eventos da mesma pessoa ([decisão 10](decisoes/0010-coleta-de-dados-da-pesquisa.md)). | Trocar por "pseudonimizado". Para a LGPD, anônimo e pseudonimizado são coisas diferentes, e a banca pode notar. |
+| 4.4 | Só a medição na máquina de desenvolvimento. | Em 15/11/2026, o Lighthouse, com celular simulado e 4G lento, deu 97 a 99 de desempenho e 100 de acessibilidade. O primeiro conteúdo aparece em 1,7 s, e o código do jogo tem cerca de 110 kB compactado. | Opcional: acrescentar como medida de carregamento. A ressalva de que falta medir quadros por segundo em celular real continua. |
 
-## 8. Documentos do próprio projeto para revisar
+O que confere com o código:
+- os limiares do Quadro 8 e da seção 3.6 (0,6 por dedo, margem de 0,1, 240°, 1,4 e 1,8, três larguras de rosto, 0,8, 60%, 180° e 50°);
+- o enquadramento (9%, 32%, 18% e 0,75 s);
+- o Laboratório (3 s, a cada 250 ms) e os limites do retorno (3 itens no Laboratório, 2 na revelação);
+- as cerca de mil linhas do módulo (995);
+- o fato de o Reconhecimento só importar o Glossário e de o Desafio não importar o Reconhecimento.
 
-A banca vai perguntar sobre o seu trabalho mais do que sobre a literatura. Releia nesta ordem:
-
-1. [README](../README.md): visão geral para abrir a apresentação.
-2. [Decisão 2](decisoes/0002-reconhecimento-por-parametros.md) e [decisão 5](decisoes/0005-precisao-do-reconhecimento.md): como o reconhecimento funciona e por que é rígido.
-3. [Decisão 9](decisoes/0009-plano-de-validacao.md) e [decisão 11](decisoes/0011-pesquisa-em-uma-visita.md): o desenho da pesquisa.
-4. [Limitações conhecidas](limitacoes-conhecidas.md): leia inteira. A banca costuma perguntar sobre limitações, e é melhor você citá-las primeiro.
-5. [Decisão 3](decisoes/0003-mecanica-desafio-de-sinais.md), [decisão 12](decisoes/0012-baralhos-e-niveis.md) e [decisão 14](decisoes/0014-alfabeto-e-orientacao-da-palma.md): mecânica, níveis e alfabeto.
-6. [Decisão 4](decisoes/0004-economia-de-processamento.md) e [decisão 6](decisoes/0006-nucleo-em-c11-adiado.md): desempenho no celular.
-7. [Wiki técnica](wiki/Home.md), sobretudo a página de [Reconhecimento de sinais](wiki/Reconhecimento-de-sinais.md), com os números dos limiares.
-
-## 9. Perguntas prováveis da banca
+## 4. Perguntas prováveis da banca
 
 | Pergunta | Onde está a resposta |
 | --- | --- |
-| Por que regras escritas à mão e não um modelo treinado? | Decisão 2, Koller (2020), Rastgoo et al. (2021) |
-| Como vocês sabem que o reconhecimento está certo? | Decisão 5, a validação do reconhecedor na decisão 9 e as limitações |
-| O jogo reconhece expressões faciais? | Não. Veja as limitações, Quadros e Karnopp (2004) sobre expressões não manuais e Koller (2020) |
-| Por que testar com adultos ouvintes se o público são crianças surdas? | Decisão 9, Resolução CNS 510/2016 |
-| O que garante que a pessoa aprendeu e não decorou o teste? | Decisão 9: cuidados para o teste não ficar viciado |
-| Os sinais do glossário estão certos? E as letras? | Decisões 1 e 14, e as limitações sobre a revisão por pessoa fluente |
-| Funciona em celular simples? | Decisões 4 e 6, a página de Implantação da wiki e as medições do Laboratório |
-| E a privacidade das imagens? | Decisão 10, LGPD e regras de engenharia (seção 6) |
-| Qual método de desenvolvimento? | AIMED, Rocha et al. (2017, 2018) |
+| Por que Design Science Research e não, por exemplo, um estudo de caso? | 3.1: o objetivo é construir e avaliar um artefato. Hevner et al. (2004), Peffers et al. (2007) |
+| Um avaliador só é suficiente? | Não para generalizar, e o texto diz isso: 3.8 e 5.3, Nielsen e Molich (1990), FEDS formativa (Venable et al., 2016) |
+| Por que regras e não um modelo treinado? | 1.1, 2.4, Quadro 6, Koller (2020), Rastgoo et al. (2021), Rezende (2021) |
+| Se só 1 de 10 sinais teve nota máxima, o módulo funciona? | 4.8: a abordagem é viável, a precisão depende de calibração, e os números vêm de uma tentativa informal, sem comparação possível com as acurácias da seção 2.5 |
+| O que torna o módulo reutilizável, na prática? | 3.5 e 4.1: o alfabeto entrou como dados, sem mudar `evaluateSign`. DDD (Evans), portas e adaptadores (Cockburn) |
+| O que é DDD aqui, concretamente? | Quadro 5, objetos de valor, serviço de domínio e camada anticorrupção (3.5) |
+| Os ajustes melhoraram o reconhecimento? | Não se sabe, e o texto diz isso: 4.6 e 5.3, ainda não foram reavaliados com pessoas |
+| Por que o jogo não é bilíngue? | 1.4 e 3.7: a interface é em português, e o design não parte da modalidade espaço-visual |
+| E a expressão facial? | 1.4 e 5.3: não é conferida. Quadros e Karnopp (2004) sobre expressões não manuais |
+| Por que não distinguir tronco de espaço neutro? | 3.6 e Quadro 12: a câmera comum não tem profundidade |
+| E a privacidade? | RNF03 e 3.9: a câmera é processada no aparelho e nenhuma imagem é enviada |
+| Funciona em celular simples? | 4.4 e 5.3: ainda não foi medido. O Laboratório mostra os quadros por segundo. Hoje há medidas de carregamento pelo Lighthouse |
+| Quais são os próximos passos? | 5.4: medir a acurácia pelo alfabeto, avaliar com pessoas fluentes e depois o público final, com o modo pesquisa |
 
-## Ordem sugerida se o tempo for curto
+## 5. Ordem sugerida se o tempo for curto
 
-1. Quadros e Karnopp (2004), capítulo de fonologia.
-2. Zhang et al. (2020), MediaPipe Hands.
-3. Koller (2020), só a introdução e as conclusões.
-4. O artigo de 2024 em *Ciência & Educação* sobre sinais-termo.
-5. Rocha et al. (2017), AIMED.
-6. Brooke (1996) e a versão brasileira de Lourenço et al. (2022).
-7. As limitações conhecidas e as decisões 2, 5 e 9 do projeto.
+1. Hevner et al. (2004) e Peffers et al. (2007), com o Quadro 2 do TCC.
+2. Venable et al. (2016), só a parte de estratégias de avaliação.
+3. Evans (2004): os capítulos sobre contextos delimitados, objetos de valor e camada anticorrupção.
+4. Carvalho (2024) e Carvalho, Kumada e Benitez (2025).
+5. Quadros e Karnopp (2004), o capítulo de fonologia.
+6. Zhang et al. (2020) e Rezende (2021).
+7. Hattie e Timperley (2007).
+8. A seção 3 deste roteiro, para corrigir o texto.
