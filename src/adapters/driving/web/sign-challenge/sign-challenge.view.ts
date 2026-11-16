@@ -30,7 +30,7 @@ const PLAYER_COUNT_OPTIONS = Array.from({ length: MAXIMUM_PLAYERS }, (_, i) => i
 const starRow = (stars: number) =>
   element('span', { class: 'stars', 'aria-label': TEXT.challenge.starsLabel(stars) }, [
     ...Array.from({ length: MAXIMUM_STARS }, (_, i) =>
-      element('span', { class: i < stars ? 'star is-on' : 'star', style: `--star-index: ${i}`, 'aria-hidden': 'true' }, ['★']),
+      element('span', { class: i < stars ? 'star is-on' : 'star', style: `--star-index: ${i}`, 'aria-hidden': 'true' }, [i < stars ? '★' : '☆']),
     ),
   ]);
 
@@ -54,6 +54,8 @@ export class SignChallengeView {
   readonly root: HTMLElement;
   readonly message = new MessageView();
   private readonly content = element('div', { class: 'challenge-content' });
+  private shownOutcomes = new Set<string>();
+  private shownCardIndex: number | null = null;
 
   constructor(
     private readonly cameraPanel: HTMLElement,
@@ -104,6 +106,7 @@ export class SignChallengeView {
   }
 
   showSigning(challenge: SignChallenge, term: GlossaryTerm): void {
+    this.forgetShownOutcomes();
     replaceChildren(this.content, [
       this.scoreboard(challenge.players),
       element('section', { class: 'signing-area' }, [
@@ -192,7 +195,8 @@ export class SignChallengeView {
     feedback: readonly SignFeedback[],
   ): HTMLLIElement {
     const outcome = challenge.outcomes[index]!;
-    return element('li', { class: `result-row player-${index} ${outcome.correct ? 'is-correct' : 'is-wrong'}` }, [
+    const entering = this.isNewOutcome(challenge, index);
+    return element('li', { class: `result-row player-${index} ${outcome.correct ? 'is-correct' : 'is-wrong'} ${entering ? 'is-entering' : ''}` }, [
       element('span', { class: 'result-name' }, [player.name]),
       starRow(outcome.stars),
       verdict(outcome.correct),
@@ -204,5 +208,20 @@ export class SignChallengeView {
         }),
       outcome.stars < MAXIMUM_STARS && feedback.length > 0 && element('div', { class: 'result-feedback' }, [feedbackList(feedback, REVEAL_FEEDBACK_LIMIT)]),
     ]);
+  }
+
+  private isNewOutcome(challenge: SignChallenge, index: number): boolean {
+    if (this.shownCardIndex !== challenge.cardIndex) this.forgetShownOutcomes();
+    this.shownCardIndex = challenge.cardIndex;
+    const { stars, correct } = challenge.outcomes[index]!;
+    const key = `${index}:${stars}:${correct}`;
+    const isNew = !this.shownOutcomes.has(key);
+    this.shownOutcomes.add(key);
+    return isNew;
+  }
+
+  private forgetShownOutcomes(): void {
+    this.shownOutcomes = new Set();
+    this.shownCardIndex = null;
   }
 }

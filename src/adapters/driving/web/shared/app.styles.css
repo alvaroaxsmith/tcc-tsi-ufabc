@@ -38,6 +38,8 @@
   --bone-deep: #c9b48a;
   --bark: #8d5a3b;
   --ring-track: #5d5778;
+  --star-on: #a66f00;
+  --star-off: #7a7396;
   --radius: 18px;
   --shadow: 0 2px 0 rgba(29, 24, 56, 0.12), 0 8px 24px rgba(29, 24, 56, 0.08);
   --touch: 48px;
@@ -825,6 +827,9 @@ h3 {
   align-items: center;
   gap: 6px;
   font-weight: 700;
+}
+
+.result-row.is-entering .result-verdict {
   animation: verdict-rise 300ms ease-out backwards;
 }
 
@@ -834,7 +839,7 @@ h3 {
   flex: none;
 }
 
-.result-row.is-correct .verdict-icon,
+.result-row.is-entering.is-correct .verdict-icon,
 .live-banner .verdict-icon {
   animation: badge-pop 360ms cubic-bezier(0.3, 1.5, 0.6, 1) 150ms backwards;
 }
@@ -852,6 +857,9 @@ h3 {
   height: 8px;
   border-radius: 2px;
   opacity: 0;
+}
+
+.result-row.is-entering .celebration-piece {
   animation: piece-scatter 600ms ease-out 250ms;
 }
 
@@ -942,19 +950,24 @@ h3 {
 }
 
 .star {
-  color: var(--line);
+  color: var(--star-off);
 }
 
 .star.is-on {
   display: inline-block;
   color: var(--sun);
+  -webkit-text-stroke: 1.5px var(--star-on);
+  paint-order: stroke fill;
+}
+
+.result-row.is-entering .star.is-on {
   animation: star-light 300ms ease-out backwards;
   animation-delay: calc(var(--star-index) * 150ms + 200ms);
 }
 
 @keyframes star-light {
   0% {
-    color: var(--line);
+    color: var(--star-off);
     transform: scale(1);
   }
   50% {

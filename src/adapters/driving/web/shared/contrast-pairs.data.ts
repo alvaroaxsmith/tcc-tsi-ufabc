@@ -31,4 +31,8 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   graphic('focus-ring', 'surface', 'keyboard focus on cards'),
   graphic('card-edge', 'paper', 'playing card edge'),
   graphic('control-border', 'surface', 'switch and option borders'),
+  ...['success-soft', 'danger-soft', 'surface'].flatMap((background) => [
+    graphic('star-on', background, 'earned star'),
+    graphic('star-off', background, 'missing star'),
+  ]),
 ];
