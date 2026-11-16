@@ -3,7 +3,7 @@ import type { Deck } from '../../src/domain/decks/deck.model';
 import { activeTerms, DEFAULT_SETTINGS, parseGameSettings, toggleDeck } from '../../src/domain/decks/game-settings.model';
 import type { GlossaryTerm } from '../../src/domain/glossary/glossary-term.model';
 
-const termNamed = (slug: string): GlossaryTerm => ({ slug, word: slug, openMojiCode: '', variations: [] });
+const termNamed = (slug: string): GlossaryTerm => ({ slug, word: slug, variations: [] });
 
 const DECKS: readonly Deck[] = [
   { id: 'alphabet', level: 'beginner', terms: [termNamed('a'), termNamed('b')] },

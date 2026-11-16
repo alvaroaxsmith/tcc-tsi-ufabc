@@ -6,14 +6,11 @@
 | MediaPipe hand_landmarker model | Model loaded at runtime | Apache 2.0 | https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker |
 | MediaPipe blaze_face_short_range model | Model loaded at runtime | Apache 2.0 | https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector |
 | Trystero | Peer-to-peer rooms for the online mode | MIT | https://github.com/dmotz/trystero |
-| OpenMoji | Card and menu icons in `public/openmoji` | CC BY-SA 4.0 | https://openmoji.org |
 | Atkinson Hyperlegible, via Fontsource | Interface font | SIL Open Font License 1.1 | https://fontsource.org/fonts/atkinson-hyperlegible |
 | Vite | Build tool | MIT | https://vite.dev |
 | Vitest | Test runner | MIT | https://vitest.dev |
 | TypeScript | Language | Apache 2.0 | https://www.typescriptlang.org |
 | @vitejs/plugin-basic-ssl | HTTPS dev server | MIT | https://github.com/vitejs/vite-plugin-basic-ssl |
-
-OpenMoji attribution required by CC BY-SA 4.0: "All emojis designed by OpenMoji, the open-source emoji and icon project. License: CC BY-SA 4.0".
 
 ## Services that are not part of the build
 

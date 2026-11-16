@@ -7,7 +7,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "celula",
     "word": "Célula",
-    "openMojiCode": "1F9A0",
     "variations": [
       {
         "youTubeId": "xHL-0RCjxDA",
@@ -122,7 +121,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "sistema-solar",
     "word": "Sistema Solar",
-    "openMojiCode": "1FA90",
     "variations": [
       {
         "youTubeId": "CmMh8eK6TUc",
@@ -145,7 +143,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "coracao",
     "word": "Coração",
-    "openMojiCode": "1FAC0",
     "variations": [
       {
         "youTubeId": "L-rQBfMtPfM",
@@ -167,7 +164,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "calor",
     "word": "Calor",
-    "openMojiCode": "1F321",
     "variations": [
       {
         "youTubeId": "at506sROTaE",
@@ -209,7 +205,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "folha",
     "word": "Folha",
-    "openMojiCode": "1F343",
     "variations": [
       {
         "youTubeId": "uKVeQpjYGaA",
@@ -237,7 +232,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "corpo-humano",
     "word": "Corpo Humano",
-    "openMojiCode": "1F9CD",
     "variations": [
       {
         "youTubeId": "PIl5xxfeF4Y",
@@ -283,7 +277,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "floresta-tropical",
     "word": "Floresta Tropical",
-    "openMojiCode": "1F333",
     "variations": [
       {
         "youTubeId": "VfigNe-ElO0",
@@ -307,7 +300,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "fotossintese",
     "word": "Fotossíntese",
-    "openMojiCode": "1F33F",
     "variations": [
       {
         "youTubeId": "GIA2Fb1EP8A",
@@ -330,7 +322,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "vertebrado",
     "word": "Vertebrado",
-    "openMojiCode": "1F9B4",
     "variations": [
       {
         "youTubeId": "eRsUdy_j56Q",
@@ -352,7 +343,6 @@ export const SCIENCE_DECK: readonly GlossaryTerm[] = [
   {
     "slug": "molecula",
     "word": "Molécula",
-    "openMojiCode": "269B",
     "variations": [
       {
         "youTubeId": "MV-eYMYDzg8",

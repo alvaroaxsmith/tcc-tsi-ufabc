@@ -13,7 +13,6 @@ export type SignVariation = {
 export type GlossaryTerm = {
   slug: string;
   word: string;
-  openMojiCode?: string;
   glyph?: string;
   variations: SignVariation[];
 };

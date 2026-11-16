@@ -6,6 +6,3 @@
 
 /mediapipe/*
   Cache-Control: public, max-age=2592000, immutable
-
-/openmoji/*
-  Cache-Control: public, max-age=2592000, immutable

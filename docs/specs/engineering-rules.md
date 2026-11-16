@@ -64,7 +64,7 @@ The code is organized as ports and adapters. Dependencies always point inward.
 
 - A spec keeps the full name of the file it covers, so `sign-evaluator.service.ts` is tested by `sign-evaluator.service.spec.ts`.
 - Exceptions are entry points and tool configuration: `main.ts`, `index.html`, `vite.config.ts`, `tsconfig.json`, `.nvmrc`, `wrangler.jsonc`, the Cloudflare `public/_headers` file and the D1 migrations in `migrations/`, named `NNNN_description.sql` as wrangler expects.
-- Third-party assets keep their upstream names. OpenMoji icons are named by Unicode code point, such as `public/openmoji/1F91F.svg`.
+- Third-party assets keep their upstream names, such as the MediaPipe models in `public/mediapipe/models`. Icons and illustrations are our own SVG drawings, kept as data in the web adapter (`ui-icons.data.ts`, `science-illustrations.data.ts`, `logo.data.ts`).
 
 ## 5. Tests
 

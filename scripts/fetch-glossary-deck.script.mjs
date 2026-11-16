@@ -8,16 +8,16 @@ const deckFile = join(projectRoot, 'src', 'domain', 'glossary', 'science-deck.da
 const parametersFile = join(projectRoot, 'src', 'domain', 'glossary', 'librateca-parameters.data.ts');
 
 const DECK = [
-  { slug: 'celula', openMojiCode: '1F9A0' },
-  { slug: 'sistema-solar', openMojiCode: '1FA90' },
-  { slug: 'coracao', openMojiCode: '1FAC0' },
-  { slug: 'calor', openMojiCode: '1F321' },
-  { slug: 'folha', openMojiCode: '1F343' },
-  { slug: 'corpo-humano', openMojiCode: '1F9CD' },
-  { slug: 'floresta-tropical', openMojiCode: '1F333' },
-  { slug: 'fotossintese', openMojiCode: '1F33F' },
-  { slug: 'vertebrado', openMojiCode: '1F9B4' },
-  { slug: 'molecula', openMojiCode: '269B' },
+  'celula',
+  'sistema-solar',
+  'coracao',
+  'calor',
+  'folha',
+  'corpo-humano',
+  'floresta-tropical',
+  'fotossintese',
+  'vertebrado',
+  'molecula',
 ];
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -39,16 +39,16 @@ const toVariation = (variation) => ({
   locationIds: variation.locations.map((location) => location.id),
 });
 
-async function fetchTerm({ slug, openMojiCode }) {
+async function fetchTerm(slug) {
   const word = await getJson(`/words/${slug}`);
   await wait(200);
-  return { slug, word: word.word, openMojiCode, variations: word.variations.map(toVariation) };
+  return { slug, word: word.word, variations: word.variations.map(toVariation) };
 }
 
 const today = new Date().toISOString().slice(0, 10);
 
 const terms = [];
-for (const entry of DECK) terms.push(await fetchTerm(entry));
+for (const slug of DECK) terms.push(await fetchTerm(slug));
 const movements = (await getJson('/movements')).results;
 const locations = (await getJson('/locations')).results;
 
