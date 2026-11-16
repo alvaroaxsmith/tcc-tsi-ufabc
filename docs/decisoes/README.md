@@ -19,3 +19,4 @@ Cada arquivo registra uma decisão do projeto: o contexto, o que foi decidido, a
 | 13 | [Enquadramento da câmera, Laboratório ao vivo e retorno específico](0013-camera-e-laboratorio.md) | 11/11/2026 |
 | 14 | [Baralho do alfabeto e orientação da palma](0014-alfabeto-e-orientacao-da-palma.md) | 11/11/2026 |
 | 15 | [Identidade visual própria e acessibilidade](0015-identidade-visual-e-acessibilidade.md) | 15/11/2026 |
+| 16 | [Versões, histórico e wiki técnica](0016-versoes-e-historico.md) | 15/11/2026 |

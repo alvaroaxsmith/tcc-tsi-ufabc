@@ -10,6 +10,7 @@ Follow every rule in [docs/specs/engineering-rules.md](docs/specs/engineering-ru
 - kebab-case file names with a role suffix: `.model`, `.service`, `.util`, `.data`, `.port`, `.adapter`, `.controller`, `.view`, `.spec`.
 - Test-first for domain and application code, with fakes for every port.
 - Record every architecture, recognition, game-rule or third-party-data decision in `docs/decisoes/` and every known limitation in `docs/limitacoes-conhecidas.md`, both in Brazilian Portuguese.
+- Add every change a player would notice under "Não lançado" in `CHANGELOG.md`, and keep the technical wiki in `docs/wiki/` (pt-BR) in step with the code. Releases follow `docs/wiki/Versoes-e-lancamentos.md`: bump `package.json`, move the changelog entries, commit `chore(release): x.y.z`, tag `vx.y.z`.
 
 Commands:
 

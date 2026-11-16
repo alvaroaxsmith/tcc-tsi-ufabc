@@ -93,3 +93,10 @@ The code is organized as ports and adapters. Dependencies always point inward.
 - Touch targets are at least 48 by 48 CSS pixels.
 - Every camera action has a touch alternative, so a recognition failure never blocks the game. In the sign challenge, a referee can correct any result by touch.
 - Signing has no time pressure inside the game.
+
+## 8. Versions and documentation
+
+- The version lives only in `package.json`, follows Semantic Versioning and stays at `0.x.y` while the project is a prototype. The home screen footer shows it.
+- Every change a player would notice goes under "Não lançado" in `CHANGELOG.md`, in Brazilian Portuguese.
+- Each release is one `chore(release): x.y.z` commit with an annotated tag `vx.y.z`, as described in `docs/wiki/Versoes-e-lancamentos.md` and decision 16.
+- The technical wiki in `docs/wiki/` is written in Brazilian Portuguese and updated in the same commit as the code it describes.

@@ -43,6 +43,8 @@ O sinal conta como certo quando a configuração de mão está certa e pelo meno
 
 As decisões e os motivos estão em [docs/decisoes/](docs/decisoes/README.md). As limitações estão em [docs/limitacoes-conhecidas.md](docs/limitacoes-conhecidas.md).
 
+A documentação técnica completa está na [wiki](docs/wiki/Home.md), e o histórico de versões no [CHANGELOG.md](CHANGELOG.md). A versão de cada build aparece no rodapé da tela inicial.
+
 ## Como rodar
 
 É preciso ter o Node.js 20 ou mais recente.
