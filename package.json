@@ -1,7 +1,7 @@
 {
   "name": "science-signs",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "Prototype card game where children answer science cards with Libras signs through the camera",
   "license": "MIT",

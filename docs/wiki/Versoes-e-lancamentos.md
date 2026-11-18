@@ -44,6 +44,7 @@ Decisão: [16](../decisoes/0016-versoes-e-historico.md). Histórico: [CHANGELOG.
 | 0.5.0 | 15/11/2026 | Identidade visual e acessibilidade | `a9e9976` |
 | 0.6.0 | 15/11/2026 | Versão no rodapé, cabeçalho novo, histórico e wiki | commit `chore(release): 0.6.0` |
 | 0.7.0 | 15/11/2026 | Tela Jogar online com jogadores, lugares e entrada mais clara | commit `chore(release): 0.7.0` |
+| 0.8.0 | 17/11/2026 | Silhueta de posição some com o rosto enquadrado; chips do Laboratório não cobrem o aviso | commit `chore(release): 0.8.0` |
 
 As tags de 0.1.0 a 0.5.0 foram criadas depois, em 15/11/2026. Os builds desses commits mostram `0.1.0` no `package.json` e não têm o rodapé com a versão.
 

@@ -6,6 +6,8 @@ As versões de 0.1.0 a 0.5.0 foram marcadas depois, em 15/11/2026, nos commits q
 
 ## [Não lançado]
 
+## [0.8.0] - 17/11/2026
+
 ### Alterado
 
 - Câmera: a silhueta de posição some quando o rosto está bem enquadrado e só volta se o rosto ficar fora do lugar por 3 segundos.
@@ -119,7 +121,8 @@ As versões de 0.1.0 a 0.5.0 foram marcadas depois, em 15/11/2026, nos commits q
 - Modo online com salas compartilhadas, cada jogador no próprio celular.
 - Hospedagem na Cloudflare.
 
-[Não lançado]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.7.0...HEAD
+[Não lançado]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/alvaroaxsmith/tcc-tsi-ufabc/compare/v0.4.0...v0.5.0
