@@ -1,6 +1,15 @@
 import { CameraUnavailableError, type CameraPreview } from '../../../../application/ports/camera-preview.port';
 import type { CaptureProgressListener } from '../../../../application/ports/sign-capture.port';
-import { framingAdvice, INITIAL_STABILITY, stabilize, type AdviceStability } from '../../../../domain/recognition/framing.model';
+import {
+  framingAdvice,
+  INITIAL_GUIDE,
+  INITIAL_STABILITY,
+  isFaceFramed,
+  stabilize,
+  updateGuide,
+  type AdviceStability,
+  type FramingGuide,
+} from '../../../../domain/recognition/framing.model';
 import { CameraPanelView } from './camera-panel.view';
 import { TEXT } from './pt-br-text.data';
 
@@ -30,6 +39,7 @@ export class CameraPanelController {
   private stopListening: (() => void)[] = [];
   private playerCount = 1;
   private stability: AdviceStability = INITIAL_STABILITY;
+  private guide: FramingGuide = INITIAL_GUIDE;
 
   constructor(private readonly preview: CameraPreview) {}
 
@@ -65,6 +75,7 @@ export class CameraPanelController {
     this.stopListening.forEach((stop) => stop());
     this.stopListening = [];
     this.stability = INITIAL_STABILITY;
+    this.guide = INITIAL_GUIDE;
     this.view.showOff();
     this.preview.detach();
   }
@@ -83,8 +94,12 @@ export class CameraPanelController {
     this.stopListening = [
       this.preview.onPeopleInView((count) => this.view.setPeopleInView(count)),
       this.preview.onFraming((observation) => {
-        this.stability = stabilize(this.stability, framingAdvice(observation, this.playerCount), performance.now());
+        const advice = framingAdvice(observation, this.playerCount);
+        const nowMs = performance.now();
+        this.stability = stabilize(this.stability, advice, nowMs);
+        this.guide = updateGuide(this.guide, isFaceFramed(advice), nowMs);
         this.view.showAdvice(this.stability.shown);
+        this.view.showGuide(this.guide.visible);
       }),
     ];
   }

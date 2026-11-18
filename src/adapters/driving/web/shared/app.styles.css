@@ -1721,6 +1721,14 @@ h3 {
   pointer-events: none;
 }
 
+.framing-guide-layer {
+  transition: opacity 250ms ease;
+}
+
+.framing-guide-layer.is-faded {
+  opacity: 0;
+}
+
 .framing-guide .guide-line,
 .framing-guide .guide-hands {
   fill: none;

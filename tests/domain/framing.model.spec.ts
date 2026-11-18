@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   framingAdvice,
+  INITIAL_GUIDE,
   INITIAL_STABILITY,
+  isFaceFramed,
   slotCentersX,
   stabilize,
+  updateGuide,
+  type FramingGuide,
   type FramingObservation,
 } from '../../src/domain/recognition/framing.model';
 import type { FaceBox } from '../../src/domain/recognition/player-frame.model';
@@ -87,5 +91,56 @@ describe('stabilize', () => {
     state = stabilize(state, 'moveCloser', 700);
     state = stabilize(state, 'moveCloser', 1200);
     expect(state.shown).toBe('good');
+  });
+});
+
+describe('isFaceFramed', () => {
+  it('accepts a well framed face even when the hands are missing', () => {
+    expect(isFaceFramed('good')).toBe(true);
+    expect(isFaceFramed('showHands')).toBe(true);
+  });
+
+  it('rejects a missing, far, close or off-center face', () => {
+    for (const advice of ['noFace', 'moveCloser', 'moveBack', 'centerFace'] as const) expect(isFaceFramed(advice)).toBe(false);
+  });
+});
+
+describe('updateGuide', () => {
+  const run = (steps: readonly [framed: boolean, atMs: number][], start: FramingGuide = INITIAL_GUIDE) =>
+    steps.reduce((guide, [framed, atMs]) => updateGuide(guide, framed, atMs), start);
+  const hiddenAt = (atMs: number) => run([[true, atMs], [true, atMs + 750]]);
+
+  it('shows the guide before any face is framed', () => {
+    expect(INITIAL_GUIDE.visible).toBe(true);
+    expect(run([[false, 0], [false, 5000]]).visible).toBe(true);
+  });
+
+  it('hides the guide once the face stays framed for 750 ms', () => {
+    expect(run([[true, 0], [true, 700]]).visible).toBe(true);
+    expect(run([[true, 0], [true, 750]]).visible).toBe(false);
+  });
+
+  it('keeps the guide when the face is framed only for a moment', () => {
+    expect(run([[true, 0], [false, 400], [true, 500], [true, 1000]]).visible).toBe(true);
+  });
+
+  it('keeps the guide hidden while the face is lost for less than 3 s', () => {
+    expect(run([[false, 1000], [false, 3999]], hiddenAt(0)).visible).toBe(false);
+  });
+
+  it('shows the guide again after the face is lost for 3 s', () => {
+    expect(run([[false, 1000], [false, 4000]], hiddenAt(0)).visible).toBe(true);
+  });
+
+  it('restarts the 3 s when the face comes back in between', () => {
+    expect(run([[false, 1000], [false, 3000], [true, 3500], [false, 3600], [false, 6000]], hiddenAt(0)).visible).toBe(false);
+    expect(run([[false, 1000], [false, 3000], [true, 3500], [false, 3600], [false, 6600]], hiddenAt(0)).visible).toBe(true);
+  });
+
+  it('counts at any frame rate, using the frame times', () => {
+    let guide = hiddenAt(0);
+    for (let atMs = 1000; atMs < 4000; atMs += 250) guide = updateGuide(guide, false, atMs);
+    expect(guide.visible).toBe(false);
+    expect(updateGuide(guide, false, 4000).visible).toBe(true);
   });
 });

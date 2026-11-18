@@ -17,6 +17,7 @@ Ele também sugeriu pedir ao usuário uma distância e um enquadramento na câme
 **Enquadramento**, em todas as telas com câmera, inclusive a pesquisa:
 
 - Uma silhueta tracejada de cabeça e ombros sobre a imagem mostra a posição ideal, com a área onde as mãos devem ficar. No "Jogar aqui", há uma silhueta para cada jogador.
+- *Acrescentado em 17/11/2026:* a silhueta some quando o rosto fica bem enquadrado por 0,75 s, para não cobrir a imagem durante o jogo. Ela volta se o rosto ficar fora do enquadramento por 3 s seguidos. "Bem enquadrado" usa o mesmo critério dos avisos: o rosto foi encontrado, está na distância certa e no lugar certo. Faltar as mãos não traz a silhueta de volta. Os tempos usam o horário de cada quadro (`updateGuide` em `framing.model.ts`).
 - Na primeira vez que a câmera abre, o jogo mostra dicas: fundo liso e neutro, luz de frente, roupa lisa de cor diferente da pele, celular apoiado na altura do peito, a cerca de 1 metro.
 - Avisos ao vivo, calculados pelo tamanho e pela posição do rosto e das mãos: "Fique de frente para a câmera", "Chegue mais perto", "Afaste-se um pouco", "Centralize o rosto no contorno" e "Mostre as mãos para a câmera".
 

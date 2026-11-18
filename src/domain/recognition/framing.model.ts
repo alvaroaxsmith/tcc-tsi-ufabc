@@ -46,3 +46,21 @@ export function stabilize(state: AdviceStability, next: FramingAdvice, nowMs: nu
   if (next !== state.candidate) return { ...state, candidate: next, sinceMs: nowMs };
   return nowMs - state.sinceMs >= STABLE_FOR_MS ? { ...state, shown: next } : state;
 }
+
+export type FramingGuide = { visible: boolean; changingSinceMs: number | null };
+
+const FACE_FRAMED_ADVICES: readonly FramingAdvice[] = ['good', 'showHands'];
+const GUIDE_HIDES_AFTER_MS = STABLE_FOR_MS;
+const GUIDE_RETURNS_AFTER_MS = 3000;
+
+export const INITIAL_GUIDE: FramingGuide = { visible: true, changingSinceMs: null };
+
+export const isFaceFramed = (advice: FramingAdvice): boolean => FACE_FRAMED_ADVICES.includes(advice);
+
+export function updateGuide(guide: FramingGuide, faceFramed: boolean, nowMs: number): FramingGuide {
+  const wantsVisible = !faceFramed;
+  if (wantsVisible === guide.visible) return { visible: guide.visible, changingSinceMs: null };
+  const sinceMs = guide.changingSinceMs ?? nowMs;
+  const delayMs = guide.visible ? GUIDE_HIDES_AFTER_MS : GUIDE_RETURNS_AFTER_MS;
+  return nowMs - sinceMs >= delayMs ? { visible: wantsVisible, changingSinceMs: null } : { visible: guide.visible, changingSinceMs: sinceMs };
+}

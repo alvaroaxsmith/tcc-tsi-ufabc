@@ -6,6 +6,10 @@ As versões de 0.1.0 a 0.5.0 foram marcadas depois, em 15/11/2026, nos commits q
 
 ## [Não lançado]
 
+### Alterado
+
+- Câmera: a silhueta de posição some quando o rosto está bem enquadrado e só volta se o rosto ficar fora do lugar por 3 segundos.
+
 ### Corrigido
 
 - Laboratório: os chips Mão, Local e Movimento não aparecem mais por cima do aviso "Antes de começar".

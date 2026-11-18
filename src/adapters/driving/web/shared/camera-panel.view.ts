@@ -57,6 +57,10 @@ export class CameraPanelView {
     this.advice.textContent = text;
   }
 
+  showGuide(visible: boolean): void {
+    this.guide.classList.toggle('is-faded', !visible);
+  }
+
   showTips(dismiss: () => void): void {
     this.tips.hidden = false;
     this.tips.replaceChildren(
@@ -77,6 +81,7 @@ export class CameraPanelView {
     this.isLive = true;
     this.status.hidden = true;
     this.guide.hidden = false;
+    this.showGuide(true);
   }
 
   showOff(): void {

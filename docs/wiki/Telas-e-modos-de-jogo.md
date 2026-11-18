@@ -61,7 +61,7 @@ Chaves para ligar e desligar cada baralho, sendo que o último ligado não desli
 
 O painel da câmera (`camera-panel.view.ts` e `camera-panel.controller.ts`) é o mesmo em todas as telas que usam a câmera. Ele mostra:
 - a imagem espelhada;
-- o guia de enquadramento e os conselhos ao vivo (`framing.model.ts`);
+- o guia de enquadramento e os conselhos ao vivo (`framing.model.ts`). A silhueta some quando o rosto fica bem enquadrado por 0,75 s e volta se ele sair do enquadramento por 3 s seguidos (`updateGuide`);
 - o anel da contagem;
 - o erro de câmera.
 
